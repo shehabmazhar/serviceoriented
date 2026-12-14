@@ -1,8 +1,9 @@
 'use client';
 
-import { CheckCircle2, Hexagon, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -16,105 +17,96 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="mt-16 border-t border-violet-950/20 bg-[#110B29] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Brand & Contact Us */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-white">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-              <Hexagon className="h-4 w-4" />
-            </span>
-            <span className="text-base font-black tracking-tight">SHEHAB STORE</span>
-          </div>
+          <BrandLogo darkText={false} showTagline href="/" />
           <p className="text-xs leading-relaxed text-slate-400">
             Flagship studio electronics, monitors, and custom peripherals delivered across
             Egypt and the United States.
           </p>
           <div className="space-y-1.5 pt-1 text-xs text-slate-400">
             <div className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 text-emerald-400" />
+              <Mail className="h-3.5 w-3.5 text-cyan-400" />
               <span>support@shehabstore.com</span>
             </div>
             <div className="flex items-center gap-2">
-              <Phone className="h-3.5 w-3.5 text-emerald-400" />
+              <Phone className="h-3.5 w-3.5 text-cyan-400" />
               <span>+20 2 5550 1940 • +1 (800) 555-0194</span>
             </div>
             <div className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+              <MapPin className="h-3.5 w-3.5 text-cyan-400" />
               <span>Cairo, Egypt &amp; New York, USA</span>
             </div>
           </div>
         </div>
 
-        {/* Catalog */}
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
             Catalog
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
-              <Link href="/catalog" className="hover:text-emerald-400">
+              <Link href="/catalog" className="hover:text-cyan-300">
                 All Products
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Laptops" className="hover:text-emerald-400">
+              <Link href="/catalog?category=Laptops" className="hover:text-cyan-300">
                 Laptops &amp; Workstations
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Audio" className="hover:text-emerald-400">
+              <Link href="/catalog?category=Audio" className="hover:text-cyan-300">
                 Studio Audio &amp; Headphones
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Monitors" className="hover:text-emerald-400">
+              <Link href="/catalog?category=Monitors" className="hover:text-cyan-300">
                 4K Reference Monitors
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Accessories" className="hover:text-emerald-400">
+              <Link href="/catalog?category=Accessories" className="hover:text-cyan-300">
                 Keyboards, Mice &amp; Docks
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Contact Us & Customer Care */}
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
             Customer Care
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
-              <Link href="/about" className="hover:text-emerald-400">
+              <Link href="/about" className="hover:text-cyan-300">
                 About Us &amp; Contact Us
               </Link>
             </li>
             <li>
-              <Link href="/track" className="hover:text-emerald-400">
+              <Link href="/track" className="hover:text-cyan-300">
                 Track Your Order
               </Link>
             </li>
             <li>
-              <Link href="/orders" className="hover:text-emerald-400">
+              <Link href="/orders" className="hover:text-cyan-300">
                 Order History
               </Link>
             </li>
             <li>
-              <Link href="/checkout" className="hover:text-emerald-400">
+              <Link href="/checkout" className="hover:text-cyan-300">
                 Shopping Bag
               </Link>
             </li>
             <li>
-              <Link href="/login" className="hover:text-emerald-400">
+              <Link href="/login" className="hover:text-cyan-300">
                 Sign In / Create Account
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Newsletter */}
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
             Newsletter
@@ -125,7 +117,7 @@ export function Footer() {
           </p>
 
           {subscribed ? (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-300">
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-xs font-semibold text-cyan-200">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Subscribed! Check your inbox for 10% off your first order.</span>
             </div>
@@ -136,13 +128,13 @@ export function Footer() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                placeholder="you@gmail.com"
+                className="w-full rounded-xl border border-violet-800/70 bg-[#1B133D] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Subscribe to newsletter"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
+                className="store-btn-accent inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Join</span>
@@ -152,7 +144,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-800/80 px-4 py-5 text-center text-[11px] text-slate-500">
+      <div className="border-t border-violet-900/50 px-4 py-5 text-center text-[11px] text-slate-400">
         © 2026 SHEHAB STORE. All rights reserved. • Express Delivery in Egypt &amp; United States
       </div>
     </footer>

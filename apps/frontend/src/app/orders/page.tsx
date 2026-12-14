@@ -43,14 +43,14 @@ export default async function OrdersPage() {
   if (!token) {
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl border border-slate-200/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
+        <div className="rounded-2xl border border-violet-100/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
           <h1 className="text-2xl font-black tracking-tight text-slate-900">Your Orders</h1>
           <p className="mt-1 text-xs text-slate-600">
             View past purchases, shipment details, and live delivery status.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-12 text-center shadow-sm">
+        <div className="rounded-2xl border border-violet-100/90 bg-white/95 p-12 text-center shadow-sm">
           <PackageCheck className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
             Sign in to view your SHEHAB STORE orders
@@ -73,7 +73,7 @@ export default async function OrdersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
+      <div className="rounded-2xl border border-violet-100/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <h1 className="text-2xl font-black tracking-tight text-slate-900">Your Orders</h1>
         <p className="mt-1 text-xs text-slate-600">
           Review your order history and jump straight into live shipment tracking.
@@ -87,7 +87,7 @@ export default async function OrdersPage() {
       )}
 
       {orders.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-12 text-center shadow-sm">
+        <div className="rounded-2xl border border-violet-100/90 bg-white/95 p-12 text-center shadow-sm">
           <p className="text-sm text-slate-600">You have not placed any orders yet.</p>
           <Link
             href="/catalog"
@@ -101,7 +101,7 @@ export default async function OrdersPage() {
           {orders.map((order) => (
             <div
               key={order._id}
-              className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-sm backdrop-blur"
+              className="overflow-hidden rounded-2xl border border-violet-100/90 bg-white/95 shadow-sm backdrop-blur"
             >
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 bg-slate-50/90 px-6 py-3.5 text-xs text-slate-600">
                 <div className="flex flex-wrap items-center gap-6">
@@ -145,7 +145,7 @@ export default async function OrdersPage() {
                       order.status === 'CANCELLED'
                         ? 'bg-rose-100 text-rose-700'
                         : order.status === 'DELIVERED'
-                          ? 'bg-emerald-100 text-emerald-700'
+                          ? 'bg-violet-100 text-violet-700'
                           : 'bg-sky-100 text-sky-700'
                     }`}
                   >
@@ -173,7 +173,7 @@ export default async function OrdersPage() {
                         <div>
                           <Link
                             href={`/catalog/${encodeURIComponent(item.sku)}`}
-                            className="text-sm font-bold text-slate-900 hover:text-emerald-700 hover:underline"
+                            className="text-sm font-bold text-slate-900 hover:text-violet-700 hover:underline"
                           >
                             {item.name}
                           </Link>
@@ -192,7 +192,7 @@ export default async function OrdersPage() {
                     href={`/track?orderId=${order._id}`}
                     className="store-btn-primary inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm"
                   >
-                    <Radio className="h-3.5 w-3.5 text-emerald-400" />
+                    <Radio className="h-3.5 w-3.5 text-violet-400" />
                     <span>Track Shipment</span>
                   </Link>
                 </div>

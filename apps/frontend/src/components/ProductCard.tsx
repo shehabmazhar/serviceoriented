@@ -12,22 +12,22 @@ export function ProductCard({ product }: { product: ProductItem }) {
       : 0;
 
   return (
-    <div className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-xl">
+    <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-violet-100/90 bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-2xl">
       <Link
         href={`/catalog/${encodeURIComponent(product.sku)}`}
-        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#F7F8FA] p-6"
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F3F1FA] to-[#FAF9FF] p-6"
       >
         <img
           src={visual.image}
           alt={product.name}
           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
-        <span className="absolute left-3.5 top-3.5 rounded-lg bg-slate-900/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
+        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#120D2D]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
           {visual.badge}
         </span>
         {discountPct > 0 && (
-          <span className="absolute right-3.5 top-3.5 rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-bold text-white shadow-sm">
-            Save {discountPct}%
+          <span className="absolute right-3.5 top-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-violet-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+            -{discountPct}%
           </span>
         )}
       </Link>
@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <div className="flex items-center justify-between text-[11px] font-semibold">
-            <span className="uppercase tracking-wider text-emerald-700">
+            <span className="uppercase tracking-wider text-violet-700">
               {visual.brand} • {product.category}
             </span>
             <span className="inline-flex items-center gap-1 text-slate-700">
@@ -47,7 +47,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
           <Link
             href={`/catalog/${encodeURIComponent(product.sku)}`}
-            className="mt-2 line-clamp-1 block text-lg font-bold text-slate-900 hover:text-emerald-700"
+            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#120D2D] transition group-hover:text-violet-700"
           >
             {product.name}
           </Link>
@@ -61,7 +61,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <div className="flex items-end justify-between">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black tracking-tight text-slate-900">
+                <span className="text-2xl font-black tracking-tight text-[#120D2D]">
                   <PriceDisplay amountUsd={product.price} />
                 </span>
                 {discountPct > 0 && (
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
                 )}
               </div>
               <div className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Truck className="h-3 w-3 text-emerald-600" />
+                <Truck className="h-3 w-3 text-cyan-600" />
                 <span>Express shipping</span>
               </div>
             </div>
@@ -79,7 +79,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 product.stock > 0
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-violet-50 text-violet-700'
                   : 'bg-rose-50 text-rose-700'
               }`}
             >

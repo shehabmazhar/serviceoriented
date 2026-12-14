@@ -48,7 +48,7 @@ export default async function ProductDetailPage({
         <h1 className="text-xl font-bold text-slate-900">Product not found</h1>
         <Link
           href="/catalog"
-          className="mt-4 inline-block text-sm font-semibold text-emerald-700 hover:underline"
+          className="mt-4 inline-block text-sm font-semibold text-violet-700 hover:underline"
         >
           Back to SHEHAB STORE Catalog
         </Link>
@@ -67,14 +67,14 @@ export default async function ProductDetailPage({
       <div className="text-xs">
         <Link
           href="/catalog"
-          className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-emerald-700"
+          className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-violet-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Catalog ({product.category})</span>
         </Link>
       </div>
 
-      <div className="grid gap-8 rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur md:p-10 lg:grid-cols-12">
+      <div className="grid gap-8 rounded-3xl border border-violet-100/90 bg-white/95 p-6 shadow-sm backdrop-blur md:p-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-[#F7F8FA] p-10">
             <img
@@ -93,7 +93,7 @@ export default async function ProductDetailPage({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 href={`/catalog?category=${encodeURIComponent(product.category)}`}
-                className="text-xs font-bold uppercase tracking-wider text-emerald-700 hover:underline"
+                className="text-xs font-bold uppercase tracking-wider text-violet-700 hover:underline"
               >
                 {visual.brand} • {product.category}
               </Link>
@@ -132,7 +132,7 @@ export default async function ProductDetailPage({
                   <span className="text-sm text-slate-400 line-through">
                     <PriceDisplay amountUsd={visual.listPrice} />
                   </span>
-                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                  <span className="rounded-lg bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700">
                     Save {discountPct}%
                   </span>
                 </>
@@ -148,7 +148,7 @@ export default async function ProductDetailPage({
               <ul className="mt-2.5 space-y-2 text-xs text-slate-700">
                 {visual.highlights.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -159,12 +159,12 @@ export default async function ProductDetailPage({
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold text-slate-800">
-                <Truck className="h-4 w-4 text-emerald-600" />
+                <Truck className="h-4 w-4 text-violet-600" />
                 <span>Express delivery in Egypt &amp; United States</span>
               </span>
               <span
                 className={`font-bold ${
-                  product.stock > 0 ? 'text-emerald-700' : 'text-rose-700'
+                  product.stock > 0 ? 'text-violet-700' : 'text-rose-700'
                 }`}
               >
                 {product.stock > 0 ? `${product.stock} in stock` : 'Out of Stock'}

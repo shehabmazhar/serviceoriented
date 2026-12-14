@@ -2,16 +2,15 @@
 
 import {
   Headphones,
-  Hexagon,
   Shield,
   ShieldCheck,
   Truck,
   User,
   UserPlus,
 } from 'lucide-react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { AuthUser, saveAuthSession } from '@/lib/client-auth';
 import { API_GATEWAY_URL } from '@/lib/config';
 
@@ -96,21 +95,15 @@ export default function LoginPage() {
   return (
     <div className="mx-auto max-w-md space-y-5 py-4">
       <div className="text-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-2xl font-black text-slate-900"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-emerald-700 text-white">
-            <Hexagon className="h-5 w-5" />
-          </span>
-          <span>SHEHAB STORE</span>
-        </Link>
-        <p className="mt-1 text-xs text-slate-600">
+        <div className="inline-flex justify-center">
+          <BrandLogo darkText showTagline href="/" />
+        </div>
+        <p className="mt-2 text-xs text-slate-600">
           Sign in with Gmail, Yahoo, Outlook, or Hotmail
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-7 shadow-lg backdrop-blur-md">
+      <div className="rounded-2xl border border-violet-100/90 bg-white/90 p-7 shadow-lg backdrop-blur-md">
         <h1 className="mb-4 text-xl font-black text-slate-900">
           {mode === 'login' ? 'Welcome back' : 'Create your account'}
         </h1>
@@ -146,7 +139,7 @@ export default function LoginPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Shehab Ahmed"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/15"
               />
             </div>
           )}
@@ -159,7 +152,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@gmail.com / @yahoo.com / @outlook.com"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/15"
             />
           </div>
 
@@ -171,7 +164,7 @@ export default function LoginPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/15"
             />
           </div>
 
@@ -213,10 +206,10 @@ export default function LoginPage() {
                   setEmail(acc.email);
                   setPassword(acc.pass);
                 }}
-                className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left transition hover:border-emerald-400 hover:bg-emerald-50"
+                className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left transition hover:border-violet-400 hover:bg-violet-50"
               >
                 <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                  <acc.icon className="h-3.5 w-3.5 text-emerald-700" />
+                  <acc.icon className="h-3.5 w-3.5 text-violet-700" />
                   <span>{acc.label}</span>
                 </span>
                 <span className="mt-0.5 text-[10px] font-medium text-slate-500">

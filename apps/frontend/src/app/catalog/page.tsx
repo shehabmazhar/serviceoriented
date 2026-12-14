@@ -29,7 +29,7 @@ export default async function CatalogPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
+      <div className="rounded-2xl border border-violet-100/90 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <h1 className="text-2xl font-black tracking-tight text-slate-900">
           SHEHAB STORE Catalog
         </h1>

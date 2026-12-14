@@ -92,7 +92,7 @@ export default function CustomerServicePortalPage() {
   if (!user || !['customer_service', 'admin'].includes(user.role)) {
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <Headphones className="mx-auto h-12 w-12 text-emerald-700" />
+        <Headphones className="mx-auto h-12 w-12 text-violet-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           Customer Service Access Required
         </h1>
@@ -112,7 +112,7 @@ export default function CustomerServicePortalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-950 p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#110B29] p-6 text-white shadow-xl">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 px-3 py-1 text-[11px] font-bold text-sky-300">
             <Headphones className="h-3.5 w-3.5" />
@@ -138,7 +138,7 @@ export default function CustomerServicePortalPage() {
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-bold text-emerald-800">
+        <div className="rounded-xl border border-violet-200 bg-violet-50 p-3 text-xs font-bold text-violet-800">
           {notice}
         </div>
       )}
@@ -161,7 +161,7 @@ export default function CustomerServicePortalPage() {
                   {order.orderNumber} • ${order.totalAmount.toFixed(2)}
                 </div>
                 <div className="mt-1 flex items-center gap-2 text-xs text-slate-600">
-                  <Mail className="h-3.5 w-3.5 text-emerald-600" />
+                  <Mail className="h-3.5 w-3.5 text-violet-600" />
                   <span>{order.customerEmail}</span>
                   <span className="text-slate-300">•</span>
                   <span>{order.shippingAddress}</span>
@@ -173,7 +173,7 @@ export default function CustomerServicePortalPage() {
                   order.status === 'CANCELLED'
                     ? 'bg-rose-100 text-rose-700'
                     : order.status === 'DELIVERED'
-                      ? 'bg-emerald-100 text-emerald-700'
+                      ? 'bg-violet-100 text-violet-700'
                       : 'bg-sky-100 text-sky-700'
                 }`}
               >
@@ -190,7 +190,7 @@ export default function CustomerServicePortalPage() {
                     setNotes((prev) => ({ ...prev, [order._id]: e.target.value }))
                   }
                   placeholder="Optional customer service note..."
-                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:border-violet-600 focus:outline-none"
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
