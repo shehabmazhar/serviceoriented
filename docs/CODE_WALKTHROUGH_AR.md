@@ -33,20 +33,22 @@ cs425-soa-project/
 
 | الملف | وظيفته في الكود |
 | :--- | :--- |
-| `src/main.ts` | نقطة البداية؛ بتشغل السيرفر على Port `3002` وبتفعل الـ CORS و`ValidationPipe` العام (`whitelist: true, transform: true`) لفلترة أي مدخلات غلط. |
+| `src/main.ts` | نقطة البداية؛ بتشغل السيرفر على Port `3002` وبتفعل CORS، `ValidationPipe`، `AllExceptionsFilter`، وواجهة **Swagger (`/docs`)**. |
 | `src/app.module.ts` | الموديول الرئيسي للخدمة؛ بيربط MongoDB (`novacart_orders`) عبر `mongo-uri.ts` ويجمع `OrdersModule`, `IntegrationModule`, و`HealthController`. |
 | `src/db/mongo-uri.ts` | Helper ذكي: لو متوفر `MONGODB_URI` (زي Atlas) بيتصل بيه، ولو شغال بوضع `--memory` بيفتح `MongoMemoryServer` للتجربة من غير قاعدة بيانات خارجية. |
 | `src/health.controller.ts` | بيرد على `GET /health` للتأكد إن الخدمة صاحية. |
 | `src/orders/orders.module.ts` | بيعرّف موديول الطلبات (`OrderSchema` + `JwtModule` + `OrdersController` + `OrdersService` + `IntegrationModule`). |
-| `src/orders/orders.controller.ts` | بيستقبل طلبات الـ REST API (`/orders`, `/orders/stats`, `/orders/:id`, `/orders/:id/status`, `/orders/:id/advance-demo`, `DELETE /orders/:id`) ويربطها بالـ Guards والـ Pipes والـ Interceptor. |
-| `src/orders/orders.service.ts` | **المخ المدبّر للطلبات**: في `createOrder` بيحجز المخزون أولاً من `InventoryClientService`، ولو فشل الحفظ في DB بيعمل Rollback؛ وبعد النجاح بيبعت حدث لـ `NotificationsClientService`. وبيدعم صلاحيات `admin`, `staff`, `delivery`, `customer_service`. |
-| `src/orders/schemas/order.schema.ts` | تعريف جدول `orders` في MongoDB: رقم الطلب (`orderNumber`)، `userId`، العناصر (`items`)، الإجمالي (`totalAmount`)، العنوان (`shippingAddress`)، الحالة (`status`)، والـ `timeline`. |
-| `src/orders/dto/create-order.dto.ts` | DTO بيتحقق من صحة مصفوفة المنتجات (`sku`, `quantity >= 1`) وعنوان الشحن. |
+| `src/orders/orders.controller.ts` | بيستقبل طلبات الـ REST API (`/orders/validate-promo`, `/orders`, `/orders/stats`, `/orders/:id`, `/orders/:id/status`, `/orders/:id/advance-demo`, `DELETE /orders/:id`) ويربطها بالـ Guards والـ Pipes والـ Interceptor وSwagger. |
+| `src/orders/orders.service.ts` | **المخ المدبّر للطلبات**: التحقق من كوبونات الخصم (`SHEHAB10`, `GAMER20`, `VIP15`)، حجز المخزون من `InventoryClientService` (مع Rollback لو فشل الحفظ)، وحساب الإجمالي وإرسال إشعار WebSocket. |
+| `src/orders/orders.service.spec.ts` | اختبارات وحدة (`node:test`) تتحقق من الكوبونات، الحجز، وإلغاء الطلبات. |
+| `src/orders/schemas/order.schema.ts` | تعريف جدول `orders` في MongoDB: رقم الطلب (`orderNumber`)، `userId`، العناصر (`items`)، `subtotalAmount`، `discountAmount`، `promoCode`، الإجمالي (`totalAmount`)، العنوان، الحالة، والـ `timeline`. |
+| `src/orders/dto/create-order.dto.ts` | DTO بيتحقق من صحة مصفوفة المنتجات والعنوان وكود الخصم الاختياري + `ValidatePromoDto` مع خصائص Swagger. |
 | `src/orders/dto/update-order-status.dto.ts` | DTO للتحقق من الحالات المسموحة (`PENDING`, `CONFIRMED`, `PACKING`, `SHIPPED`, `DELIVERED`, `CANCELLED`). |
 | `src/orders/dto/order-query.dto.ts` | DTO لفلترة الطلبات بالـ `status`. |
 | `src/integration/integration.module.ts` | بيجمع عملاء التواصل مع الخدمات التانية (`InventoryClientService` و`NotificationsClientService`). |
 | `src/integration/inventory-client.service.ts` | بيبعت HTTP `POST /inventory/reserve` عند إنشاء الطلب و`POST /inventory/release` عند الإلغاء أو الـ Rollback. |
 | `src/integration/notifications-client.service.ts` | بيبعت HTTP `POST /notifications/events` لخدمة الإشعارات مع الهيدر السري `x-internal-service-key`. |
+| `src/common/filters/all-exceptions.filter.ts` | Global Exception Filter يوحّد شكل جميع الأخطاء (`success: false, statusCode, message`). |
 | `src/common/guards/jwt-auth.guard.ts` | Guard بيفحص التوكن `Bearer <JWT>` قبل تنفيذ أي Route. |
 | `src/common/guards/roles.decorator.ts` & `roles.guard.ts` | RBAC Guard بيتحقق إن دور المستخدم (`role`) ضمن الأدوار المسموح لها (مثل منع العميل العادي يرجع `403 Forbidden`). |
 | `src/common/pipes/parse-object-id.pipe.ts` | Custom Pipe بيرفض أي ID غلط في الرابط ويرجع `400 Bad Request` قبل الوصول للداتابيز. |
@@ -59,13 +61,14 @@ cs425-soa-project/
 
 | الملف | وظيفته في الكود |
 | :--- | :--- |
-| `src/main.ts` | نقطة البداية على Port `3003` مع CORS (مظبوط للـ Vercel origin) و`ValidationPipe`. |
+| `src/main.ts` | نقطة البداية على Port `3003` مع CORS و`ValidationPipe` و`AllExceptionsFilter` وواجهة **Swagger (`/docs`)**. |
 | `src/app.module.ts` | يربط MongoDB (`novacart_notifications`) ويستدعي `NotificationsModule`. |
-| `src/notifications/notifications.module.ts` | يجمع Controller, Service, Gateway (`NotificationsGateway`), Guards, و`NotificationSchema`. |
-| `src/notifications/notifications.controller.ts` | يستقبل `POST /notifications/events` (محمي بـ `InternalServiceGuard`)، وطلبات المستخدم `GET /notifications`, `/unread-count`, `PATCH /:id/read`, `read-all`, `DELETE /:id`. |
-| `src/notifications/notifications.service.ts` | يحفظ الإشعار في MongoDB ويستدعي `notificationsGateway.emitOrderEvent(...)` لنشر الحدث لحظياً. |
-| `src/notifications/notifications.gateway.ts` | **Socket.IO WebSocket Gateway**: عند اتصال المتصفح (`handleConnection`) يفحص `auth.token`، ويدخل المستخدم في Room خاصة بيه `user:<userId>`. وعند اشتراكه في تتبع طلب (`subscribeOrder`) يدخله Room `order:<orderId>` ويرسل له `notification:new` و`order:update`. |
-| `src/notifications/schemas/notification.schema.ts` | Schema لجدول `notifications`: `userId`, `orderId`, `orderNumber`, `eventType`, `status`, `title`, `message`, `read`. |
+| `src/notifications/notifications.module.ts` | يجمع Controller, Service, Gateway (`NotificationsGateway`), Guards, و`NotificationSchema` + `SupportMessageSchema`. |
+| `src/notifications/notifications.controller.ts` | يستقبل `POST /notifications/events` (محمي بـ `InternalServiceGuard`)، ومسارات الإشعارات، ومسارات الشات الحي `/notifications/support/messages`. |
+| `src/notifications/notifications.service.ts` | يحفظ الإشعارات ورسائل الدعم في MongoDB ويستدعي Gateway لنشرها لحظياً عبر WebSockets. |
+| `src/notifications/notifications.service.spec.ts` | اختبارات وحدة (`node:test`) للإشعارات وشات خدمة العملاء. |
+| `src/notifications/notifications.gateway.ts` | **Socket.IO WebSocket Gateway**: يدخل العميل Room `user:<id>` و`support:thread:<id>`، وموظف الدعم في `support:agents`، ويبث `notification:new` و`order:update` و`support:message`. |
+| `src/notifications/schemas/notification.schema.ts` & `support-message.schema.ts` | Schemas لجداول `notifications` و`support_messages` في MongoDB. |
 | `src/notifications/dto/create-notification-event.dto.ts` & `query-notifications.dto.ts` | DTOs للتحقق من بيانات الأحداث والاستعلامات (`unreadOnly`). |
 | `src/common/guards/internal-service.guard.ts` | Guard يمنع أي طرف خارجي من ضرب `/notifications/events` ويشترط وجود مفتاح `x-internal-service-key`. |
 | `src/common/guards/jwt-auth.guard.ts`, `parse-object-id.pipe.ts`, `transform-logging.interceptor.ts` | نفس مكونات الأمان والتحقق وتوحيد الردود على مستوى خدمة الإشعارات. |
@@ -75,9 +78,9 @@ cs425-soa-project/
 ## 3. الخدمات المشتركة وخدمة زميل التكامل
 
 ### أ) خدمة المخزون والكتالوج `services/inventory-service` (Teammate Integration)
-- `src/inventory/inventory.service.ts`: عند التشغيل (`onModuleInit`) يزرع 6 منتجات أساسية (`NC-LAPTOP-01` إلخ) إذا كانت قاعدة البيانات فارغة، ويوفر `reserveStock()` (حجز ذري بشرط `stock >= quantity` مع Rollback تلقائي)، و`releaseStock()`, وعمليات الأدمن (`createProduct`, `updateProduct`, `deleteProduct`).
-- `src/inventory/inventory.controller.ts`: يعرض `GET /inventory/products` و`POST /reserve` و`POST /release`، بالإضافة لمسارات الأدمن (`POST/PATCH/DELETE /inventory/products`) المحمية بـ `AdminJwtGuard`.
-- `src/inventory/guards/admin-jwt.guard.ts`: Guard خفيف يتحقق من توقيع JWT (`HS256` باستخدام `node:crypto`) وصلاحية `admin` أو `manage_products`.
+- `src/inventory/inventory.service.ts`: عند التشغيل (`onModuleInit`) يزرع 14 منتج (اللابات والأجهزة المكتبية + **PS5, Xbox Series X, Nintendo Switch, Wii, PSP والألعاب**) مع تقييمات مبدئية، ويوفر `reserveStock()`, `releaseStock()`, ومسارات التقييمات (`getProductReviews`, `addProductReview`) وعمليات الأدمن.
+- `src/inventory/inventory.controller.ts`: يعرض `GET /inventory/products`, `GET/POST /products/:id/reviews`, `POST /reserve`, `POST /release`, ومسارات الأدمن، بالإضافة إلى واجهة Swagger على `/docs`.
+- `src/inventory/guards/admin-jwt.guard.ts` & `customer-jwt.guard.ts`: يتحققان من توقيع JWT (`HS256`) لصلاحيات الأدمن أو العملاء المسجلين عند كتابة التقييمات.
 
 ### ب) خدمة المصادقة والصلاحيات `services/auth-service` (Port 3001 — `novacart_auth`)
 - `src/auth/schemas/user.schema.ts`: جدول `users` بيحتوي على `fullName`, `email`, `passwordHash`, `role` (`customer`, `staff`, `admin`, `delivery`, `customer_service`)، ومصفوفة `permissions`.
@@ -103,11 +106,12 @@ cs425-soa-project/
 | :--- | :--- |
 | `BrandLogo.tsx` | شعار **SHEHAB STORE** المرسوم بالـ SVG بحرف `S` متدرج الألوان (Royal Violet → Electric Cyan). |
 | `AnimatedBackground.tsx` | خلفية تفاعلية بتشتغل على `<canvas>` (جزيئات وخطوط متصلة تتفاعل مع حركة الماوس) + هالات ألوان متحركة (`Aurora`). |
-| `Navbar.tsx` | الهيدر العلوي: الشعار، الروابط، البحث، أداة تحديد الدولة بالـ GPS + العملة، السلة، جرس الإشعارات (متصل بـ `Socket.IO`)، ورابط لوحة الدور (`/admin` أو `/delivery` أو `/support`). |
-| `ProductCard.tsx` & `AddToCartButton.tsx` | كارت عرض المنتج بالصورة والتقييم والسعر المحوّل بالعملة (`PriceDisplay`) وزرار الإضافة للسلة. |
-| `CatalogBrowser.tsx` | فلترة الكتالوج بالأقسام والبحث والترتيب بالسعر والتقييم (Client Component جوه `<Suspense>`). |
+| `Navbar.tsx` | الهيدر العلوي: الشعار، الروابط، البحث، أداة تحديد الدولة بالـ GPS + العملة، السلة، جرس الإشعارات، وإشعار **Live Toast** عائم لحظي عند تغير حالة الطلب. |
+| `ProductCard.tsx`, `AddToCartButton.tsx` & `ProductReviews.tsx` | كارت عرض المنتج + زرار السلة + قسم **تقييمات العملاء الموثقة** وإضافة تقييم بالنجوم (`Verified Customer Reviews`). |
+| `InvoiceButton.tsx` | زر إنشاء وطباعة **فاتورة PDF** رسمية للطلب بالعملة المختارة (`EGP`/`USD`) وكود الخصم. |
+| `CatalogBrowser.tsx` | فلترة الكتالوج بالأقسام (`Consoles`, `Retro & Wii`, `Games`, `Laptops`...) والبحث والترتيب بالسعر والتقييم. |
 | `PriceDisplay.tsx` | مكون تفاعلي يعرض السعر تلقائياً بـ `ج.م` أو `$` بناءً على دولة المستخدم الحالية. |
-| `SupportChatWidget.tsx` | نافذة الشات العائمة لخدمة العملاء على يمين الشاشة مع استعلام فوري عن آخر طلب ومعلومات الشحن والضمان. |
+| `SupportChatWidget.tsx` | نافذة الشات العائمة لخدمة العملاء متصلة بالـ **WebSockets** لإرسال واستقبال ردود الدعم لحظياً مع لوحة `/support`. |
 | `Footer.tsx` | الفوتر التجاري: بيانات التواصل (Contact Us)، روابط الكتالوج، خدمة العملاء، ونموذج الاشتراك في النشرة البريدية (Newsletter). |
 
 ### ج) الصفحات (`src/app/`) وتوزيع طرق الـ Rendering

@@ -9,12 +9,15 @@ Complete Service-Oriented Architecture (SOA) E-Commerce & Live Order Tracking pl
 
 ## Features
 
-- **Modern Animated Storefront (`SHEHAB STORE`):** Interactive Aurora + Canvas particle backdrop, clean commercial catalog, GPS-based country detection (**Egypt 🇪🇬** / **United States 🇺🇸**) with automatic **EGP (ج.م) / USD ($)** currency conversion, and a floating **Customer Service** chat widget.
+- **Modern Animated Storefront (`SHEHAB STORE`):** Interactive Aurora + Canvas particle backdrop, **14-item Gaming & Studio Catalog** (PS5 Slim, Xbox Series X, Nintendo Switch OLED, Nintendo Wii, PSP Collector, physical games, controllers & workstations), GPS-based country detection (**Egypt 🇪🇬** / **United States 🇺🇸**) with automatic **EGP (ج.م) / USD ($)** currency conversion, and verified product reviews.
+- **Promo Codes, PDF Invoices & Live Toasts:** Server-validated promo codes (`SHEHAB10`, `GAMER20`, `VIP15`) at checkout, one-click printable **PDF Invoice**, and global floating **Live WebSocket Toast** notifications across all pages.
+- **Real-Time WebSocket Tracking & Live Support Chat:** Instant `Socket.IO` shipment status updates (`/track` & Navbar bell) plus live bidirectional **Customer Service Chat** (`SupportChatWidget` ↔ `/support` Inbox).
+- **NestJS Swagger (`/docs`), Global Exception Filter & CI:** Interactive OpenAPI `/docs` on `orders-service`, `notifications-service`, and `inventory-service`, unified `AllExceptionsFilter`, Node unit tests (`orders-service` + `notifications-service`), and GitHub Actions CI (`.github/workflows/ci.yml`).
 - **Role-Based Dashboards:**
-  - **Customer:** Shop, checkout, view order history, and track deliveries live.
+  - **Customer:** Shop, review products, apply promo codes, download PDF invoices, and track deliveries live.
   - **Admin (`/admin`):** Add/remove products, manage stock, create users, and assign roles & granular permissions.
   - **Delivery (`/delivery`):** Courier dispatch queue and milestone updates.
-  - **Customer Service (`/support`):** Order resolution, confirmation, customer notes, and refunds.
+  - **Customer Service (`/support`):** Real-time WebSocket Customer Chat Inbox + order resolution and refunds.
 
 ## System Components
 

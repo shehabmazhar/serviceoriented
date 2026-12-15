@@ -61,7 +61,8 @@ All HTTP responses from `orders-service` and `notifications-service` pass throug
 
 | Method | Path (Service / Gateway) | Purpose | Auth / Guard |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/orders` (`/api/orders`) | Create order, reserve stock in teammate Inventory Service, emit WebSocket event | `JwtAuthGuard` |
+| `POST` | `/orders/validate-promo` (`/api/orders/validate-promo`) | Validate promotional discount codes (`SHEHAB10`, `GAMER20`, `VIP15`) against subtotal | `JwtAuthGuard` |
+| `POST` | `/orders` (`/api/orders`) | Create order, apply promo discount, reserve stock in Inventory Service, emit WS event | `JwtAuthGuard` |
 | `GET` | `/orders` (`/api/orders`) | List logged-in customer's orders (or all orders for `admin`/`staff`/`delivery`/`customer_service`) | `JwtAuthGuard` |
 | `GET` | `/orders/stats` (`/api/orders/stats`) | Aggregate total orders, revenue, and counts by status | `JwtAuthGuard` + `RolesGuard('admin','staff','delivery','customer_service')` |
 | `GET` | `/orders/:id` (`/api/orders/:id`) | Get single order details & timeline (validates `ObjectId` via pipe) | `JwtAuthGuard` + `ParseObjectIdPipe` |
@@ -121,6 +122,8 @@ All HTTP responses from `orders-service` and `notifications-service` pass throug
 | `POST` | `/notifications/events` | Internal webhook/event receiver called by `orders-service` to persist & push WS event | `InternalServiceGuard` (`x-internal-service-key`) |
 | `GET` | `/notifications` (`/api/notifications`) | Fetch recent notifications for authenticated user (`?unreadOnly=true` optional) | `JwtAuthGuard` |
 | `GET` | `/notifications/unread-count` | Return `{ unreadCount }` for the authenticated user | `JwtAuthGuard` |
+| `GET` | `/notifications/support/messages` | Fetch persisted real-time support chat history for customer thread or support desk | `JwtAuthGuard` |
+| `POST` | `/notifications/support/messages` | Persist customer/agent support message and broadcast live via Socket.IO `support:message` | `JwtAuthGuard` |
 | `PATCH` | `/notifications/:id/read` | Mark a single notification as read | `JwtAuthGuard` + `ParseObjectIdPipe` |
 | `PATCH` | `/notifications/read-all` | Mark all unread notifications for user as read | `JwtAuthGuard` |
 | `DELETE` | `/notifications/:id` | Delete a notification owned by the user | `JwtAuthGuard` + `ParseObjectIdPipe` |
@@ -247,7 +250,9 @@ Every required NestJS building block is implemented in **both** student microser
 | **Service** | `src/orders/orders.service.ts`, `src/integration/inventory-client.service.ts`, `src/integration/notifications-client.service.ts` | `src/notifications/notifications.service.ts`, `src/notifications/notifications.gateway.ts` | Encapsulates business logic, MongoDB persistence, HTTP integration, and WebSocket emission |
 | **Pipes** | `src/main.ts` (`ValidationPipe`), `src/common/pipes/parse-object-id.pipe.ts` (`ParseObjectIdPipe`) | `src/main.ts` (`ValidationPipe`), `src/common/pipes/parse-object-id.pipe.ts` (`ParseObjectIdPipe`) | Validates DTO payloads and rejects malformed MongoDB `ObjectId` route params (`400 Bad Request`) |
 | **Interceptor** | `src/common/interceptors/transform-logging.interceptor.ts` | `src/common/interceptors/transform-logging.interceptor.ts` | Measures execution duration, logs requests, and wraps responses in a standard JSON envelope |
-| **DTO** | `src/orders/dto/create-order.dto.ts`, `update-order-status.dto.ts`, `order-query.dto.ts` | `src/notifications/dto/create-notification-event.dto.ts`, `query-notifications.dto.ts` | Enforces strict input validation with `class-validator` & `class-transformer` |
+| **DTO** | `src/orders/dto/create-order.dto.ts` (includes `ValidatePromoDto`), `update-order-status.dto.ts`, `order-query.dto.ts` | `src/notifications/dto/create-notification-event.dto.ts`, `query-notifications.dto.ts`, `support-message.dto.ts` | Enforces strict input validation (`class-validator`) and Swagger `@ApiProperty` metadata |
+| **Exception Filter** | `src/common/filters/all-exceptions.filter.ts` | `src/common/filters/all-exceptions.filter.ts` | Catches all HTTP & runtime errors globally into a unified JSON error envelope |
+| **OpenAPI / Swagger** | `src/main.ts` (`/docs`) | `src/main.ts` (`/docs`) | Exposes interactive Swagger API Explorer with JWT Bearer auth on `/docs` |
 | **Guard** | `src/common/guards/jwt-auth.guard.ts`, `roles.guard.ts`, `roles.decorator.ts` | `src/common/guards/jwt-auth.guard.ts`, `internal-service.guard.ts` | Authenticates JWT Bearer tokens, enforces RBAC (`admin`/`staff`/`delivery`/`customer_service`), and secures internal service-to-service event webhooks |
 
 ---
@@ -312,18 +317,35 @@ cd D:\cs425-soa-project
 docker compose up --build
 ```
 
-### Automated End-to-End Verification
-In a second terminal while the stack is running:
+### Automated Unit Tests & E2E Verification
+Run NestJS service unit tests (with `.github/workflows/ci.yml` executing on every push):
+```powershell
+npm --prefix services/orders-service test
+npm --prefix services/notifications-service test
+```
+
+With the full stack running (`npm run start:memory` or `docker compose up`):
 ```powershell
 cd D:\cs425-soa-project
 npm run verify:e2e
 ```
 This script verifies API Gateway routing, JWT login, Teammate Inventory stock reservation & release, `ParseObjectIdPipe` (`400`), `RolesGuard` (`403` vs `200`), real-time WebSocket `order:update` & `notification:new` delivery, and all Next.js rendering routes (`/about`, `/catalog`, `/orders`, `/track`).
 
-### Browser Walkthrough & Demo Screenshots Checklist
-1. Open `https://shehabstore.vercel.app/login` (or `http://localhost:3100/login`) → Click **Customer** (`shehab.customer@gmail.com`) → **Sign In**.
-2. Open `/catalog` (**ISR**) → Add **AeroBook Pro 14"** to bag (switch GPS country between Egypt `ج.م` and USA `$` in the header).
-3. Open `/checkout` (**CSR**) → Click **Complete Order**.
-4. On `/track` (**CSR + WebSockets**) → Verify **Live Tracking Active** badge, click **Simulate Next Step**, and capture screenshots of the live progress bar, real-time feed, and Navbar bell counter.
-5. Open `/orders` (**SSR**) and `/about` (**SSG**) to capture screenshots of server-rendered and static pages.
-6. Log in via `/login` using **Admin** (`shehab.admin@outlook.com`), **Delivery** (`shehab.delivery@yahoo.com`), and **Customer Service** (`shehab.support@hotmail.com`) to verify `/admin`, `/delivery`, and `/support`.
+### Live Production Screenshots (`https://shehabstore.vercel.app`)
+
+| Storefront Home (Hero & Consoles) | 14-Item Gaming & Studio Catalog (ISR) |
+| :---: | :---: |
+| ![SHEHAB STORE Home](./screenshots/01-home.png) | ![SHEHAB STORE Catalog](./screenshots/02-catalog.png) |
+
+| Product Detail & Verified Reviews (`/catalog/SH-PS5-07`) | Multi-Role Sign-In Portal (`/login`) |
+| :---: | :---: |
+| ![PlayStation 5 Product Detail](./screenshots/03-product-ps5.png) | ![Role Login Portal](./screenshots/04-login.png) |
+
+![About Us SSG Page](./screenshots/05-about.png)
+
+### Browser Walkthrough & Demo Checklist
+1. Open `https://shehabstore.vercel.app/login` → Click **Customer** (`shehab.customer@gmail.com`) → **Sign In**.
+2. Browse **PS5, Xbox Series X, Nintendo Switch OLED, Wii, PSP & Games** on `/catalog` (**ISR**), open `/catalog/SH-PS5-07` to submit a **Verified Customer Review**, and test GPS Country/Currency switching (Egypt `ج.م` / USA `$`).
+3. On `/checkout` (**CSR**), apply promo code **`SHEHAB10`** or **`GAMER20`** and complete your order.
+4. On `/track` (**CSR + WebSockets**), verify **Live Tracking Active**, click **Simulate Next Step** (triggers live stepper + bottom-left **Live Toast** + Navbar bell), and click **PDF Invoice** to print/save receipt.
+5. Open `/orders` (**SSR**) and `/about` (**SSG**), and test real-time chat between the storefront **Customer Service Widget** and `/support` (**Customer Service**).
