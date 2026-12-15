@@ -27,6 +27,12 @@ const PROGRESS_SEQUENCE: OrderStatus[] = [
   'DELIVERED',
 ];
 
+const PROMO_RULES: Record<string, { discountPercent: number; minSubtotal: number; label: string }> = {
+  SHEHAB10: { discountPercent: 10, minSubtotal: 0, label: '10% Storewide Launch Discount' },
+  GAMER20: { discountPercent: 20, minSubtotal: 100, label: '20% Gaming Console & Titles Deal ($100+)' },
+  VIP15: { discountPercent: 15, minSubtotal: 50, label: '15% VIP Member Reward ($50+)' },
+};
+
 @Injectable()
 export class OrdersService {
   constructor(
@@ -35,14 +41,61 @@ export class OrdersService {
     private readonly notificationsClient: NotificationsClientService,
   ) {}
 
+  validatePromoCode(rawCode: string, subtotal: number) {
+    const code = rawCode.trim().toUpperCase();
+    const rule = PROMO_RULES[code];
+    if (!rule) {
+      throw new BadRequestException(`Invalid promo code: ${code}`);
+    }
+    if (subtotal < rule.minSubtotal) {
+      throw new BadRequestException(
+        `Promo code ${code} requires a minimum subtotal of $${rule.minSubtotal}`,
+      );
+    }
+
+    const discountAmount = Math.round(subtotal * (rule.discountPercent / 100) * 100) / 100;
+    const finalTotal = Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100);
+
+    return {
+      valid: true,
+      code,
+      label: rule.label,
+      discountPercent: rule.discountPercent,
+      discountAmount,
+      finalTotal,
+    };
+  }
+
   async createOrder(user: AuthUser, dto: CreateOrderDto) {
+    const cleanPromo = dto.promoCode?.trim().toUpperCase();
+    if (cleanPromo && !PROMO_RULES[cleanPromo]) {
+      throw new BadRequestException(`Invalid promo code: ${cleanPromo}`);
+    }
+
     // Step 1: Integrate with Teammate Inventory Service to validate & reserve stock
     const reservedItems = await this.inventoryClient.reserveStock(dto.items);
 
-    const totalAmount = reservedItems.reduce(
+    const subtotalAmount = reservedItems.reduce(
       (sum, item) => sum + item.unitPrice * item.quantity,
       0,
     );
+
+    let discountAmount = 0;
+    let totalAmount = subtotalAmount;
+    let appliedPromo: string | undefined;
+
+    if (cleanPromo) {
+      try {
+        const promo = this.validatePromoCode(cleanPromo, subtotalAmount);
+        discountAmount = promo.discountAmount;
+        totalAmount = promo.finalTotal;
+        appliedPromo = promo.code;
+      } catch (err) {
+        await this.inventoryClient.releaseStock(dto.items);
+        throw err;
+      }
+    }
+
     const orderNumber = `NC-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
 
     let savedOrder: OrderDocument;
@@ -52,13 +105,18 @@ export class OrdersService {
         userId: user.sub,
         customerEmail: user.email,
         items: reservedItems,
+        subtotalAmount,
+        discountAmount,
+        promoCode: appliedPromo,
         totalAmount,
         shippingAddress: dto.shippingAddress,
         status: 'PENDING',
         timeline: [
           {
             status: 'PENDING',
-            note: 'Order placed and stock reserved for dispatch',
+            note: appliedPromo
+              ? `Order placed with promo ${appliedPromo} (-$${discountAmount.toFixed(2)}) and stock reserved`
+              : 'Order placed and stock reserved for dispatch',
             timestamp: new Date(),
           },
         ],

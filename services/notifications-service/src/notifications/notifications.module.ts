@@ -7,11 +7,16 @@ import { NotificationsController } from './notifications.controller';
 import { NotificationsGateway } from './notifications.gateway';
 import { NotificationsService } from './notifications.service';
 import { Notification, NotificationSchema } from './schemas/notification.schema';
+import {
+  SupportMessage,
+  SupportMessageSchema,
+} from './schemas/support-message.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: Notification.name, schema: NotificationSchema },
+      { name: SupportMessage.name, schema: SupportMessageSchema },
     ]),
     JwtModule.register({
       secret: process.env.JWT_SECRET || 'novacart_dev_jwt_secret_2026',

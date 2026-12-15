@@ -43,6 +43,15 @@ export class Order {
   @Prop({ type: [OrderLineItem], required: true })
   items!: OrderLineItem[];
 
+  @Prop({ min: 0 })
+  subtotalAmount?: number;
+
+  @Prop({ default: 0, min: 0 })
+  discountAmount?: number;
+
+  @Prop({ trim: true })
+  promoCode?: string;
+
   @Prop({ required: true, min: 0 })
   totalAmount!: number;
 

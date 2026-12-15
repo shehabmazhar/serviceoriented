@@ -1,6 +1,7 @@
 import { PackageCheck, Radio } from 'lucide-react';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
+import { InvoiceButton } from '@/components/InvoiceButton';
 import { PriceDisplay } from '@/components/PriceDisplay';
 import { API_GATEWAY_INTERNAL_URL, getProductVisual } from '@/lib/config';
 
@@ -10,6 +11,9 @@ interface OrderRecord {
   _id: string;
   orderNumber: string;
   customerEmail: string;
+  subtotalAmount?: number;
+  discountAmount?: number;
+  promoCode?: string;
   totalAmount: number;
   status: string;
   shippingAddress: string;
@@ -188,6 +192,7 @@ export default async function OrdersPage() {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap gap-2">
+                  <InvoiceButton order={order} />
                   <Link
                     href={`/track?orderId=${order._id}`}
                     className="store-btn-primary inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm"

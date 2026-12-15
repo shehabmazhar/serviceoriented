@@ -4,13 +4,29 @@ import {
   CheckCircle2,
   Headphones,
   Mail,
+  MessageSquare,
+  Radio,
   RefreshCw,
+  Send,
   XCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { io, Socket } from 'socket.io-client';
 import { AuthUser, getAuthToken, getAuthUser } from '@/lib/client-auth';
-import { API_GATEWAY_URL } from '@/lib/config';
+import { API_GATEWAY_URL, WS_URL } from '@/lib/config';
+
+interface SupportChatMessage {
+  _id?: string;
+  id?: string;
+  threadId: string;
+  senderId: string;
+  senderName: string;
+  senderEmail: string;
+  senderRole: string;
+  message: string;
+  createdAt?: string;
+}
 
 interface SupportOrder {
   _id: string;
@@ -31,6 +47,28 @@ export default function CustomerServicePortalPage() {
   const [busyId, setBusyId] = useState('');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [chatMessages, setChatMessages] = useState<SupportChatMessage[]>([]);
+  const [selectedThread, setSelectedThread] = useState('');
+  const [replyText, setReplyText] = useState('');
+  const [chatLive, setChatLive] = useState(false);
+
+  const loadChatMessages = useCallback(async (authToken: string) => {
+    try {
+      const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      const body = await res.json();
+      if (res.ok && Array.isArray(body?.data)) {
+        const list = body.data as SupportChatMessage[];
+        setChatMessages(list);
+        if (list.length > 0) {
+          setSelectedThread((prev) => prev || list[0].threadId);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const loadOrders = useCallback(async (authToken: string) => {
     setError('');
@@ -54,8 +92,52 @@ export default function CustomerServicePortalPage() {
     setToken(t);
     if (t && (u?.role === 'customer_service' || u?.role === 'admin')) {
       loadOrders(t);
+      loadChatMessages(t);
+
+      const socket: Socket = io(WS_URL, {
+        auth: { token: t },
+        transports: ['websocket', 'polling'],
+      });
+      socket.on('connect', () => setChatLive(true));
+      socket.on('disconnect', () => setChatLive(false));
+      socket.on('support:message', (msg: SupportChatMessage) => {
+        const msgId = String(msg._id || msg.id || `${Date.now()}`);
+        setChatMessages((prev) =>
+          prev.some((m) => String(m._id || m.id) === msgId) ? prev : [...prev, msg],
+        );
+        setSelectedThread((prev) => prev || msg.threadId);
+      });
+      return () => {
+        socket.disconnect();
+      };
     }
-  }, [loadOrders]);
+  }, [loadOrders, loadChatMessages]);
+
+  const handleSendReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !selectedThread || !replyText.trim()) return;
+    try {
+      const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ threadId: selectedThread, message: replyText.trim() }),
+      });
+      const body = await res.json();
+      if (res.ok && body?.data) {
+        const saved = body.data as SupportChatMessage;
+        const msgId = String(saved._id || saved.id || `${Date.now()}`);
+        setChatMessages((prev) =>
+          prev.some((m) => String(m._id || m.id) === msgId) ? prev : [...prev, saved],
+        );
+        setReplyText('');
+      }
+    } catch {
+      setError('Unable to send live chat reply.');
+    }
+  };
 
   const handleAction = async (
     orderId: string,
@@ -148,6 +230,111 @@ export default function CustomerServicePortalPage() {
           {error}
         </div>
       )}
+
+      {/* Real-Time WebSocket Customer Support Chat Desk */}
+      <section className="rounded-2xl border border-violet-200/80 bg-white/95 p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="h-5 w-5 text-violet-700" />
+            <div>
+              <h2 className="text-base font-black text-slate-900">
+                Live Customer Chat Inbox
+              </h2>
+              <p className="text-xs text-slate-500">
+                Messages from the storefront Customer Service widget arrive here via WebSockets
+              </p>
+            </div>
+          </div>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+              chatLive ? 'bg-violet-600 text-white' : 'bg-slate-200 text-slate-700'
+            }`}
+          >
+            <Radio className="h-3.5 w-3.5" />
+            {chatLive ? 'Live Support Socket Connected' : 'Connecting...'}
+          </span>
+        </div>
+
+        {chatMessages.length === 0 ? (
+          <p className="py-6 text-center text-xs text-slate-500">
+            No customer chat messages yet. Messages sent by signed-in shoppers from the chat widget appear here in real time.
+          </p>
+        ) : (
+          <div className="mt-4 grid gap-4 lg:grid-cols-12">
+            <div className="space-y-2 lg:col-span-4">
+              {Array.from(new Set(chatMessages.map((m) => m.threadId))).map((tid) => {
+                const sample = chatMessages.find(
+                  (m) => m.threadId === tid && m.senderRole === 'customer',
+                ) || chatMessages.find((m) => m.threadId === tid);
+                return (
+                  <button
+                    key={tid}
+                    type="button"
+                    onClick={() => setSelectedThread(tid)}
+                    className={`w-full rounded-xl border p-3 text-left text-xs transition ${
+                      selectedThread === tid
+                        ? 'border-violet-600 bg-violet-50 font-bold text-violet-900'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <div className="truncate font-bold">{sample?.senderName || 'Customer'}</div>
+                    <div className="truncate text-[11px] text-slate-500">
+                      {sample?.senderEmail || tid}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-8">
+              <div className="max-h-60 space-y-2 overflow-y-auto pr-1 text-xs">
+                {chatMessages
+                  .filter((m) => m.threadId === selectedThread)
+                  .map((m, idx) => {
+                    const isAgent =
+                      m.senderRole === 'customer_service' || m.senderRole === 'admin';
+                    return (
+                      <div
+                        key={m._id || m.id || idx}
+                        className={`flex flex-col ${isAgent ? 'items-end' : 'items-start'}`}
+                      >
+                        <div
+                          className={`max-w-[85%] rounded-2xl px-3.5 py-2 shadow-sm ${
+                            isAgent
+                              ? 'bg-[#110B29] text-white'
+                              : 'border border-violet-100 bg-white text-slate-800'
+                          }`}
+                        >
+                          <div className="text-[10px] font-bold opacity-75">
+                            {m.senderName} ({m.senderRole})
+                          </div>
+                          <div>{m.message}</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+
+              <form onSubmit={handleSendReply} className="mt-3 flex gap-2">
+                <input
+                  type="text"
+                  value={replyText}
+                  onChange={(e) => setReplyText(e.target.value)}
+                  placeholder="Reply to customer in real time..."
+                  className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-violet-600 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="store-btn-accent inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  <span>Send Reply</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="space-y-4">
         {orders.map((order) => (

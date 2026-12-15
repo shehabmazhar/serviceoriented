@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { io, Socket } from 'socket.io-client';
+import { InvoiceButton } from '@/components/InvoiceButton';
 import { getAuthToken } from '@/lib/client-auth';
 import { API_GATEWAY_URL, getProductVisual, WS_URL } from '@/lib/config';
 import { formatStorePrice, useStoreLocation } from '@/lib/location';
@@ -26,7 +27,11 @@ interface OrderItem {
 interface OrderRecord {
   _id: string;
   orderNumber: string;
+  customerEmail?: string;
   status: string;
+  subtotalAmount?: number;
+  discountAmount?: number;
+  promoCode?: string;
   totalAmount: number;
   shippingAddress: string;
   items: OrderItem[];
@@ -253,6 +258,7 @@ function TrackContent() {
 
         {activeOrder && (
           <div className="flex flex-wrap gap-2">
+            <InvoiceButton order={activeOrder} />
             <button
               type="button"
               disabled={

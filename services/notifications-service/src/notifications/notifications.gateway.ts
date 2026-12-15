@@ -40,8 +40,13 @@ export class NotificationsGateway
         if (payload?.sub) {
           const userRoom = `user:${payload.sub}`;
           await client.join(userRoom);
+          await client.join(`support:thread:${payload.sub}`);
+          if (payload.role === 'customer_service' || payload.role === 'admin') {
+            await client.join('support:agents');
+          }
           client.data.userId = payload.sub;
-          this.logger.log(`Client ${client.id} joined ${userRoom}`);
+          client.data.role = payload.role;
+          this.logger.log(`Client ${client.id} joined ${userRoom} (role=${payload.role || 'user'})`);
         }
       } catch {
         this.logger.warn(`Client ${client.id} connected with invalid JWT`);
@@ -114,5 +119,42 @@ export class NotificationsGateway
     this.logger.log(
       `Broadcasted ${notification.eventType} (${notification.status}) to user:${notification.userId} & order:${notification.orderId}`,
     );
+  }
+
+  @SubscribeMessage('joinSupportThread')
+  async handleJoinSupportThread(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() payload: { threadId: string },
+  ) {
+    if (payload?.threadId) {
+      const room = `support:thread:${payload.threadId}`;
+      await client.join(room);
+      return { subscribed: true, room };
+    }
+    return { subscribed: false };
+  }
+
+  emitSupportMessage(msg: {
+    _id?: unknown;
+    threadId: string;
+    senderId: string;
+    senderName: string;
+    senderEmail: string;
+    senderRole: string;
+    message: string;
+    createdAt?: Date;
+  }) {
+    const payload = {
+      id: msg._id ? String(msg._id) : undefined,
+      threadId: msg.threadId,
+      senderId: msg.senderId,
+      senderName: msg.senderName,
+      senderEmail: msg.senderEmail,
+      senderRole: msg.senderRole,
+      message: msg.message,
+      createdAt: msg.createdAt || new Date().toISOString(),
+    };
+    this.server.to(`support:thread:${msg.threadId}`).emit('support:message', payload);
+    this.server.to('support:agents').emit('support:message', payload);
   }
 }

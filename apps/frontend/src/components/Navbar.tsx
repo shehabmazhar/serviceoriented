@@ -12,6 +12,7 @@ import {
   Shield,
   ShoppingBag,
   Truck,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -53,6 +54,7 @@ export function Navbar() {
   const [cartCount, setCartCount] = useState(0);
   const [notifications, setNotifications] = useState<LiveNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [liveToast, setLiveToast] = useState<LiveNotification | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -112,6 +114,14 @@ export function Navbar() {
     socket.on('notification:new', (event: LiveNotification) => {
       setNotifications((prev) => [event, ...prev].slice(0, 15));
       setUnreadCount((prev) => prev + 1);
+      setLiveToast(event);
+      setTimeout(() => {
+        setLiveToast((current) =>
+          current && current.orderNumber === event.orderNumber && current.status === event.status
+            ? null
+            : current,
+        );
+      }, 6500);
     });
 
     return () => {
@@ -433,6 +443,35 @@ export function Navbar() {
           )}
         </div>
       </div>
+
+      {liveToast && (
+        <div className="fixed bottom-5 left-5 z-50 max-w-xs rounded-2xl border border-cyan-400/50 bg-[#110B29] p-4 text-white shadow-2xl">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <span className="inline-block rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                Live Update • {liveToast.status}
+              </span>
+              <div className="mt-1 text-xs font-black">{liveToast.title}</div>
+              <p className="mt-0.5 text-[11px] text-slate-300">{liveToast.message}</p>
+              <Link
+                href={`/track?orderId=${liveToast.orderId}`}
+                onClick={() => setLiveToast(null)}
+                className="mt-2 inline-block text-[11px] font-bold text-cyan-300 hover:underline"
+              >
+                Open Live Tracker →
+              </Link>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLiveToast(null)}
+              aria-label="Dismiss notification"
+              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

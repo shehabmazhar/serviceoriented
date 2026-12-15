@@ -9,8 +9,11 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreateProductDto, UpdateProductDto } from './dto/product.dto';
+import { CreateProductReviewDto } from './dto/review.dto';
 import { AdjustStockBatchDto } from './dto/stock-adjustment.dto';
+import { CustomerJwtPayload } from './guards/customer-jwt.guard';
 import { Product, ProductDocument } from './schemas/product.schema';
+import { ProductReview, ProductReviewDocument } from './schemas/review.schema';
 
 @Injectable()
 export class InventoryService implements OnModuleInit {
@@ -18,10 +21,13 @@ export class InventoryService implements OnModuleInit {
 
   constructor(
     @InjectModel(Product.name) private readonly productModel: Model<ProductDocument>,
+    @InjectModel(ProductReview.name)
+    private readonly reviewModel: Model<ProductReviewDocument>,
   ) {}
 
   async onModuleInit() {
     await this.seedCatalog();
+    await this.seedSampleReviews();
   }
 
   private async seedCatalog() {
@@ -289,5 +295,118 @@ export class InventoryService implements OnModuleInit {
       );
     }
     return { released: dto.items, status: 'RELEASED' };
+  }
+
+  private async seedSampleReviews() {
+    const existing = await this.reviewModel.countDocuments();
+    if (existing > 0) return;
+
+    const samples = [
+      {
+        sku: 'SH-PS5-07',
+        authorName: 'Karim Mansour',
+        authorEmail: 'karim.m@gmail.com',
+        rating: 5,
+        comment: 'Arrived in Cairo in under 24 hours! DualSense feedback feels unreal at 4K 120Hz.',
+        verifiedPurchase: true,
+      },
+      {
+        sku: 'SH-XBOX-08',
+        authorName: 'Youssef Adel',
+        authorEmail: 'youssef.a@outlook.com',
+        rating: 5,
+        comment: 'Silent cooling, instant Quick Resume, and original sealed warranty box.',
+        verifiedPurchase: true,
+      },
+      {
+        sku: 'SH-NSW-09',
+        authorName: 'Nour El-Din',
+        authorEmail: 'nour.d@gmail.com',
+        rating: 5,
+        comment: 'The OLED display colors pop even outdoors. Joy-Cons feel super crisp.',
+        verifiedPurchase: true,
+      },
+      {
+        sku: 'SH-WII-10',
+        authorName: 'Hana Tarek',
+        authorEmail: 'hana.t@yahoo.com',
+        rating: 5,
+        comment: 'Family game nights are back! Both motion remotes and HDMI adapter worked out of the box.',
+        verifiedPurchase: true,
+      },
+      {
+        sku: 'SH-PSP-11',
+        authorName: 'Omar Zaki',
+        authorEmail: 'omar.z@hotmail.com',
+        rating: 5,
+        comment: 'Cleanest collector PSP condition I have seen, battery lasts hours and screen is spotless.',
+        verifiedPurchase: true,
+      },
+      {
+        sku: 'NC-LAPTOP-01',
+        authorName: 'Salma Hassan',
+        authorEmail: 'salma.h@gmail.com',
+        rating: 5,
+        comment: 'Lightweight aerospace aluminum chassis and crazy fast compile speeds for full-stack work.',
+        verifiedPurchase: true,
+      },
+    ];
+
+    await this.reviewModel.insertMany(samples);
+  }
+
+  async getProductReviews(idOrSku: string) {
+    const product = await this.findBySkuOrId(idOrSku);
+    const reviews = await this.reviewModel
+      .find({ sku: product.sku })
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .lean();
+    return {
+      sku: product.sku,
+      averageRating: product.rating,
+      totalReviews: reviews.length,
+      reviews,
+    };
+  }
+
+  async addProductReview(
+    idOrSku: string,
+    user: CustomerJwtPayload,
+    dto: CreateProductReviewDto,
+  ) {
+    const product = await this.findBySkuOrId(idOrSku);
+    const authorEmail = user.email || 'customer@shehabstore.com';
+    const authorName =
+      user.fullName ||
+      authorEmail
+        .split('@')[0]
+        .replace(/[._-]/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+
+    const created = await this.reviewModel.create({
+      sku: product.sku,
+      authorName,
+      authorEmail,
+      rating: dto.rating,
+      comment: dto.comment.trim(),
+      verifiedPurchase: true,
+    });
+
+    const allReviews = await this.reviewModel.find({ sku: product.sku }).lean();
+    const avg =
+      allReviews.reduce((sum, r) => sum + r.rating, 0) / Math.max(1, allReviews.length);
+    const roundedRating = Math.round(avg * 10) / 10;
+
+    await this.productModel.updateOne(
+      { sku: product.sku },
+      { $set: { rating: roundedRating } },
+    );
+
+    return {
+      review: created.toObject(),
+      averageRating: roundedRating,
+      totalReviews: allReviews.length,
+    };
   }
 }

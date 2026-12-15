@@ -10,6 +10,7 @@ import {
 import Link from 'next/link';
 import { AddToCartButton } from '@/components/AddToCartButton';
 import { PriceDisplay } from '@/components/PriceDisplay';
+import { ProductReviews } from '@/components/ProductReviews';
 import {
   API_GATEWAY_INTERNAL_URL,
   FALLBACK_PRODUCTS,
@@ -200,6 +201,8 @@ export default async function ProductDetailPage({
           </div>
         </div>
       </div>
+
+      <ProductReviews sku={product.sku} initialRating={product.rating} />
     </div>
   );
 }

@@ -1,0 +1,32 @@
+name: SHEHAB STORE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies across microservices and frontend
+        run: npm run install:all
+
+      - name: Run Orders Service unit tests
+        run: npm --prefix services/orders-service test
+
+      - name: Run Notifications Service unit tests
+        run: npm --prefix services/notifications-service test
+
+      - name: Build all services and Next.js frontend
+        run: npm run build:all

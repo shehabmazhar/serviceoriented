@@ -6,6 +6,7 @@ import {
   MapPin,
   ShieldCheck,
   ShoppingBag,
+  Tag,
   Trash2,
   Truck,
 } from 'lucide-react';
@@ -35,6 +36,15 @@ export default function CheckoutPage() {
   const [gpsBusy, setGpsBusy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string;
+    label: string;
+    discountPercent: number;
+    discountAmount: number;
+  } | null>(null);
+  const [promoBusy, setPromoBusy] = useState(false);
+  const [promoMsg, setPromoMsg] = useState('');
 
   useEffect(() => {
     setCart(getCart());
@@ -79,7 +89,49 @@ export default function CheckoutPage() {
   };
 
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const discountAmount = appliedPromo
+    ? Math.round(subtotal * (appliedPromo.discountPercent / 100) * 100) / 100
+    : 0;
+  const total = Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100);
+
+  const handleApplyPromo = async (rawCode?: string) => {
+    const code = (rawCode ?? promoInput).trim().toUpperCase();
+    if (!code) return;
+    if (rawCode) setPromoInput(code);
+    const token = getAuthToken();
+    if (!token) {
+      setPromoMsg('Sign in first to validate promo codes.');
+      return;
+    }
+    setPromoBusy(true);
+    setPromoMsg('');
+    try {
+      const res = await fetch(`${API_GATEWAY_URL}/orders/validate-promo`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ code, subtotal }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body?.message || 'Invalid promo code');
+      const data = body?.data;
+      setAppliedPromo({
+        code: data.code,
+        label: data.label,
+        discountPercent: data.discountPercent,
+        discountAmount: data.discountAmount,
+      });
+      setPromoMsg(`${data.code} applied: ${data.label}`);
+    } catch (err) {
+      setAppliedPromo(null);
+      setPromoMsg(err instanceof Error ? err.message : 'Unable to apply promo code');
+    } finally {
+      setPromoBusy(false);
+    }
+  };
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,6 +157,7 @@ export default function CheckoutPage() {
         body: JSON.stringify({
           items: cart.map((i) => ({ sku: i.sku, quantity: i.quantity })),
           shippingAddress: formattedAddress,
+          ...(appliedPromo ? { promoCode: appliedPromo.code } : {}),
         }),
       });
 
@@ -272,11 +325,62 @@ export default function CheckoutPage() {
                 />
               </div>
 
+              <div className="border-t border-slate-100 pt-3">
+                <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-600">
+                  <Tag className="h-3.5 w-3.5 text-violet-600" />
+                  <span>Promo Code</span>
+                </label>
+                <div className="mt-1.5 flex gap-2">
+                  <input
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    placeholder="SHEHAB10"
+                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-violet-600 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={promoBusy}
+                    onClick={() => handleApplyPromo()}
+                    className="rounded-xl bg-[#120D2D] px-3.5 py-2 text-xs font-bold text-white hover:bg-violet-700 disabled:opacity-50"
+                  >
+                    {promoBusy ? '...' : 'Apply'}
+                  </button>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {['SHEHAB10', 'GAMER20', 'VIP15'].map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => handleApplyPromo(code)}
+                      className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-[10px] font-bold text-violet-700 hover:bg-violet-100"
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+                {promoMsg && (
+                  <p
+                    className={`mt-2 text-[11px] font-semibold ${
+                      appliedPromo ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    {promoMsg}
+                  </p>
+                )}
+              </div>
+
               <div className="space-y-2 border-t border-slate-100 pt-3 text-sm">
                 <div className="flex justify-between text-slate-600">
                   <span>Items ({totalCount})</span>
-                  <span>{formatStorePrice(total, location.code, true)}</span>
+                  <span>{formatStorePrice(subtotal, location.code, true)}</span>
                 </div>
+                {appliedPromo && discountAmount > 0 && (
+                  <div className="flex justify-between font-semibold text-emerald-700">
+                    <span>Promo ({appliedPromo.code} -{appliedPromo.discountPercent}%)</span>
+                    <span>-{formatStorePrice(discountAmount, location.code, true)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-slate-600">
                   <span>Express Shipping ({location.code})</span>
                   <span className="font-semibold text-violet-700">FREE</span>

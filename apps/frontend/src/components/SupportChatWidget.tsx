@@ -3,9 +3,21 @@
 import { Headphones, MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { io, Socket } from 'socket.io-client';
 import { getAuthToken, getAuthUser } from '@/lib/client-auth';
-import { API_GATEWAY_URL } from '@/lib/config';
+import { API_GATEWAY_URL, WS_URL } from '@/lib/config';
 import { useStoreLocation } from '@/lib/location';
+
+interface ServerSupportMsg {
+  id?: string;
+  _id?: string;
+  threadId: string;
+  senderId: string;
+  senderName: string;
+  senderRole: string;
+  message: string;
+  createdAt?: string;
+}
 
 interface ChatMessage {
   id: string;
@@ -26,6 +38,7 @@ export function SupportChatWidget() {
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [unread, setUnread] = useState(1);
+  const [wsLive, setWsLive] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
@@ -42,6 +55,85 @@ export function SupportChatWidget() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, typing, open]);
+
+  useEffect(() => {
+    const syncSupport = () => {
+      const token = getAuthToken();
+      const user = getAuthUser();
+      if (!token || !user) {
+        setWsLive(false);
+        return;
+      }
+
+      fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((body) => {
+          const list: ServerSupportMsg[] = body?.data || [];
+          if (list.length > 0) {
+            setMessages(
+              list.map((m) => ({
+                id: String(m._id || m.id || `${m.createdAt}-${Math.random()}`),
+                sender: m.senderId === user.id ? 'user' : 'agent',
+                text: m.message,
+                time: m.createdAt
+                  ? new Date(m.createdAt).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })
+                  : nowTime(),
+              })),
+            );
+          }
+        })
+        .catch(() => {});
+
+      const socket: Socket = io(WS_URL, {
+        auth: { token },
+        transports: ['websocket', 'polling'],
+      });
+      socket.on('connect', () => {
+        setWsLive(true);
+        socket.emit('joinSupportThread', { threadId: user.id });
+      });
+      socket.on('disconnect', () => setWsLive(false));
+      socket.on('support:message', (incoming: ServerSupportMsg) => {
+        if (incoming.threadId !== user.id) return;
+        const msgId = String(incoming.id || incoming._id || `${Date.now()}`);
+        setMessages((prev) => {
+          if (prev.some((p) => p.id === msgId)) return prev;
+          return [
+            ...prev,
+            {
+              id: msgId,
+              sender: incoming.senderId === user.id ? 'user' : 'agent',
+              text: incoming.message,
+              time: nowTime(),
+            },
+          ];
+        });
+        if (incoming.senderId !== user.id) {
+          setUnread((u) => u + 1);
+        }
+      });
+
+      return () => {
+        socket.disconnect();
+      };
+    };
+
+    let cleanup = syncSupport();
+    const onAuthChange = () => {
+      if (cleanup) cleanup();
+      cleanup = syncSupport();
+    };
+    window.addEventListener('novacart-auth-changed', onAuthChange);
+    return () => {
+      window.removeEventListener('novacart-auth-changed', onAuthChange);
+      if (cleanup) cleanup();
+    };
+  }, []);
 
   const pushAgentReply = (
     text: string,
@@ -147,19 +239,47 @@ export function SupportChatWidget() {
     }
   };
 
-  const handleSend = (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = input.trim();
     if (!text) return;
+
+    const token = getAuthToken();
+    const user = getAuthUser();
+    setInput('');
+
+    if (token && user) {
+      try {
+        const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ message: text }),
+        });
+        const body = await res.json();
+        if (res.ok && body?.data) {
+          const saved: ServerSupportMsg = body.data;
+          const id = String(saved._id || saved.id || `u-${Date.now()}`);
+          setMessages((prev) =>
+            prev.some((p) => p.id === id)
+              ? prev
+              : [...prev, { id, sender: 'user', text: saved.message, time: nowTime() }],
+          );
+          return;
+        }
+      } catch {
+        // fallback below if API temporarily unreachable
+      }
+    }
 
     setMessages((prev) => [
       ...prev,
       { id: `u-${Date.now()}`, sender: 'user', text, time: nowTime() },
     ]);
-    setInput('');
 
     const lower = text.toLowerCase();
-    const user = getAuthUser();
 
     if (lower.includes('order') || lower.includes('track') || lower.includes('طلب') || lower.includes('شحن')) {
       pushAgentReply(
@@ -209,7 +329,9 @@ export function SupportChatWidget() {
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-cyan-300">
                   <Sparkles className="h-2.5 w-2.5" />
-                  <span>Online • {location.flag} {location.name}</span>
+                  <span>
+                    {wsLive ? 'Live Chat Active' : 'Online'} • {location.flag} {location.name}
+                  </span>
                 </div>
               </div>
             </div>
