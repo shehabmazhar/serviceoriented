@@ -62,10 +62,10 @@ All HTTP responses from `orders-service` and `notifications-service` pass throug
 | Method | Path (Service / Gateway) | Purpose | Auth / Guard |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/orders` (`/api/orders`) | Create order, reserve stock in teammate Inventory Service, emit WebSocket event | `JwtAuthGuard` |
-| `GET` | `/orders` (`/api/orders`) | List logged-in customer's orders (or all orders for `admin`/`staff`) | `JwtAuthGuard` |
-| `GET` | `/orders/stats` (`/api/orders/stats`) | Aggregate total orders, revenue, and counts by status | `JwtAuthGuard` + `RolesGuard('admin','staff')` |
+| `GET` | `/orders` (`/api/orders`) | List logged-in customer's orders (or all orders for `admin`/`staff`/`delivery`/`customer_service`) | `JwtAuthGuard` |
+| `GET` | `/orders/stats` (`/api/orders/stats`) | Aggregate total orders, revenue, and counts by status | `JwtAuthGuard` + `RolesGuard('admin','staff','delivery','customer_service')` |
 | `GET` | `/orders/:id` (`/api/orders/:id`) | Get single order details & timeline (validates `ObjectId` via pipe) | `JwtAuthGuard` + `ParseObjectIdPipe` |
-| `PATCH` | `/orders/:id/status` (`/api/orders/:id/status`) | Update order status (`CONFIRMED`, `PACKING`, `SHIPPED`, `DELIVERED`, `CANCELLED`) | `JwtAuthGuard` + `RolesGuard('admin','staff')` |
+| `PATCH` | `/orders/:id/status` (`/api/orders/:id/status`) | Update order status (`CONFIRMED`, `PACKING`, `SHIPPED`, `DELIVERED`, `CANCELLED`) | `JwtAuthGuard` + `RolesGuard('admin','staff','delivery','customer_service')` |
 | `POST` | `/orders/:id/advance-demo` (`/api/orders/:id/advance-demo`) | Advance own order to next fulfillment stage for live WebSocket demo | `JwtAuthGuard` + `ParseObjectIdPipe` |
 | `DELETE` | `/orders/:id` (`/api/orders/:id`) | Cancel order and release reserved stock back to teammate Inventory Service | `JwtAuthGuard` + `ParseObjectIdPipe` |
 | `GET` | `/health` | Health check for `orders-service` | Public |
@@ -218,10 +218,10 @@ Defined in `services/notifications-service/src/notifications/schemas/notificatio
    - `order:update` → room `order:<orderId>` (updates `/track` progress stepper & live feed instantly)
 
 ### How to Test WebSockets
-1. Log in as Demo Customer on `/login`.
+1. Open `/login`, click **Customer** (`shehab.customer@gmail.com`) → **Sign In**.
 2. Add any product on `/catalog` and complete checkout on `/checkout`. You are redirected to `/track?orderId=...`.
-3. Verify the green badge **WebSocket Connected (`<socketId>`)** appears at the top right.
-4. Click **Advance Order Status (Live WS Push)** — observe the progress stepper jump from `PENDING` → `CONFIRMED` → `PACKING` → `SHIPPED` → `DELIVERED`, the live WebSocket feed populate immediately, and the Navbar notification bell increment with zero page reload.
+3. Verify the **Live Tracking Active** status pill appears at the top right (backed by an authenticated `socket.io-client` connection).
+4. Click **Simulate Next Step** (or update the order from `/delivery` / `/support` / `/admin`) — observe the progress stepper jump from `PENDING` → `CONFIRMED` → `PACKING` → `SHIPPED` → `DELIVERED`, the Live Status Feed populate immediately, and the Navbar notification bell increment with zero page reload.
 
 ---
 
@@ -229,10 +229,10 @@ Defined in `services/notifications-service/src/notifications/schemas/notificatio
 
 | Route | File Path | Rendering Method | Reason |
 | :--- | :--- | :--- | :--- |
-| `/about` | `apps/frontend/src/app/about/page.tsx` | **SSG** (`export const dynamic = 'force-static'`) | Static architecture overview and SLA documentation rarely change; pre-rendering at build time gives maximum performance and zero runtime server cost. |
-| `/catalog` & `/catalog/[id]` | `apps/frontend/src/app/catalog/page.tsx` & `apps/frontend/src/app/catalog/[id]/page.tsx` | **ISR** (`export const revalidate = 60`) | Product catalog and stock counts change periodically; ISR caches fast static HTML while refreshing data from Inventory Service every 60 seconds. |
+| `/about` | `apps/frontend/src/app/about/page.tsx` | **SSG** (`export const dynamic = 'force-static'`) | Brand story, fulfillment hubs, and contact policy rarely change; pre-rendering at build time gives maximum performance and zero runtime server cost. |
+| `/`, `/catalog`, `/catalog/[id]` | `apps/frontend/src/app/page.tsx`, `catalog/page.tsx`, `catalog/[id]/page.tsx` | **ISR** (`export const revalidate = 60`) | Storefront catalog and stock counts update periodically; ISR serves fast cached HTML while revalidating live inventory every 60 seconds. |
 | `/orders` | `apps/frontend/src/app/orders/page.tsx` | **SSR** (`export const dynamic = 'force-dynamic'`) | Order history is user-specific and requires reading the `novacart_token` cookie on the server per request with `cache: 'no-store'` so users always see live persisted status. |
-| `/track`, `/checkout`, `/login` | `apps/frontend/src/app/track/page.tsx`, `checkout/page.tsx`, `login/page.tsx` | **CSR** (`'use client'`) | Requires browser-only APIs (`localStorage`, `document.cookie`, interactive cart state, and persistent `socket.io-client` WebSocket connections). |
+| `/track`, `/checkout`, `/login`, `/admin`, `/delivery`, `/support` | `apps/frontend/src/app/track/page.tsx`, `checkout/page.tsx`, `login/page.tsx`, `admin/page.tsx`, `delivery/page.tsx`, `support/page.tsx` | **CSR** (`'use client'`) | Requires browser-only APIs (`localStorage`, `document.cookie`, GPS Geolocation, interactive cart state, role dashboards, and persistent `socket.io-client` WebSocket connections). |
 
 ---
 
@@ -248,7 +248,7 @@ Every required NestJS building block is implemented in **both** student microser
 | **Pipes** | `src/main.ts` (`ValidationPipe`), `src/common/pipes/parse-object-id.pipe.ts` (`ParseObjectIdPipe`) | `src/main.ts` (`ValidationPipe`), `src/common/pipes/parse-object-id.pipe.ts` (`ParseObjectIdPipe`) | Validates DTO payloads and rejects malformed MongoDB `ObjectId` route params (`400 Bad Request`) |
 | **Interceptor** | `src/common/interceptors/transform-logging.interceptor.ts` | `src/common/interceptors/transform-logging.interceptor.ts` | Measures execution duration, logs requests, and wraps responses in a standard JSON envelope |
 | **DTO** | `src/orders/dto/create-order.dto.ts`, `update-order-status.dto.ts`, `order-query.dto.ts` | `src/notifications/dto/create-notification-event.dto.ts`, `query-notifications.dto.ts` | Enforces strict input validation with `class-validator` & `class-transformer` |
-| **Guard** | `src/common/guards/jwt-auth.guard.ts`, `roles.guard.ts`, `roles.decorator.ts` | `src/common/guards/jwt-auth.guard.ts`, `internal-service.guard.ts` | Authenticates JWT Bearer tokens, enforces RBAC (`admin`/`staff`), and secures internal service-to-service event webhooks |
+| **Guard** | `src/common/guards/jwt-auth.guard.ts`, `roles.guard.ts`, `roles.decorator.ts` | `src/common/guards/jwt-auth.guard.ts`, `internal-service.guard.ts` | Authenticates JWT Bearer tokens, enforces RBAC (`admin`/`staff`/`delivery`/`customer_service`), and secures internal service-to-service event webhooks |
 
 ---
 
@@ -321,8 +321,9 @@ npm run verify:e2e
 This script verifies API Gateway routing, JWT login, Teammate Inventory stock reservation & release, `ParseObjectIdPipe` (`400`), `RolesGuard` (`403` vs `200`), real-time WebSocket `order:update` & `notification:new` delivery, and all Next.js rendering routes (`/about`, `/catalog`, `/orders`, `/track`).
 
 ### Browser Walkthrough & Demo Screenshots Checklist
-1. Open `http://localhost:3100/login` → Click **Demo Customer** → Sign In.
-2. Open `http://localhost:3100/catalog` (**ISR**) → Add **AeroBook Pro 14"** to cart.
-3. Open `http://localhost:3100/checkout` (**CSR**) → Click **Place Order**.
-4. On `http://localhost:3100/track` (**CSR + WebSockets**) → Click **Advance Order Status (Live WS Push)** and capture screenshot of the live progress bar, real-time WebSocket feed, and Navbar bell counter.
-5. Open `http://localhost:3100/orders` (**SSR**) and `http://localhost:3100/about` (**SSG**) to capture screenshots of server-rendered and static pages.
+1. Open `https://shehabstore.vercel.app/login` (or `http://localhost:3100/login`) → Click **Customer** (`shehab.customer@gmail.com`) → **Sign In**.
+2. Open `/catalog` (**ISR**) → Add **AeroBook Pro 14"** to bag (switch GPS country between Egypt `ج.م` and USA `$` in the header).
+3. Open `/checkout` (**CSR**) → Click **Complete Order**.
+4. On `/track` (**CSR + WebSockets**) → Verify **Live Tracking Active** badge, click **Simulate Next Step**, and capture screenshots of the live progress bar, real-time feed, and Navbar bell counter.
+5. Open `/orders` (**SSR**) and `/about` (**SSG**) to capture screenshots of server-rendered and static pages.
+6. Log in via `/login` using **Admin** (`shehab.admin@outlook.com`), **Delivery** (`shehab.delivery@yahoo.com`), and **Customer Service** (`shehab.support@hotmail.com`) to verify `/admin`, `/delivery`, and `/support`.
