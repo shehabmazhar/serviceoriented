@@ -52,23 +52,23 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/catalog?category=Consoles" className="hover:text-cyan-300">
+                PS5, Xbox &amp; Nintendo Consoles
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalog?category=Retro%20%26%20Wii" className="hover:text-cyan-300">
+                Nintendo Wii &amp; PSP Handhelds
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalog?category=Games" className="hover:text-cyan-300">
+                Games &amp; Controllers
+              </Link>
+            </li>
+            <li>
               <Link href="/catalog?category=Laptops" className="hover:text-cyan-300">
-                Laptops &amp; Workstations
-              </Link>
-            </li>
-            <li>
-              <Link href="/catalog?category=Audio" className="hover:text-cyan-300">
-                Studio Audio &amp; Headphones
-              </Link>
-            </li>
-            <li>
-              <Link href="/catalog?category=Monitors" className="hover:text-cyan-300">
-                4K Reference Monitors
-              </Link>
-            </li>
-            <li>
-              <Link href="/catalog?category=Accessories" className="hover:text-cyan-300">
-                Keyboards, Mice &amp; Docks
+                Laptops &amp; Studio Gear
               </Link>
             </li>
           </ul>

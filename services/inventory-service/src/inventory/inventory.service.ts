@@ -25,9 +25,6 @@ export class InventoryService implements OnModuleInit {
   }
 
   private async seedCatalog() {
-    const count = await this.productModel.countDocuments();
-    if (count > 0) return;
-
     const products = [
       {
         sku: 'NC-LAPTOP-01',
@@ -83,10 +80,108 @@ export class InventoryService implements OnModuleInit {
         rating: 4.7,
         description: 'Dual 4K HDMI, 2.5G Ethernet, SD UHS-II, and 100W pass-through charging.',
       },
+      {
+        sku: 'SH-PS5-07',
+        name: 'PlayStation 5 Slim 1TB Console',
+        category: 'Consoles',
+        price: 499,
+        stock: 20,
+        rating: 4.9,
+        imageUrl: '/images/products/ps5.svg',
+        description:
+          'Ultra-high-speed 1TB NVMe SSD next-gen console with 4K ray tracing and DualSense wireless controller.',
+      },
+      {
+        sku: 'SH-XBOX-08',
+        name: 'Xbox Series X 1TB Console',
+        category: 'Consoles',
+        price: 479,
+        stock: 22,
+        rating: 4.8,
+        imageUrl: '/images/products/xbox.svg',
+        description:
+          'True 4K 120FPS powerhouse console with 1TB custom SSD, Quick Resume, and Xbox wireless controller.',
+      },
+      {
+        sku: 'SH-NSW-09',
+        name: 'Nintendo Switch OLED Edition',
+        category: 'Consoles',
+        price: 349,
+        stock: 30,
+        rating: 4.9,
+        imageUrl: '/images/products/nintendo-switch.svg',
+        description:
+          '7-inch vibrant OLED hybrid handheld and TV console with Neon Blue & Red Joy-Con controllers.',
+      },
+      {
+        sku: 'SH-WII-10',
+        name: 'Nintendo Wii Motion Family Bundle',
+        category: 'Retro & Wii',
+        price: 219,
+        stock: 15,
+        rating: 4.7,
+        imageUrl: '/images/products/wii.svg',
+        description:
+          'Classic family motion-gaming console with dual wireless motion remotes, sensor bar, and sports pack.',
+      },
+      {
+        sku: 'SH-PSP-11',
+        name: 'PSP Collector Handheld Edition',
+        category: 'Retro & Wii',
+        price: 179,
+        stock: 18,
+        rating: 4.8,
+        imageUrl: '/images/products/psp.svg',
+        description:
+          'Collector piano-black PlayStation Portable handheld with 4.3-inch widescreen display and memory card.',
+      },
+      {
+        sku: 'SH-GAME-12',
+        name: 'Cyber Odyssey PS5 / Xbox Disc Edition',
+        category: 'Games',
+        price: 69,
+        stock: 55,
+        rating: 4.9,
+        imageUrl: '/images/products/game-ps5.svg',
+        description:
+          'AAA action-RPG physical disc edition with 4K HDR visuals, steelbook cover, and expansion pass.',
+      },
+      {
+        sku: 'SH-GAME-13',
+        name: 'Super Kart World Switch Cartridge',
+        category: 'Games',
+        price: 59,
+        stock: 65,
+        rating: 4.9,
+        imageUrl: '/images/products/game-switch.svg',
+        description:
+          '48-track arcade multiplayer racing adventure cartridge for Nintendo Switch family and online play.',
+      },
+      {
+        sku: 'SH-GAME-14',
+        name: 'Pro RGB Gamepad & Charge Dock',
+        category: 'Games',
+        price: 89,
+        stock: 40,
+        rating: 4.8,
+        imageUrl: '/images/products/games-bundle.svg',
+        description:
+          'Hall-effect wireless gaming controller with magnetic RGB charging dock for consoles and PC.',
+      },
     ];
 
-    await this.productModel.insertMany(products);
-    this.logger.log(`Seeded ${products.length} catalog products into novacart_inventory`);
+    let inserted = 0;
+    for (const p of products) {
+      const exists = await this.productModel.findOne({ sku: p.sku }).lean();
+      if (!exists) {
+        await this.productModel.create(p);
+        inserted += 1;
+      }
+    }
+
+    if (inserted > 0) {
+      this.logger.log(`Seeded ${inserted} catalog products into novacart_inventory`);
+    }
   }
 
   async findAll(category?: string) {

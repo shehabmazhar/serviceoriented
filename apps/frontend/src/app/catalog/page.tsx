@@ -34,8 +34,9 @@ export default async function CatalogPage() {
           SHEHAB STORE Catalog
         </h1>
         <p className="mt-1 text-xs text-slate-600">
-          Explore our latest laptops, studio headphones, 4K monitors, and desktop
-          essentials with express delivery in Egypt &amp; the United States.
+          Explore our PlayStation, Xbox, Nintendo Switch, Wii, PSP consoles, physical
+          games, laptops, and studio essentials with express delivery in Egypt &amp; the
+          United States.
         </p>
       </div>
 

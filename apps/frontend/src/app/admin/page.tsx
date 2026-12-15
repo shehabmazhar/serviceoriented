@@ -526,6 +526,9 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setNewCategory(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-semibold"
                 >
+                  <option value="Consoles">Consoles</option>
+                  <option value="Retro & Wii">Retro &amp; Wii</option>
+                  <option value="Games">Games</option>
                   <option value="Laptops">Laptops</option>
                   <option value="Audio">Audio</option>
                   <option value="Monitors">Monitors</option>

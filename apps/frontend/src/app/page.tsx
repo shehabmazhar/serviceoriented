@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Award,
+  Gamepad2,
   Globe2,
   Radio,
   ShieldCheck,
@@ -13,6 +14,7 @@ import { ProductCard } from '@/components/ProductCard';
 import {
   API_GATEWAY_INTERNAL_URL,
   FALLBACK_PRODUCTS,
+  getProductVisual,
   ProductItem,
 } from '@/lib/config';
 
@@ -35,9 +37,38 @@ async function fetchFeaturedProducts(): Promise<ProductItem[]> {
 
 export default async function HomePage() {
   const products = await fetchFeaturedProducts();
-  const spotlight = products[0];
+  const spotlight =
+    products.find((p) => p.sku === 'SH-PS5-07') || products[0];
+  const spotlightVisual = spotlight
+    ? getProductVisual(spotlight.sku, spotlight.price, spotlight.imageUrl)
+    : null;
+
+  const gamingConsoles = products.filter(
+    (p) => p.category === 'Consoles' || p.category === 'Retro & Wii' || p.category === 'Games',
+  );
+  const studioGear = products.filter(
+    (p) => p.category !== 'Consoles' && p.category !== 'Retro & Wii' && p.category !== 'Games',
+  );
 
   const categoryShowcases = [
+    {
+      title: 'Next-Gen Consoles',
+      category: 'Consoles',
+      image: '/images/products/ps5.svg',
+      subtitle: 'PS5, Xbox Series X & Switch',
+    },
+    {
+      title: 'Nintendo Wii & PSP',
+      category: 'Retro & Wii',
+      image: '/images/products/psp.svg',
+      subtitle: 'Classic Handheld & Motion',
+    },
+    {
+      title: 'Games & Controllers',
+      category: 'Games',
+      image: '/images/products/game-ps5.svg',
+      subtitle: 'Discs, Cartridges & Pads',
+    },
     {
       title: 'Workstations',
       category: 'Laptops',
@@ -51,16 +82,10 @@ export default async function HomePage() {
       subtitle: 'ANC Wireless Gear',
     },
     {
-      title: '4K Monitors',
+      title: '4K Monitors & Desk',
       category: 'Monitors',
       image: '/images/products/monitor.jpg',
-      subtitle: 'Color-Calibrated IPS',
-    },
-    {
-      title: 'Desk Hardware',
-      category: 'Accessories',
-      image: '/images/products/keyboard.jpg',
-      subtitle: 'Keyboards, Mice & Docks',
+      subtitle: 'Displays, Keyboards & Docks',
     },
   ];
 
@@ -75,28 +100,35 @@ export default async function HomePage() {
           <div className="relative z-10 space-y-5">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold text-cyan-300">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>SHEHAB STORE • 2026 Studio Edition</span>
+              <span>SHEHAB STORE • Consoles, Games &amp; Studio Tech</span>
             </div>
 
             <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
-              Next-Level Studio Gear.{' '}
+              Gaming Consoles &amp; Studio Gear.{' '}
               <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
                 Delivered Express.
               </span>
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Curated workstations, studio headphones, 4K IPS displays, and mechanical desk
-              gear — priced dynamically in EGP or USD and tracked live to your door in Egypt
-              and the United States.
+              Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii bundles,
+              collector PSPs, physical games, and studio workstations — priced in EGP or
+              USD with live delivery tracking in Egypt and the United States.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
-                href="/catalog"
+                href="/catalog?category=Consoles"
                 className="store-btn-accent inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-lg transition"
               >
-                <span>Shop Collection</span>
+                <Gamepad2 className="h-4 w-4" />
+                <span>Shop Gaming Consoles</span>
+              </Link>
+              <Link
+                href="/catalog"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                <span>All Products</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -119,15 +151,15 @@ export default async function HomePage() {
               <span>GPS Auto-Currency</span>
             </div>
             <div>
-              <span className="block text-lg font-black text-violet-300">2 Years</span>
-              <span>Hardware Warranty</span>
+              <span className="block text-lg font-black text-violet-300">PS5 • Xbox • Wii</span>
+              <span>Full Console Lineup</span>
             </div>
           </div>
         </div>
 
         {/* Right Hero Column: Lifestyle Showcase + Spotlight Drop Card */}
         <div className="flex flex-col gap-5 lg:col-span-4">
-          <div className="relative flex-1 overflow-hidden rounded-3xl border border-violet-100 bg-[#110B29] shadow-lg min-h-[210px]">
+          <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-3xl border border-violet-100 bg-[#110B29] shadow-lg">
             <img
               src="/images/hero-banner.jpg"
               alt="SHEHAB STORE Flagship Setup"
@@ -135,28 +167,28 @@ export default async function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#110B29]/90 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-              <span className="font-bold">2026 Creator Desk Series</span>
+              <span className="font-bold">2026 Gaming &amp; Creator Drop</span>
               <Link href="/catalog" className="font-bold text-cyan-300 hover:underline">
                 Explore →
               </Link>
             </div>
           </div>
 
-          {spotlight && (
+          {spotlight && spotlightVisual && (
             <Link
               href={`/catalog/${encodeURIComponent(spotlight.sku)}`}
               className="group flex items-center gap-4 rounded-3xl border border-violet-100 bg-white/95 p-4 shadow-md backdrop-blur transition hover:border-violet-400 hover:shadow-xl"
             >
               <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F3F1FA] p-2">
                 <img
-                  src="/images/products/laptop.jpg"
+                  src={spotlightVisual.image}
                   alt={spotlight.name}
                   className="h-full w-full object-contain transition group-hover:scale-105"
                 />
               </div>
               <div className="min-w-0 flex-1">
                 <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold text-violet-700">
-                  Spotlight Drop
+                  Gaming Spotlight
                 </span>
                 <div className="mt-1 truncate text-sm font-black text-[#120D2D]">
                   {spotlight.name}
@@ -171,7 +203,7 @@ export default async function HomePage() {
       </section>
 
       {/* Department Pills */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categoryShowcases.map((cat) => (
           <Link
             key={cat.category}
@@ -229,7 +261,39 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured Catalog Grid */}
+      {/* Gaming Consoles & Games Section */}
+      {gamingConsoles.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-0.5 text-[11px] font-bold text-violet-700">
+                <Gamepad2 className="h-3.5 w-3.5" />
+                <span>PlayStation • Xbox • Nintendo • Wii • PSP</span>
+              </div>
+              <h2 className="mt-2 text-2xl font-black tracking-tight text-[#120D2D]">
+                Gaming Consoles, Handhelds &amp; Games
+              </h2>
+              <p className="text-xs text-slate-500">
+                Current-gen powerhouses, classic motion &amp; handheld consoles, and collector titles
+              </p>
+            </div>
+            <Link
+              href="/catalog?category=Consoles"
+              className="text-sm font-bold text-violet-700 hover:text-violet-800 hover:underline"
+            >
+              Browse gaming catalog →
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {gamingConsoles.map((product) => (
+              <ProductCard key={product.sku} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Featured Studio Gear Grid */}
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -249,7 +313,7 @@ export default async function HomePage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
+          {studioGear.map((product) => (
             <ProductCard key={product.sku} product={product} />
           ))}
         </div>
@@ -261,8 +325,8 @@ export default async function HomePage() {
           <Award className="h-6 w-6 text-violet-600" />
           <h3 className="text-base font-bold text-[#120D2D]">Curated Quality</h3>
           <p className="text-xs leading-relaxed text-slate-600">
-            Every laptop, display, and peripheral is verified for build precision, color
-            fidelity, and long-term durability before joining our catalog.
+            Every console, game edition, laptop, and display is verified for build precision,
+            authenticity, and long-term durability before joining our catalog.
           </p>
         </div>
         <div className="space-y-2">
@@ -277,8 +341,8 @@ export default async function HomePage() {
           <ShieldCheck className="h-6 w-6 text-rose-500" />
           <h3 className="text-base font-bold text-[#120D2D]">Dedicated Care Team</h3>
           <p className="text-xs leading-relaxed text-slate-600">
-            Need help choosing specs or adjusting a shipment? Our support specialists and
-            delivery coordinators are here to help every day.
+            Need help choosing specs, consoles, or adjusting a shipment? Our support
+            specialists and delivery coordinators are here to help every day.
           </p>
         </div>
       </section>
