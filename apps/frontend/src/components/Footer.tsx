@@ -2,12 +2,56 @@
 
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { getAuthUser } from '@/lib/client-auth';
 
 export function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [staffRole, setStaffRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncRole = () => {
+      const u = getAuthUser();
+      setStaffRole(
+        u && ['customer_service', 'delivery', 'admin'].includes(u.role)
+          ? u.role
+          : null,
+      );
+    };
+    syncRole();
+    window.addEventListener('novacart-auth-changed', syncRole);
+    return () => window.removeEventListener('novacart-auth-changed', syncRole);
+  }, []);
+
+  if (staffRole) {
+    return (
+      <footer className="mt-16 border-t border-cyan-950/30 bg-[#0B162C] text-slate-400">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs">
+          <div className="flex items-center gap-3">
+            <BrandLogo
+              darkText={false}
+              showTagline={false}
+              href={
+                staffRole === 'customer_service'
+                  ? '/support'
+                  : staffRole === 'delivery'
+                    ? '/delivery'
+                    : '/admin'
+              }
+            />
+            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-cyan-300">
+              Internal Staff Workspace ({staffRole.replace('_', ' ')})
+            </span>
+          </div>
+          <div>
+            SHEHAB STORE Operations Network • Internal Support &amp; Fulfillment Console
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();

@@ -189,6 +189,141 @@ export function Navbar() {
           ? { href: '/support', label: 'Support Desk', icon: Headphones }
           : null;
 
+  const isCustomerService = user?.role === 'customer_service';
+  const isDelivery = user?.role === 'delivery';
+  const isStaffWorkspace = isCustomerService || isDelivery;
+
+  useEffect(() => {
+    if (pathname === '/' && isCustomerService) {
+      router.replace('/support');
+    } else if (pathname === '/' && isDelivery) {
+      router.replace('/delivery');
+    }
+  }, [pathname, isCustomerService, isDelivery, router]);
+
+  if (isStaffWorkspace) {
+    return (
+      <header className="sticky top-0 z-50 border-b border-cyan-900/40 bg-[#0B162C] text-white shadow-lg">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-5">
+            <BrandLogo
+              darkText={false}
+              showTagline={false}
+              href={isCustomerService ? '/support' : '/delivery'}
+            />
+            <span className="hidden rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300 sm:inline-flex">
+              {isCustomerService ? 'Customer Service CRM' : 'Delivery Operations Portal'}
+            </span>
+
+            <nav className="hidden items-center gap-1.5 md:flex">
+              <Link
+                href={isCustomerService ? '/support' : '/delivery'}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                  pathname?.startsWith(isCustomerService ? '/support' : '/delivery')
+                    ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {isCustomerService ? (
+                  <Headphones className="h-3.5 w-3.5" />
+                ) : (
+                  <Truck className="h-3.5 w-3.5" />
+                )}
+                <span>{isCustomerService ? 'Support Inbox & Orders' : 'Dispatch Queue'}</span>
+              </Link>
+              <Link
+                href="/track"
+                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                  pathname?.startsWith('/track')
+                    ? 'bg-white/20 text-white'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                Live Shipment Lookup
+              </Link>
+              <Link
+                href="/catalog"
+                className="rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-400 hover:bg-white/10 hover:text-white"
+              >
+                Catalog Reference
+              </Link>
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setDropdownOpen((o) => !o)}
+                className="relative flex items-center justify-center rounded-xl border border-white/15 bg-white/10 p-2 text-slate-200 hover:bg-white/20"
+                aria-label="Live Alerts"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-black text-slate-950">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {dropdownOpen && (
+                <div className="absolute right-0 z-50 mt-2 w-80 rounded-2xl border border-slate-700 bg-[#0F1E3A] p-3.5 text-white shadow-2xl">
+                  <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-2">
+                    <span className="text-xs font-bold uppercase tracking-wide text-cyan-300">
+                      Operations Alerts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={markAllRead}
+                      className="text-xs font-semibold text-cyan-300 hover:underline"
+                    >
+                      Mark all read
+                    </button>
+                  </div>
+                  <div className="max-h-64 space-y-2 overflow-y-auto">
+                    {notifications.length === 0 ? (
+                      <p className="py-4 text-center text-xs text-slate-400">
+                        No recent alerts.
+                      </p>
+                    ) : (
+                      notifications.map((n, idx) => (
+                        <Link
+                          key={n.id || n._id || idx}
+                          href={`/track?orderId=${n.orderId}`}
+                          onClick={() => setDropdownOpen(false)}
+                          className="block rounded-xl border border-slate-700 bg-slate-900/70 p-2.5 text-xs hover:border-cyan-400"
+                        >
+                          <div className="font-bold text-white">{n.title}</div>
+                          <div className="mt-0.5 text-slate-300">{n.message}</div>
+                        </Link>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <span className="hidden rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 sm:inline">
+              {isCustomerService ? 'Agent' : 'Courier'}: {user?.fullName.split(' ')[0]}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                clearAuthSession();
+                router.push('/login');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-violet-100/80 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">

@@ -34,6 +34,7 @@ function nowTime() {
 
 export function SupportChatWidget() {
   const location = useStoreLocation();
+  const [hiddenForStaff, setHiddenForStaff] = useState(false);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -60,7 +61,12 @@ export function SupportChatWidget() {
     const syncSupport = () => {
       const token = getAuthToken();
       const user = getAuthUser();
-      if (!token || !user) {
+      const isStaff =
+        user?.role === 'customer_service' ||
+        user?.role === 'delivery' ||
+        user?.role === 'admin';
+      setHiddenForStaff(isStaff);
+      if (!token || !user || isStaff) {
         setWsLive(false);
         return;
       }
@@ -312,6 +318,10 @@ export function SupportChatWidget() {
       'Thank you for reaching out! A SHEHAB STORE customer service specialist has received your note. You can also reach us anytime at support@shehabstore.com.',
     );
   };
+
+  if (hiddenForStaff) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
