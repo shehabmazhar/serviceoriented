@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { PriceDisplay } from '@/components/PriceDisplay';
 import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { ProductReviews } from '@/components/ProductReviews';
+import { T } from '@/components/T';
 import {
   API_GATEWAY_INTERNAL_URL,
   FALLBACK_PRODUCTS,
@@ -71,7 +72,9 @@ export default async function ProductDetailPage({
           className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-teal-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Catalog ({product.category})</span>
+          <span>
+            <T en="Back to Catalog" ar="العودة للكتالوج" /> ({product.category})
+          </span>
         </Link>
       </div>
 
@@ -157,18 +160,29 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold text-slate-800">
                 <Truck className="h-4 w-4 text-teal-700" />
-                <span>Express delivery in Egypt &amp; United States</span>
+                <span>
+                  <T
+                    en="Express delivery in Egypt & United States"
+                    ar="توصيل سريع في مصر والولايات المتحدة"
+                  />
+                </span>
               </span>
               <span
                 className={`font-bold ${
                   product.stock > 0 ? 'text-teal-800' : 'text-rose-700'
                 }`}
               >
-                {product.stock > 0 ? `${product.stock} in stock` : 'Out of Stock'}
+                {product.stock > 0 ? (
+                  <>
+                    {product.stock} <T en="in stock" ar="متاح في المخزن" />
+                  </>
+                ) : (
+                  <T en="Out of Stock" ar="نفذت الكمية" />
+                )}
               </span>
             </div>
 
@@ -181,13 +195,16 @@ export default async function ProductDetailPage({
 
             <div className="flex flex-wrap gap-4 border-t border-slate-200/80 pt-3 text-[11px] text-slate-500">
               <span className="inline-flex items-center gap-1">
-                <Lock className="h-3.5 w-3.5" /> Encrypted Checkout
+                <Lock className="h-3.5 w-3.5" />{' '}
+                <T en="Encrypted Checkout" ar="دفع مشفر آمن" />
               </span>
               <span className="inline-flex items-center gap-1">
-                <ShieldCheck className="h-3.5 w-3.5" /> 2-Year Warranty
+                <ShieldCheck className="h-3.5 w-3.5" />{' '}
+                <T en="2-Year Warranty" ar="ضمان سنتين" />
               </span>
               <span className="inline-flex items-center gap-1">
-                <RotateCcw className="h-3.5 w-3.5" /> 30-Day Returns
+                <RotateCcw className="h-3.5 w-3.5" />{' '}
+                <T en="30-Day Returns" ar="استرجاع 30 يوم" />
               </span>
             </div>
           </div>

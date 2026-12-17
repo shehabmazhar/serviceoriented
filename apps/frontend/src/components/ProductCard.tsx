@@ -2,6 +2,7 @@ import { ShieldCheck, Star, Truck } from 'lucide-react';
 import Link from 'next/link';
 import { AddToCartButton } from '@/components/AddToCartButton';
 import { PriceDisplay } from '@/components/PriceDisplay';
+import { T } from '@/components/T';
 import { getProductVisual, ProductItem } from '@/lib/config';
 
 export function ProductCard({ product }: { product: ProductItem }) {
@@ -72,7 +73,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
               </div>
               <div className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
                 <Truck className="h-3 w-3 text-teal-600" />
-                <span>Express shipping</span>
+                <span><T en="Express shipping" ar="شحن سريع" /></span>
               </div>
             </div>
 
@@ -84,7 +85,13 @@ export function ProductCard({ product }: { product: ProductItem }) {
               }`}
             >
               <ShieldCheck className="h-3 w-3" />
-              {product.stock > 0 ? `${product.stock} in stock` : 'Sold out'}
+              {product.stock > 0 ? (
+                <>
+                  {product.stock} <T en="in stock" ar="متاح" />
+                </>
+              ) : (
+                <T en="Sold out" ar="نفذت الكمية" />
+              )}
             </span>
           </div>
 

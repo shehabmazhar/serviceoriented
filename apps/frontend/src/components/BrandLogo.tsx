@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useStorePreferences } from '@/lib/preferences';
 
 export function BrandLogo({
   darkText = true,
@@ -9,9 +12,12 @@ export function BrandLogo({
   showTagline?: boolean;
   href?: string;
 }) {
+  const { isDark, isAr } = useStorePreferences();
+  const useLightTextOnBrand = !darkText || isDark;
+
   const content = (
-    <span className="group inline-flex items-center gap-2.5 select-none">
-      {/* Battlefield 3 Tactical Glitch S-M Emblem */}
+    <span dir="ltr" className="group inline-flex items-center gap-2.5 select-none">
+      {/* Glitch S-M Emblem */}
       <span className="relative inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-md transition duration-300 group-hover:scale-105">
         <svg
           width="38"
@@ -33,7 +39,6 @@ export function BrandLogo({
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="40" height="40" rx="10" fill="url(#shehabLogoGrad)" />
-          {/* Soft Chromatic Signal Accent inside Emblem */}
           <path
             d="M27.5 13.5C27.5 11.567 25.933 10 24 10H15.5C13.015 10 11 12.015 11 14.5C11 16.985 13.015 19 15.5 19H24.5C26.985 19 29 21.015 29 23.5C29 25.985 26.985 28 24.5 28H15C13.067 28 11.5 26.433 11.5 24.5"
             transform="translate(-1.2, 0)"
@@ -66,17 +71,22 @@ export function BrandLogo({
           <span className="relative z-10 flex items-baseline gap-1.5 whitespace-nowrap uppercase">
             <span
               className={`text-base font-black tracking-[0.06em] sm:text-lg ${
-                darkText ? 'text-[#1E293B]' : 'text-white'
+                useLightTextOnBrand ? 'text-white' : 'text-[#1E293B]'
               }`}
             >
               SHEHAB
             </span>
-            <span className="bg-gradient-to-r from-teal-700 via-teal-600 to-slate-600 bg-clip-text text-base font-black tracking-[0.06em] text-transparent sm:text-lg">
+            <span
+              className={`bg-clip-text text-base font-black tracking-[0.06em] text-transparent sm:text-lg ${
+                useLightTextOnBrand
+                  ? 'bg-gradient-to-r from-teal-300 via-teal-400 to-sky-300'
+                  : 'bg-gradient-to-r from-teal-700 via-teal-600 to-slate-600'
+              }`}
+            >
               MAZHAR
             </span>
           </span>
 
-          {/* Soft Teal Signal Glitch Layer */}
           <span
             aria-hidden="true"
             className="bf3-glitch-layer-cyan flex items-baseline gap-1.5 whitespace-nowrap text-base font-black uppercase tracking-[0.06em] sm:text-lg"
@@ -85,7 +95,6 @@ export function BrandLogo({
             <span>MAZHAR</span>
           </span>
 
-          {/* Soft Mist-Blue Signal Glitch Layer */}
           <span
             aria-hidden="true"
             className="bf3-glitch-layer-orange flex items-baseline gap-1.5 whitespace-nowrap text-base font-black uppercase tracking-[0.06em] sm:text-lg"
@@ -94,7 +103,6 @@ export function BrandLogo({
             <span>MAZHAR</span>
           </span>
 
-          {/* Subtle Calm Accent Underline */}
           <span
             aria-hidden="true"
             className="bf3-flare-line pointer-events-none absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-teal-600/60 via-teal-300/70 to-slate-400/50"
@@ -103,11 +111,11 @@ export function BrandLogo({
 
         {showTagline && (
           <span
-            className={`mt-1 block text-[9.5px] font-bold tracking-[0.16em] uppercase ${
-              darkText ? 'text-slate-500' : 'text-slate-400'
+            className={`mt-1 block text-[9.5px] font-bold tracking-[0.14em] uppercase ${
+              useLightTextOnBrand ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
-            SHEHAB STORE • TECH &amp; GEAR
+            {isAr ? 'متجر شهاب • تقنية وألعاب' : 'SHEHAB STORE • TECH & GEAR'}
           </span>
         )}
       </span>

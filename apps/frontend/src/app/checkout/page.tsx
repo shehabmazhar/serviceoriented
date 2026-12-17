@@ -23,9 +23,11 @@ import {
   inferInitialLocation,
   StoreLocation,
 } from '@/lib/location';
+import { useStorePreferences } from '@/lib/preferences';
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { isAr } = useStorePreferences();
   const [staffUser, setStaffUser] = useState<AuthUser | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [location, setLocation] = useState<StoreLocation>({
@@ -201,18 +203,21 @@ export default function CheckoutPage() {
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
         <ShieldAlert className="mx-auto h-12 w-12 text-cyan-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
-          Staff Accounts Cannot Place Orders
+          {isAr ? 'حسابات الموظفين لا يمكنها إنشاء طلبات' : 'Staff Accounts Cannot Place Orders'}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          You are signed in as <strong>{staffUser.fullName}</strong> (
-          <code>{staffUser.role.replace('_', ' ')}</code>). Ordering and checkout are
-          reserved exclusively for Customer accounts.
+          {isAr ? 'أنت مسجل الدخول بحساب' : 'You are signed in as'}{' '}
+          <strong>{staffUser.fullName}</strong> (
+          <code>{staffUser.role.replace('_', ' ')}</code>).{' '}
+          {isAr
+            ? 'إتمام الطلبات متاح لحسابات العملاء فقط.'
+            : 'Ordering and checkout are reserved exclusively for Customer accounts.'}
         </p>
         <Link
           href={portalHref}
           className="mt-5 inline-block rounded-xl bg-[#0B162C] px-6 py-2.5 text-sm font-bold text-white hover:bg-cyan-700"
         >
-          Return to {staffUser.role.replace('_', ' ').toUpperCase()} Dashboard
+          {isAr ? 'العودة إلى لوحة التحكم' : `Return to ${staffUser.role.replace('_', ' ').toUpperCase()} Dashboard`}
         </Link>
       </div>
     );
@@ -224,16 +229,19 @@ export default function CheckoutPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
-              Shopping Bag &amp; Checkout
+              {isAr ? 'حقيبة التسوق وإتمام الطلب' : 'Shopping Bag & Checkout'}
             </h1>
             <p className="mt-1 text-xs text-slate-600">
-              Review your items, confirm your delivery country, and complete your order.
+              {isAr
+                ? 'راجع منتجاتك وأكد دولة التوصيل لإتمام الطلب.'
+                : 'Review your items, confirm your delivery country, and complete your order.'}
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800">
             <MapPin className="h-3.5 w-3.5 text-teal-700" />
             <span>
-              {location.flag} Delivering to {location.name}
+              {location.flag} {isAr ? 'التوصيل إلى' : 'Delivering to'}{' '}
+              {isAr ? (location.code === 'EG' ? 'مصر' : 'أمريكا') : location.name}
             </span>
           </div>
         </div>
@@ -243,16 +251,18 @@ export default function CheckoutPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <ShoppingBag className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
-            Your SHEHAB STORE bag is empty
+            {isAr ? 'حقيبة التسوق فارغة' : 'Your SHEHAB STORE bag is empty'}
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Browse workstations, audio gear, monitors, and accessories to add items.
+            {isAr
+              ? 'تصفح أجهزة الألعاب واللابتوبات والشاشات لإضافة منتجات.'
+              : 'Browse workstations, audio gear, monitors, and accessories to add items.'}
           </p>
           <Link
             href="/catalog"
             className="store-btn-accent mt-5 inline-block rounded-xl px-6 py-2.5 text-sm font-bold shadow-sm"
           >
-            Browse Catalog
+            {isAr ? 'تصفح الكتالوج' : 'Browse Catalog'}
           </Link>
         </div>
       ) : (
@@ -338,13 +348,17 @@ export default function CheckoutPage() {
             <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
               <div className="flex items-center gap-2 rounded-xl bg-teal-50 p-3 text-xs font-semibold text-teal-900">
                 <Truck className="h-4 w-4 shrink-0 text-teal-700" />
-                <span>Complimentary express shipping to {location.name}.</span>
+                <span>
+                  {isAr
+                    ? `شحن سريع مجاني إلى ${location.code === 'EG' ? 'مصر' : 'أمريكا'}.`
+                    : `Complimentary express shipping to ${location.name}.`}
+                </span>
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold uppercase tracking-wide text-slate-600">
-                    Shipping Address
+                    {isAr ? 'عنوان التوصيل' : 'Shipping Address'}
                   </label>
                   <button
                     type="button"
@@ -353,7 +367,11 @@ export default function CheckoutPage() {
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 hover:underline"
                   >
                     <Crosshair className="h-3 w-3" />
-                    <span>{gpsBusy ? 'Locating...' : 'Use GPS'}</span>
+                    <span>
+                      {gpsBusy
+                        ? isAr ? 'جاري التحديد...' : 'Locating...'
+                        : isAr ? 'تحديد بالـ GPS' : 'Use GPS'}
+                    </span>
                   </button>
                 </div>
                 <input
@@ -369,7 +387,7 @@ export default function CheckoutPage() {
               <div className="border-t border-slate-100 pt-3">
                 <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-600">
                   <Tag className="h-3.5 w-3.5 text-teal-700" />
-                  <span>Promo Code</span>
+                  <span>{isAr ? 'كود الخصم' : 'Promo Code'}</span>
                 </label>
                 <div className="mt-1.5 flex gap-2">
                   <input
@@ -385,7 +403,7 @@ export default function CheckoutPage() {
                     onClick={() => handleApplyPromo()}
                     className="rounded-xl bg-[#1E293B] px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50"
                   >
-                    {promoBusy ? '...' : 'Apply'}
+                    {promoBusy ? '...' : isAr ? 'تطبيق' : 'Apply'}
                   </button>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -413,7 +431,7 @@ export default function CheckoutPage() {
 
               <div className="space-y-2 border-t border-slate-100 pt-3 text-sm">
                 <div className="flex justify-between text-slate-600">
-                  <span>Items ({totalCount})</span>
+                  <span>{isAr ? `المنتجات (${totalCount})` : `Items (${totalCount})`}</span>
                   <span>{formatStorePrice(subtotal, location.code, true)}</span>
                 </div>
                 {appliedPromo && discountAmount > 0 && (
@@ -423,11 +441,11 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex justify-between text-slate-600">
-                  <span>Express Shipping ({location.code})</span>
-                  <span className="font-semibold text-teal-700">FREE</span>
+                  <span>{isAr ? `الشحن السريع (${location.code})` : `Express Shipping (${location.code})`}</span>
+                  <span className="font-semibold text-teal-700">{isAr ? 'مجاني' : 'FREE'}</span>
                 </div>
                 <div className="flex justify-between border-t border-slate-100 pt-2.5 text-lg font-black text-slate-900">
-                  <span>Order Total</span>
+                  <span>{isAr ? 'إجمالي الطلب' : 'Order Total'}</span>
                   <span>{formatStorePrice(total, location.code, true)}</span>
                 </div>
               </div>
@@ -444,7 +462,11 @@ export default function CheckoutPage() {
                 className="store-btn-accent flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold shadow-sm disabled:opacity-50"
               >
                 <ShoppingBag className="h-4 w-4" />
-                <span>{loading ? 'Processing Order...' : 'Complete Order'}</span>
+                <span>
+                  {loading
+                    ? isAr ? 'جاري تنفيذ الطلب...' : 'Processing Order...'
+                    : isAr ? 'تأكيد وإتمام الطلب' : 'Complete Order'}
+                </span>
               </button>
 
               <div className="space-y-1 pt-1 text-[11px] text-slate-500">

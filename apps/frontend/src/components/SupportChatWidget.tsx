@@ -7,6 +7,7 @@ import { io, Socket } from 'socket.io-client';
 import { getAuthToken, getAuthUser } from '@/lib/client-auth';
 import { API_GATEWAY_URL, WS_URL } from '@/lib/config';
 import { useStoreLocation } from '@/lib/location';
+import { useStorePreferences } from '@/lib/preferences';
 import {
   appendLocalSupportMessage,
   readLocalSupportMessages,
@@ -50,6 +51,7 @@ function nowTime(iso?: string) {
 
 export function SupportChatWidget() {
   const location = useStoreLocation();
+  const { isAr } = useStorePreferences();
   const [hiddenForStaff, setHiddenForStaff] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<TopicCategory>('All');
@@ -504,9 +506,9 @@ export function SupportChatWidget() {
       : QUICK_TOPICS.filter((t) => t.category === activeCategory);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end">
       {open && (
-        <div className="mb-3 flex h-[495px] w-[340px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl sm:w-[390px]">
+        <div className="mb-3 flex h-[495px] w-[min(92vw,390px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-[#1B2632] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-slate-600 text-white">
@@ -515,13 +517,15 @@ export function SupportChatWidget() {
               </span>
               <div className="leading-tight">
                 <div className="text-xs font-black tracking-wide">
-                  Customer Service
+                  {isAr ? 'خدمة العملاء المباشرة' : 'Customer Service'}
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-cyan-300">
                   <Sparkles className="h-2.5 w-2.5" />
                   <span>
-                    {wsLive ? 'Live Socket Connected' : 'Helpdesk Ready'} • {location.flag}{' '}
-                    {location.name}
+                    {wsLive
+                      ? isAr ? 'متصل الآن' : 'Live Socket Connected'
+                      : isAr ? 'الدعم جاهز' : 'Helpdesk Ready'}{' '}
+                    • {location.flag} {isAr ? (location.code === 'EG' ? 'مصر' : 'أمريكا') : location.name}
                   </span>
                 </div>
               </div>
@@ -627,7 +631,7 @@ export function SupportChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask in English or Arabic..."
+              placeholder={isAr ? 'اسأل بالعربي أو الإنجليزي...' : 'Ask in English or Arabic...'}
               className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
             />
             <button
@@ -653,7 +657,7 @@ export function SupportChatWidget() {
           <MessageCircle className="h-3.5 w-3.5" />
           <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-teal-300" />
         </span>
-        <span>Customer Service</span>
+        <span>{isAr ? 'خدمة العملاء' : 'Customer Service'}</span>
         {unread > 0 && !open && (
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-[10px] font-black text-white">
             {unread}

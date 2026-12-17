@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { getAuthUser } from '@/lib/client-auth';
+import { useStorePreferences } from '@/lib/preferences';
 
 export function Footer() {
+  const { isAr } = useStorePreferences();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [staffRole, setStaffRole] = useState<string | null>(null);
@@ -42,11 +44,13 @@ export function Footer() {
               }
             />
             <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-cyan-300">
-              Internal Staff Workspace ({staffRole.replace('_', ' ')})
+              {isAr ? 'لوحة عمل الفريق' : 'Internal Staff Workspace'} ({staffRole.replace('_', ' ')})
             </span>
           </div>
           <div>
-            SHEHAB STORE Operations Network • Internal Support &amp; Fulfillment Console
+            {isAr
+              ? 'شبكة عمليات متجر شهاب • وحدة الدعم والتنفيذ الداخلي'
+              : 'SHEHAB STORE Operations Network • Internal Support & Fulfillment Console'}
           </div>
         </div>
       </footer>
@@ -66,8 +70,9 @@ export function Footer() {
         <div className="space-y-3">
           <BrandLogo darkText={false} showTagline href="/" />
           <p className="text-xs leading-relaxed text-slate-400">
-            Flagship studio electronics, monitors, and custom peripherals delivered across
-            Egypt and the United States.
+            {isAr
+              ? 'أجهزة ألعاب، إلكترونيات استوديو، وشاشات احترافية بتوصيل سريع في مصر والولايات المتحدة.'
+              : 'Flagship studio electronics, monitors, and custom peripherals delivered across Egypt and the United States.'}
           </p>
           <div className="space-y-1.5 pt-1 text-xs text-slate-400">
             <div className="flex items-center gap-2">
@@ -76,43 +81,45 @@ export function Footer() {
             </div>
             <div className="flex items-center gap-2">
               <Phone className="h-3.5 w-3.5 text-cyan-400" />
-              <span>+20 2 5550 1940 • +1 (800) 555-0194</span>
+              <span dir="ltr">+20 2 5550 1940 • +1 (800) 555-0194</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-              <span>Cairo, Egypt &amp; New York, USA</span>
+              <span>
+                {isAr ? 'القاهرة، مصر ونيويورك، أمريكا' : 'Cairo, Egypt & New York, USA'}
+              </span>
             </div>
           </div>
         </div>
 
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-            Catalog
+            {isAr ? 'الكتالوج' : 'Catalog'}
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
               <Link href="/catalog" className="hover:text-cyan-300">
-                All Products
+                {isAr ? 'جميع المنتجات' : 'All Products'}
               </Link>
             </li>
             <li>
               <Link href="/catalog?category=Consoles" className="hover:text-cyan-300">
-                PS5, Xbox &amp; Nintendo Consoles
+                {isAr ? 'بلايستيشن 5، إكس بوكس وسويتش' : 'PS5, Xbox & Nintendo Consoles'}
               </Link>
             </li>
             <li>
               <Link href="/catalog?category=Retro%20%26%20Wii" className="hover:text-cyan-300">
-                Nintendo Wii &amp; PSP Handhelds
+                {isAr ? 'نينتندو Wii وأجهزة PSP' : 'Nintendo Wii & PSP Handhelds'}
               </Link>
             </li>
             <li>
               <Link href="/catalog?category=Games" className="hover:text-cyan-300">
-                Games &amp; Controllers
+                {isAr ? 'الألعاب وأذرع التحكم' : 'Games & Controllers'}
               </Link>
             </li>
             <li>
               <Link href="/catalog?category=Laptops" className="hover:text-cyan-300">
-                Laptops &amp; Studio Gear
+                {isAr ? 'لابتوبات ومعدات الاستوديو' : 'Laptops & Studio Gear'}
               </Link>
             </li>
           </ul>
@@ -120,32 +127,32 @@ export function Footer() {
 
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-            Customer Care
+            {isAr ? 'خدمة العملاء' : 'Customer Care'}
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
               <Link href="/about" className="hover:text-cyan-300">
-                About Us &amp; Contact Us
+                {isAr ? 'من نحن وتواصل معنا' : 'About Us & Contact Us'}
               </Link>
             </li>
             <li>
               <Link href="/track" className="hover:text-cyan-300">
-                Track Your Order
+                {isAr ? 'تتبّع طلبك مباشرة' : 'Track Your Order'}
               </Link>
             </li>
             <li>
               <Link href="/orders" className="hover:text-cyan-300">
-                Order History
+                {isAr ? 'سجل الطلبات' : 'Order History'}
               </Link>
             </li>
             <li>
               <Link href="/checkout" className="hover:text-cyan-300">
-                Shopping Bag
+                {isAr ? 'حقيبة التسوق' : 'Shopping Bag'}
               </Link>
             </li>
             <li>
               <Link href="/login" className="hover:text-cyan-300">
-                Sign In / Create Account
+                {isAr ? 'تسجيل الدخول / حساب جديد' : 'Sign In / Create Account'}
               </Link>
             </li>
           </ul>
@@ -153,17 +160,22 @@ export function Footer() {
 
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-            Newsletter
+            {isAr ? 'النشرة البريدية' : 'Newsletter'}
           </h3>
           <p className="mt-3 text-xs leading-relaxed text-slate-400">
-            Subscribe to receive early access to limited hardware drops, seasonal deals,
-            and tech guides.
+            {isAr
+              ? 'اشترك ليصلك إشعار مبكر بتخفيضات الأجهزة الجديدة والعروض الموسمية.'
+              : 'Subscribe to receive early access to limited hardware drops, seasonal deals, and tech guides.'}
           </p>
 
           {subscribed ? (
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-xs font-semibold text-cyan-200">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>Subscribed! Check your inbox for 10% off your first order.</span>
+              <span>
+                {isAr
+                  ? 'تم الاشتراك! استخدم كود SHEHAB10 لخصم 10%.'
+                  : 'Subscribed! Check your inbox for 10% off your first order.'}
+              </span>
             </div>
           ) : (
             <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
@@ -181,7 +193,7 @@ export function Footer() {
                 className="store-btn-accent inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>Join</span>
+                <span>{isAr ? 'اشترك' : 'Join'}</span>
               </button>
             </form>
           )}
@@ -189,7 +201,9 @@ export function Footer() {
       </div>
 
       <div className="border-t border-slate-700/60 px-4 py-5 text-center text-[11px] text-slate-400">
-        © 2026 SHEHAB STORE. All rights reserved. • Express Delivery in Egypt &amp; United States
+        {isAr
+          ? '© 2026 متجر شهاب مظهر. جميع الحقوق محفوظة • توصيل سريع في مصر والولايات المتحدة'
+          : '© 2026 SHEHAB STORE. All rights reserved. • Express Delivery in Egypt & United States'}
       </div>
     </footer>
   );

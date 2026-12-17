@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { getAuthToken } from '@/lib/client-auth';
 import { API_GATEWAY_URL } from '@/lib/config';
+import { useStorePreferences } from '@/lib/preferences';
 
 interface ReviewItem {
   _id: string;
@@ -22,6 +23,7 @@ export function ProductReviews({
   sku: string;
   initialRating: number;
 }) {
+  const { isAr } = useStorePreferences();
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [avgRating, setAvgRating] = useState(initialRating);
   const [rating, setRating] = useState(5);
@@ -92,10 +94,10 @@ export function ProductReviews({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
         <div>
           <h2 className="text-xl font-black text-slate-900">
-            Verified Customer Reviews
+            {isAr ? 'تقييمات العملاء الموثقة' : 'Verified Customer Reviews'}
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Live feedback stored for SKU {sku}
+            {isAr ? `آراء مباشرة للمنتج ${sku}` : `Live feedback stored for SKU ${sku}`}
           </p>
         </div>
 
@@ -106,7 +108,8 @@ export function ProductReviews({
               {avgRating.toFixed(1)} / 5.0
             </div>
             <div className="text-[11px] font-semibold text-teal-800">
-              {reviews.length} customer {reviews.length === 1 ? 'review' : 'reviews'}
+              {reviews.length}{' '}
+              {isAr ? 'تقييم' : `customer ${reviews.length === 1 ? 'review' : 'reviews'}`}
             </div>
           </div>
         </div>
@@ -121,12 +124,12 @@ export function ProductReviews({
             >
               <div className="flex items-center gap-2 text-sm font-black text-slate-900">
                 <MessageSquarePlus className="h-4 w-4 text-teal-700" />
-                <span>Write a Review</span>
+                <span>{isAr ? 'اكتب تقييمك' : 'Write a Review'}</span>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-600">
-                  Your Rating
+                  {isAr ? 'تقييمك' : 'Your Rating'}
                 </label>
                 <div className="mt-1.5 flex items-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -154,7 +157,7 @@ export function ProductReviews({
 
               <div>
                 <label className="block text-xs font-bold text-slate-600">
-                  Your Experience
+                  {isAr ? 'تجربتك مع المنتج' : 'Your Experience'}
                 </label>
                 <textarea
                   rows={3}
@@ -162,7 +165,11 @@ export function ProductReviews({
                   minLength={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Share build quality, performance, or delivery speed..."
+                  placeholder={
+                    isAr
+                      ? 'شاركنا رأيك في جودة التصنيع والأداء وسرعة التوصيل...'
+                      : 'Share build quality, performance, or delivery speed...'
+                  }
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
                 />
               </div>
@@ -183,19 +190,23 @@ export function ProductReviews({
                 disabled={busy}
                 className="store-btn-accent w-full rounded-xl py-2.5 text-xs font-bold shadow-sm disabled:opacity-50"
               >
-                {busy ? 'Publishing...' : 'Post Verified Review'}
+                {busy
+                  ? isAr ? 'جاري النشر...' : 'Publishing...'
+                  : isAr ? 'نشر التقييم' : 'Post Verified Review'}
               </button>
             </form>
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-center">
               <p className="text-xs font-semibold text-slate-700">
-                Sign in to rate this product and share your review.
+                {isAr
+                  ? 'سجّل الدخول لتقييم هذا المنتج ومشاركة تجربتك.'
+                  : 'Sign in to rate this product and share your review.'}
               </p>
               <Link
                 href="/login"
                 className="store-btn-accent mt-3 inline-block rounded-xl px-5 py-2 text-xs font-bold"
               >
-                Sign In to Review
+                {isAr ? 'سجّل الدخول للتقييم' : 'Sign In to Review'}
               </Link>
             </div>
           )}
@@ -204,7 +215,9 @@ export function ProductReviews({
         <div className="space-y-3 lg:col-span-7">
           {reviews.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
-              No reviews yet for this product. Be the first to review it!
+              {isAr
+                ? 'لا توجد تقييمات بعد لهذا المنتج. كن أول من يقيّمه!'
+                : 'No reviews yet for this product. Be the first to review it!'}
             </div>
           ) : (
             reviews.map((rev) => (
@@ -220,7 +233,7 @@ export function ProductReviews({
                     {rev.verifiedPurchase && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">
                         <CheckCircle2 className="h-3 w-3" />
-                        Verified Buyer
+                        {isAr ? 'مشتري موثق' : 'Verified Buyer'}
                       </span>
                     )}
                   </div>

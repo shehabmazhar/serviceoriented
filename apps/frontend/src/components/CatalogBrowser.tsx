@@ -5,8 +5,21 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductItem } from '@/lib/config';
+import { useStorePreferences } from '@/lib/preferences';
+
+const AR_CATEGORIES: Record<string, string> = {
+  All: 'الكل',
+  Consoles: 'أجهزة الألعاب',
+  'Retro & Wii': 'كلاسيك وWii',
+  Games: 'الألعاب',
+  Laptops: 'اللابتوبات',
+  Audio: 'الصوتيات',
+  Monitors: 'الشاشات',
+  Accessories: 'الإكسسوارات',
+};
 
 export function CatalogBrowser({ products }: { products: ProductItem[] }) {
+  const { isAr } = useStorePreferences();
   const searchParams = useSearchParams();
   const router = useRouter();
   const urlCategory = searchParams.get('category') || 'All';
@@ -61,7 +74,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
             <SlidersHorizontal className="h-3.5 w-3.5 text-teal-700" />
-            Category:
+            {isAr ? 'القسم:' : 'Category:'}
           </span>
           {categories.map((cat) => {
             const active = urlCategory === cat;
@@ -76,7 +89,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
                     : 'bg-slate-100/90 text-slate-700 hover:bg-teal-50 hover:text-teal-800'
                 }`}
               >
-                {cat}
+                {isAr ? AR_CATEGORIES[cat] || cat : cat}
               </button>
             );
           })}
@@ -95,7 +108,8 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="font-medium text-slate-500">
-            <strong className="text-[#1E293B]">{filtered.length}</strong> items
+            <strong className="text-[#1E293B]">{filtered.length}</strong>{' '}
+            {isAr ? 'منتج' : 'items'}
           </span>
           <select
             aria-label="Sort products"
@@ -103,10 +117,10 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
           >
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="rating">Highest Rated</option>
+            <option value="featured">{isAr ? 'المميزة' : 'Featured'}</option>
+            <option value="price-asc">{isAr ? 'السعر: الأقل للأعلى' : 'Price: Low to High'}</option>
+            <option value="price-desc">{isAr ? 'السعر: الأعلى للأقل' : 'Price: High to Low'}</option>
+            <option value="rating">{isAr ? 'الأعلى تقييماً' : 'Highest Rated'}</option>
           </select>
         </div>
       </div>
@@ -114,14 +128,16 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
       {filtered.length === 0 ? (
         <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <p className="text-sm font-semibold text-slate-700">
-            No products match your search or selected category.
+            {isAr
+              ? 'لا توجد منتجات مطابقة للبحث أو القسم المختار.'
+              : 'No products match your search or selected category.'}
           </p>
           <button
             type="button"
             onClick={clearFilters}
             className="store-btn-accent mt-4 rounded-2xl px-5 py-2.5 text-xs font-bold"
           >
-            Show All Products
+            {isAr ? 'عرض كل المنتجات' : 'Show All Products'}
           </button>
         </div>
       ) : (

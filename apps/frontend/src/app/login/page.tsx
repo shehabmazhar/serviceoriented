@@ -14,11 +14,13 @@ import { useState } from 'react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { AuthUser, saveAuthSession } from '@/lib/client-auth';
 import { API_GATEWAY_URL } from '@/lib/config';
+import { useStorePreferences } from '@/lib/preferences';
 
 type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { isAr } = useStorePreferences();
   const [mode, setMode] = useState<AuthMode>('login');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -172,17 +174,21 @@ export default function LoginPage() {
         </div>
         <p className="mt-2 text-xs text-slate-600">
           {isAuthTabs
-            ? 'Sign in to your account or register a new shopper profile'
-            : 'Recover account access securely via email verification'}
+            ? isAr
+              ? 'سجّل الدخول لحسابك أو أنشئ حساب عميل جديد'
+              : 'Sign in to your account or register a new shopper profile'
+            : isAr
+              ? 'استعادة حسابك بأمان عبر البريد الإلكتروني'
+              : 'Recover account access securely via email verification'}
         </p>
       </div>
 
       <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-7 shadow-lg backdrop-blur-md">
         <h1 className="mb-4 text-xl font-black text-slate-900">
-          {mode === 'login' && 'Welcome back'}
-          {mode === 'register' && 'Create your account'}
-          {mode === 'forgot' && 'Forgot your password?'}
-          {mode === 'reset' && 'Reset your password'}
+          {mode === 'login' && (isAr ? 'مرحباً بعودتك' : 'Welcome back')}
+          {mode === 'register' && (isAr ? 'إنشاء حساب جديد' : 'Create your account')}
+          {mode === 'forgot' && (isAr ? 'نسيت كلمة المرور؟' : 'Forgot your password?')}
+          {mode === 'reset' && (isAr ? 'تعيين كلمة مرور جديدة' : 'Reset your password')}
         </h1>
 
         {isAuthTabs && (
@@ -194,7 +200,7 @@ export default function LoginPage() {
                 mode === 'login' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
               }`}
             >
-              Sign In
+              {isAr ? 'تسجيل الدخول' : 'Sign In'}
             </button>
             <button
               type="button"
@@ -203,7 +209,7 @@ export default function LoginPage() {
                 mode === 'register' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
               }`}
             >
-              Create Account
+              {isAr ? 'حساب جديد' : 'Create Account'}
             </button>
           </div>
         )}
@@ -232,20 +238,24 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label className="block text-xs font-bold text-slate-700">Full Name</label>
+                <label className="block text-xs font-bold text-slate-700">
+                  {isAr ? 'الاسم الكامل' : 'Full Name'}
+                </label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Enter your full name"
+                  placeholder={isAr ? 'اكتب اسمك الكامل' : 'Enter your full name'}
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-slate-700">Email</label>
+              <label className="block text-xs font-bold text-slate-700">
+                {isAr ? 'البريد الإلكتروني' : 'Email'}
+              </label>
               <input
                 type="email"
                 required
@@ -259,14 +269,16 @@ export default function LoginPage() {
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-700">Password</label>
+                <label className="block text-xs font-bold text-slate-700">
+                  {isAr ? 'كلمة المرور' : 'Password'}
+                </label>
                 {mode === 'login' && (
                   <button
                     type="button"
                     onClick={() => switchMode('forgot')}
                     className="text-xs font-bold text-teal-700 hover:text-teal-800 hover:underline"
                   >
-                    Forgot password?
+                    {isAr ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
                   </button>
                 )}
               </div>
@@ -300,10 +312,10 @@ export default function LoginPage() {
               )}
               <span>
                 {loading
-                  ? 'Signing in...'
+                  ? isAr ? 'جاري الدخول...' : 'Signing in...'
                   : mode === 'login'
-                    ? 'Sign In'
-                    : 'Create Account & Sign In'}
+                    ? isAr ? 'تسجيل الدخول' : 'Sign In'
+                    : isAr ? 'إنشاء الحساب والدخول' : 'Create Account & Sign In'}
               </span>
             </button>
           </form>
@@ -312,13 +324,14 @@ export default function LoginPage() {
         {mode === 'forgot' && (
           <form onSubmit={handleForgotSubmit} className="space-y-4">
             <p className="text-xs leading-relaxed text-slate-600">
-              Enter your registered email address and we will send a 6-digit verification
-              code so you can set a new password.
+              {isAr
+                ? 'أدخل بريدك الإلكتروني المسجل وسنرسل لك كود تحقق مكوناً من 6 أرقام لتعيين كلمة مرور جديدة.'
+                : 'Enter your registered email address and we will send a 6-digit verification code so you can set a new password.'}
             </p>
 
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                Account Email
+                {isAr ? 'البريد الإلكتروني للحساب' : 'Account Email'}
               </label>
               <input
                 type="email"
@@ -343,7 +356,11 @@ export default function LoginPage() {
               className="store-btn-accent flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold shadow-sm disabled:opacity-50"
             >
               <Mail className="h-4 w-4" />
-              <span>{loading ? 'Sending code...' : 'Send Reset Code to Email'}</span>
+              <span>
+                {loading
+                  ? isAr ? 'جاري الإرسال...' : 'Sending code...'
+                  : isAr ? 'إرسال كود الاستعادة للإيميل' : 'Send Reset Code to Email'}
+              </span>
             </button>
 
             <div className="flex items-center justify-between pt-1 text-xs">
@@ -353,14 +370,14 @@ export default function LoginPage() {
                 className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to Sign In</span>
+                <span>{isAr ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => switchMode('reset')}
                 className="font-bold text-teal-700 hover:underline"
               >
-                Already have a code?
+                {isAr ? 'معي كود بالفعل؟' : 'Already have a code?'}
               </button>
             </div>
           </form>
@@ -370,7 +387,7 @@ export default function LoginPage() {
           <form onSubmit={handleResetSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                Account Email
+                {isAr ? 'البريد الإلكتروني للحساب' : 'Account Email'}
               </label>
               <input
                 type="email"
@@ -385,7 +402,7 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                6-Digit Code from Email
+                {isAr ? 'كود التحقق (6 أرقام من الإيميل)' : '6-Digit Code from Email'}
               </label>
               <input
                 type="text"
@@ -396,13 +413,14 @@ export default function LoginPage() {
                 value={resetCode}
                 onChange={(e) => setResetCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="123456"
+                dir="ltr"
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-base font-bold tracking-[0.35em] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                New Password
+                {isAr ? 'كلمة المرور الجديدة' : 'New Password'}
               </label>
               <input
                 type="password"
@@ -411,14 +429,14 @@ export default function LoginPage() {
                 autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="At least 6 characters"
+                placeholder={isAr ? '6 أحرف على الأقل' : 'At least 6 characters'}
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                Confirm New Password
+                {isAr ? 'تأكيد كلمة المرور الجديدة' : 'Confirm New Password'}
               </label>
               <input
                 type="password"
@@ -427,7 +445,7 @@ export default function LoginPage() {
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter new password"
+                placeholder={isAr ? 'أعد كتابة كلمة المرور' : 'Re-enter new password'}
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
               />
             </div>
@@ -444,7 +462,11 @@ export default function LoginPage() {
               className="store-btn-accent flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold shadow-sm disabled:opacity-50"
             >
               <KeyRound className="h-4 w-4" />
-              <span>{loading ? 'Updating password...' : 'Update Password'}</span>
+              <span>
+                {loading
+                  ? isAr ? 'جاري التحديث...' : 'Updating password...'
+                  : isAr ? 'تحديث كلمة المرور' : 'Update Password'}
+              </span>
             </button>
 
             <div className="flex items-center justify-between pt-1 text-xs">
@@ -453,7 +475,7 @@ export default function LoginPage() {
                 onClick={() => switchMode('forgot')}
                 className="font-bold text-teal-700 hover:underline"
               >
-                Resend code
+                {isAr ? 'إعادة إرسال الكود' : 'Resend code'}
               </button>
               <button
                 type="button"
@@ -461,7 +483,7 @@ export default function LoginPage() {
                 className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to Sign In</span>
+                <span>{isAr ? 'العودة لتسجيل الدخول' : 'Back to Sign In'}</span>
               </button>
             </div>
           </form>

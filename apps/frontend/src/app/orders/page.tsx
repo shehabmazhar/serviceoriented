@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { InvoiceButton } from '@/components/InvoiceButton';
 import { PriceDisplay } from '@/components/PriceDisplay';
+import { T } from '@/components/T';
 import { API_GATEWAY_INTERNAL_URL, getProductVisual } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
@@ -48,25 +49,36 @@ export default async function OrdersPage() {
     return (
       <div className="space-y-6">
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">Your Orders</h1>
+          <h1 className="text-2xl font-black tracking-tight text-slate-900">
+            <T en="Your Orders" ar="طلباتك" />
+          </h1>
           <p className="mt-1 text-xs text-slate-600">
-            View past purchases, shipment details, and live delivery status.
+            <T
+              en="View past purchases, shipment details, and live delivery status."
+              ar="عرض مشترياتك السابقة وتفاصيل الشحنة وحالة التوصيل المباشرة."
+            />
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <PackageCheck className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
-            Sign in to view your SHEHAB STORE orders
+            <T
+              en="Sign in to view your SHEHAB STORE orders"
+              ar="سجّل الدخول لعرض طلباتك في متجر شهاب"
+            />
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Access your purchase history and real-time shipment tracking.
+            <T
+              en="Access your purchase history and real-time shipment tracking."
+              ar="اطلع على سجل مشترياتك وتابع حالة التوصيل لحظة بلحظة."
+            />
           </p>
           <Link
             href="/login"
             className="store-btn-accent mt-5 inline-block rounded-xl px-6 py-2.5 text-sm font-bold shadow-sm"
           >
-            Sign In to Your Account
+            <T en="Sign In to Your Account" ar="تسجيل الدخول لحسابك" />
           </Link>
         </div>
       </div>
@@ -78,9 +90,14 @@ export default async function OrdersPage() {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
-        <h1 className="text-2xl font-black tracking-tight text-slate-900">Your Orders</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-900">
+          <T en="Your Orders" ar="طلباتك" />
+        </h1>
         <p className="mt-1 text-xs text-slate-600">
-          Review your order history and jump straight into live shipment tracking.
+          <T
+            en="Review your order history and jump straight into live shipment tracking."
+            ar="راجع سجل طلباتك وانتقل مباشرة للتتبع المباشر للشحنة."
+          />
         </p>
       </div>
 
@@ -92,12 +109,14 @@ export default async function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
-          <p className="text-sm text-slate-600">You have not placed any orders yet.</p>
+          <p className="text-sm text-slate-600">
+            <T en="You have not placed any orders yet." ar="لم تقم بإجراء أي طلبات بعد." />
+          </p>
           <Link
             href="/catalog"
             className="store-btn-accent mt-4 inline-block rounded-xl px-6 py-2.5 text-sm font-bold"
           >
-            Explore Store
+            <T en="Explore Store" ar="استكشف المتجر" />
           </Link>
         </div>
       ) : (
@@ -198,7 +217,7 @@ export default async function OrdersPage() {
                     className="store-btn-primary inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm"
                   >
                     <Radio className="h-3.5 w-3.5 text-teal-300" />
-                    <span>Track Shipment</span>
+                    <span><T en="Track Shipment" ar="تتبّع الشحنة" /></span>
                   </Link>
                 </div>
               </div>

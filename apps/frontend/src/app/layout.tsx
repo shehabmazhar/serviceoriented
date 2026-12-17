@@ -17,7 +17,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('shehab_store_theme');if(t==='dark'){document.documentElement.classList.add('dark');}var l=localStorage.getItem('shehab_store_lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="relative flex min-h-screen flex-col text-slate-900 antialiased">
         <AnimatedBackground />
         <Navbar />

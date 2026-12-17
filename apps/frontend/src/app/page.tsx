@@ -11,6 +11,7 @@ import {
 import Link from 'next/link';
 import { PriceDisplay } from '@/components/PriceDisplay';
 import { ProductCard } from '@/components/ProductCard';
+import { T } from '@/components/T';
 import {
   API_GATEWAY_INTERNAL_URL,
   FALLBACK_PRODUCTS,
@@ -100,20 +101,29 @@ export default async function HomePage() {
           <div className="relative z-10 space-y-5">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1 text-xs font-bold text-teal-200">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>SHEHAB STORE • Consoles, Games &amp; Studio Tech</span>
+              <span>
+                <T
+                  en="SHEHAB STORE • Consoles, Games & Studio Tech"
+                  ar="متجر شهاب • أجهزة ألعاب ومعدات استوديو"
+                />
+              </span>
             </div>
 
             <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
-              Gaming Consoles &amp; Studio Gear.{' '}
+              <T
+                en="Gaming Consoles & Studio Gear."
+                ar="أجهزة الألعاب ومعدات الاستوديو."
+              />{' '}
               <span className="bg-gradient-to-r from-teal-300 via-emerald-200 to-sky-300 bg-clip-text text-transparent">
-                Delivered Express.
+                <T en="Delivered Express." ar="بتوصيل فائق السرعة." />
               </span>
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii bundles,
-              collector PSPs, physical games, and studio workstations — priced in EGP or
-              USD with live delivery tracking in Egypt and the United States.
+              <T
+                en="Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii bundles, collector PSPs, physical games, and studio workstations — priced in EGP or USD with live delivery tracking in Egypt and the United States."
+                ar="تسوق بلايستيشن 5 وإكس بوكس وسويتش وWii وPSP والألعاب واللابتوبات الاحترافية — بأسعار الجنيه المصري أو الدولار مع تتبع مباشر للشحنات في مصر وأمريكا."
+              />
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -122,13 +132,13 @@ export default async function HomePage() {
                 className="store-btn-accent inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-lg transition"
               >
                 <Gamepad2 className="h-4 w-4" />
-                <span>Shop Gaming Consoles</span>
+                <span><T en="Shop Gaming Consoles" ar="تسوّق أجهزة الألعاب" /></span>
               </Link>
               <Link
                 href="/catalog"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
-                <span>All Products</span>
+                <span><T en="All Products" ar="كل المنتجات" /></span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -136,7 +146,7 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <Radio className="h-4 w-4 text-teal-300" />
-                <span>Track Order</span>
+                <span><T en="Track Order" ar="تتبّع طلبك" /></span>
               </Link>
             </div>
           </div>
@@ -144,15 +154,15 @@ export default async function HomePage() {
           <div className="relative z-10 mt-8 flex flex-wrap gap-6 border-t border-white/10 pt-5 text-xs text-slate-300">
             <div>
               <span className="block text-lg font-black text-white">24h</span>
-              <span>Express Dispatch</span>
+              <span><T en="Express Dispatch" ar="شحن خلال 24 ساعة" /></span>
             </div>
             <div>
               <span className="block text-lg font-black text-teal-200">🇪🇬 &amp; 🇺🇸</span>
-              <span>GPS Auto-Currency</span>
+              <span><T en="GPS Auto-Currency" ar="عملة تلقائية بالـ GPS" /></span>
             </div>
             <div>
               <span className="block text-lg font-black text-sky-200">PS5 • Xbox • Wii</span>
-              <span>Full Console Lineup</span>
+              <span><T en="Full Console Lineup" ar="تشكيلة الكونسول الكاملة" /></span>
             </div>
           </div>
         </div>
@@ -167,9 +177,11 @@ export default async function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1B2632]/90 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-              <span className="font-bold">2026 Gaming &amp; Creator Drop</span>
+              <span className="font-bold">
+                <T en="2026 Gaming & Creator Drop" ar="إصدارات 2026 للألعاب وصناع المحتوى" />
+              </span>
               <Link href="/catalog" className="font-bold text-teal-300 hover:underline">
-                Explore →
+                <T en="Explore →" ar="استكشف ←" />
               </Link>
             </div>
           </div>
@@ -188,7 +200,7 @@ export default async function HomePage() {
               </div>
               <div className="min-w-0 flex-1">
                 <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">
-                  Gaming Spotlight
+                  <T en="Gaming Spotlight" ar="نجم الألعاب" />
                 </span>
                 <div className="mt-1 truncate text-sm font-black text-[#1E293B]">
                   {spotlight.name}
@@ -223,7 +235,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-0.5 text-xs text-slate-500">{cat.subtitle}</p>
               <span className="mt-2 inline-block text-xs font-bold text-teal-700">
-                Shop now →
+                <T en="Shop now →" ar="تسوق الآن ←" />
               </span>
             </div>
           </Link>
@@ -237,8 +249,12 @@ export default async function HomePage() {
             <Truck className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">Express Delivery</div>
-            <div className="text-slate-500">Same-day dispatch across Egypt &amp; US</div>
+            <div className="font-bold text-[#1E293B]">
+              <T en="Express Delivery" ar="توصيل سريع" />
+            </div>
+            <div className="text-slate-500">
+              <T en="Same-day dispatch across Egypt & US" ar="شحن في نفس اليوم داخل مصر وأمريكا" />
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -246,8 +262,12 @@ export default async function HomePage() {
             <Globe2 className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">GPS Region &amp; Currency</div>
-            <div className="text-slate-500">Auto-switches between EGP ج.م and USD $</div>
+            <div className="font-bold text-[#1E293B]">
+              <T en="GPS Region & Currency" ar="الموقع والعملة بالـ GPS" />
+            </div>
+            <div className="text-slate-500">
+              <T en="Auto-switches between EGP ج.م and USD $" ar="تحويل تلقائي بين الجنيه ج.م والدولار $" />
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -255,8 +275,12 @@ export default async function HomePage() {
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">2-Year Official Warranty</div>
-            <div className="text-slate-500">30-day returns &amp; live customer care</div>
+            <div className="font-bold text-[#1E293B]">
+              <T en="2-Year Official Warranty" ar="ضمان رسمي لمدة سنتين" />
+            </div>
+            <div className="text-slate-500">
+              <T en="30-day returns & live customer care" ar="استرجاع خلال 30 يوم ودعم مباشر" />
+            </div>
           </div>
         </div>
       </section>
@@ -271,17 +295,20 @@ export default async function HomePage() {
                 <span>PlayStation • Xbox • Nintendo • Wii • PSP</span>
               </div>
               <h2 className="mt-2 text-2xl font-black tracking-tight text-[#1E293B]">
-                Gaming Consoles, Handhelds &amp; Games
+                <T en="Gaming Consoles, Handhelds & Games" ar="أجهزة الكونسول والمحمولة والألعاب" />
               </h2>
               <p className="text-xs text-slate-500">
-                Current-gen powerhouses, classic motion &amp; handheld consoles, and collector titles
+                <T
+                  en="Current-gen powerhouses, classic motion & handheld consoles, and collector titles"
+                  ar="أقوى أجهزة الجيل الجديد، وأجهزة Wii وPSP الكلاسيكية، والإصدارات المميزة"
+                />
               </p>
             </div>
             <Link
               href="/catalog?category=Consoles"
               className="text-sm font-bold text-teal-700 hover:text-teal-800 hover:underline"
             >
-              Browse gaming catalog →
+              <T en="Browse gaming catalog →" ar="تصفح قسم الألعاب ←" />
             </Link>
           </div>
 
@@ -298,17 +325,20 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-2xl font-black tracking-tight text-[#1E293B]">
-              Featured Studio Collection
+              <T en="Featured Studio Collection" ar="تشكيلة الاستوديو المختارة" />
             </h2>
             <p className="text-xs text-slate-500">
-              Hand-picked flagship devices ready for immediate dispatch
+              <T
+                en="Hand-picked flagship devices ready for immediate dispatch"
+                ar="أجهزة احترافية مختارة بعناية وجاهزة للشحن الفوري"
+              />
             </p>
           </div>
           <Link
             href="/catalog"
             className="text-sm font-bold text-teal-700 hover:text-teal-800 hover:underline"
           >
-            Explore all products →
+            <T en="Explore all products →" ar="عرض جميع المنتجات ←" />
           </Link>
         </div>
 
@@ -323,26 +353,38 @@ export default async function HomePage() {
       <section className="grid gap-6 rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm backdrop-blur-md md:grid-cols-3">
         <div className="space-y-2">
           <Award className="h-6 w-6 text-teal-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">Curated Quality</h3>
+          <h3 className="text-base font-bold text-[#1E293B]">
+            <T en="Curated Quality" ar="جودة مختارة بعناية" />
+          </h3>
           <p className="text-xs leading-relaxed text-slate-600">
-            Every console, game edition, laptop, and display is verified for build precision,
-            authenticity, and long-term durability before joining our catalog.
+            <T
+              en="Every console, game edition, laptop, and display is verified for build precision, authenticity, and long-term durability before joining our catalog."
+              ar="يتم فحص كل جهاز ولعبة ولابتوب وشاشة للتحقق من الأصالة ودقة التصنيع قبل إضافته للمتجر."
+            />
           </p>
         </div>
         <div className="space-y-2">
           <Radio className="h-6 w-6 text-slate-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">Live Shipment Tracking</h3>
+          <h3 className="text-base font-bold text-[#1E293B]">
+            <T en="Live Shipment Tracking" ar="تتبع مباشر للشحنات" />
+          </h3>
           <p className="text-xs leading-relaxed text-slate-600">
-            Follow your order step by step from warehouse packing to your courier&apos;s
-            doorstep arrival in real time.
+            <T
+              en="Follow your order step by step from warehouse packing to your courier's doorstep arrival in real time."
+              ar="تابع طلبك لحظة بلحظة من التجهيز في المخزن حتى وصول المندوب إلى باب منزلك."
+            />
           </p>
         </div>
         <div className="space-y-2">
           <ShieldCheck className="h-6 w-6 text-emerald-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">Dedicated Care Team</h3>
+          <h3 className="text-base font-bold text-[#1E293B]">
+            <T en="Dedicated Care Team" ar="فريق دعم متخصص" />
+          </h3>
           <p className="text-xs leading-relaxed text-slate-600">
-            Need help choosing specs, consoles, or adjusting a shipment? Our support
-            specialists and delivery coordinators are here to help every day.
+            <T
+              en="Need help choosing specs, consoles, or adjusting a shipment? Our support specialists and delivery coordinators are here to help every day."
+              ar="تحتاج مساعدة في اختيار المواصفات أو تعديل الشحنة؟ فريق الدعم والتوصيل معك يومياً."
+            />
           </p>
         </div>
       </section>

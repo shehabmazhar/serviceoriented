@@ -2,6 +2,7 @@
 
 import { FileDown } from 'lucide-react';
 import { formatStorePrice, useStoreLocation } from '@/lib/location';
+import { useStorePreferences } from '@/lib/preferences';
 
 export interface InvoiceOrder {
   _id: string;
@@ -27,6 +28,7 @@ function escapeHtml(text: string): string {
 
 export function InvoiceButton({ order }: { order: InvoiceOrder }) {
   const location = useStoreLocation();
+  const { isAr } = useStorePreferences();
 
   const handleOpenInvoice = () => {
     const win = window.open('', '_blank', 'width=860,height=920');
@@ -148,7 +150,7 @@ export function InvoiceButton({ order }: { order: InvoiceOrder }) {
       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-teal-50/70 px-4 py-2.5 text-xs font-bold text-teal-800 transition hover:bg-teal-100"
     >
       <FileDown className="h-3.5 w-3.5" />
-      <span>PDF Invoice</span>
+      <span>{isAr ? 'فاتورة PDF' : 'PDF Invoice'}</span>
     </button>
   );
 }

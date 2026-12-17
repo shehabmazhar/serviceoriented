@@ -5,12 +5,15 @@ import {
   ChevronDown,
   Crosshair,
   Headphones,
+  Languages,
   LogIn,
   LogOut,
   MapPin,
+  Moon,
   Search,
   Shield,
   ShoppingBag,
+  Sun,
   Truck,
   X,
 } from 'lucide-react';
@@ -35,6 +38,7 @@ import {
   saveStoreLocation,
   StoreLocation,
 } from '@/lib/location';
+import { useStorePreferences } from '@/lib/preferences';
 
 interface LiveNotification {
   id?: string;
@@ -50,6 +54,8 @@ interface LiveNotification {
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { isDark, isAr, toggleTheme, toggleLang } = useStorePreferences();
+
   const [user, setUser] = useState<AuthUser | null>(null);
   const [cartCount, setCartCount] = useState(0);
   const [notifications, setNotifications] = useState<LiveNotification[]>([]);
@@ -152,13 +158,19 @@ export function Navbar() {
     try {
       const detected = await detectCountryViaGPS();
       setLocation(detected);
-      setGpsMessage(`Detected ${detected.name} via GPS`);
+      setGpsMessage(
+        isAr
+          ? `تم تحديد ${detected.code === 'EG' ? 'مصر' : 'الولايات المتحدة'} عبر GPS`
+          : `Detected ${detected.name} via GPS`,
+      );
       setTimeout(() => setLocationMenuOpen(false), 900);
     } catch (err) {
       setGpsMessage(
         err instanceof Error
           ? err.message
-          : 'GPS unavailable. Please choose Egypt or United States.',
+          : isAr
+            ? 'تعذر تحديد GPS، اختر الدولة يدوياً.'
+            : 'GPS unavailable. Please choose Egypt or United States.',
       );
     } finally {
       setGpsBusy(false);
@@ -174,19 +186,19 @@ export function Navbar() {
   };
 
   const navLinks = [
-    { href: '/catalog', label: 'Catalog' },
-    { href: '/orders', label: 'Orders' },
-    { href: '/track', label: 'Track Order' },
-    { href: '/about', label: 'About Us' },
+    { href: '/catalog', label: isAr ? 'الكتالوج' : 'Catalog' },
+    { href: '/orders', label: isAr ? 'طلباتي' : 'Orders' },
+    { href: '/track', label: isAr ? 'تتبع الطلب' : 'Track Order' },
+    { href: '/about', label: isAr ? 'من نحن' : 'About Us' },
   ];
 
   const rolePortal =
     user?.role === 'admin'
-      ? { href: '/admin', label: 'Admin Dashboard', icon: Shield }
+      ? { href: '/admin', label: isAr ? 'لوحة الأدمن' : 'Admin Dashboard', icon: Shield }
       : user?.role === 'delivery'
-        ? { href: '/delivery', label: 'Delivery Portal', icon: Truck }
+        ? { href: '/delivery', label: isAr ? 'بوابة التوصيل' : 'Delivery Portal', icon: Truck }
         : user?.role === 'customer_service'
-          ? { href: '/support', label: 'Support Desk', icon: Headphones }
+          ? { href: '/support', label: isAr ? 'مكتب الدعم' : 'Support Desk', icon: Headphones }
           : null;
 
   const isAdmin = user?.role === 'admin';
@@ -204,18 +216,21 @@ export function Navbar() {
     }
   }, [pathname, isAdmin, isCustomerService, isDelivery, router]);
 
+  const locDisplayName =
+    isAr ? (location.code === 'EG' ? 'مصر' : 'أمريكا') : location.name;
+
   if (isStaffWorkspace) {
     const primaryHref = isAdmin ? '/admin' : isCustomerService ? '/support' : '/delivery';
     const workspaceBadge = isAdmin
-      ? 'Executive Admin Console'
+      ? isAr ? 'لوحة الإدارة التنفيذية' : 'Executive Admin Console'
       : isCustomerService
-        ? 'Customer Service CRM'
-        : 'Delivery Operations Portal';
+        ? isAr ? 'منظومة خدمة العملاء' : 'Customer Service CRM'
+        : isAr ? 'بوابة عمليات التوصيل' : 'Delivery Operations Portal';
     const workspaceTitle = isAdmin
-      ? 'Admin Console'
+      ? isAr ? 'لوحة الأدمن' : 'Admin Console'
       : isCustomerService
-        ? 'Support Inbox & Tickets'
-        : 'Dispatch Queue';
+        ? isAr ? 'صندوق الدعم والتذاكر' : 'Support Inbox & Tickets'
+        : isAr ? 'قائمة التوصيل' : 'Dispatch Queue';
 
     return (
       <header
@@ -228,7 +243,7 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <BrandLogo darkText={false} showTagline={false} href={primaryHref} />
             <span className="hidden rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300 sm:inline-flex">
               {workspaceBadge}
@@ -263,7 +278,7 @@ export function Navbar() {
                         : 'text-slate-300 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    Delivery Queue
+                    {isAr ? 'طابور التوصيل' : 'Delivery Queue'}
                   </Link>
                   <Link
                     href="/support"
@@ -273,7 +288,7 @@ export function Navbar() {
                         : 'text-slate-300 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    Support Desk
+                    {isAr ? 'مكتب الدعم' : 'Support Desk'}
                   </Link>
                 </>
               )}
@@ -286,18 +301,38 @@ export function Navbar() {
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                Shipment Lookup
+                {isAr ? 'بحث الشحنات' : 'Shipment Lookup'}
               </Link>
               <Link
                 href="/catalog"
                 className="rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-400 hover:bg-white/10 hover:text-white"
               >
-                Inventory Reference
+                {isAr ? 'مرجع المخزون' : 'Inventory Reference'}
               </Link>
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="flex items-center justify-center rounded-xl border border-white/15 bg-white/10 p-2 text-slate-200 hover:bg-white/20"
+              title={isDark ? 'Light Mode' : 'Dark Mode'}
+            >
+              {isDark ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label="Toggle language"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-slate-200 hover:bg-white/20"
+            >
+              <Languages className="h-3.5 w-3.5 text-cyan-300" />
+              <span>{isAr ? 'EN' : 'عربي'}</span>
+            </button>
+
             <div className="relative">
               <button
                 type="button"
@@ -314,23 +349,23 @@ export function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-80 rounded-2xl border border-slate-700 bg-[#0F1E3A] p-3.5 text-white shadow-2xl">
+                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-700 bg-[#0F1E3A] p-3.5 text-white shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
                   <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-2">
                     <span className="text-xs font-bold uppercase tracking-wide text-cyan-300">
-                      Operations Alerts
+                      {isAr ? 'تنبيهات العمليات' : 'Operations Alerts'}
                     </span>
                     <button
                       type="button"
                       onClick={markAllRead}
                       className="text-xs font-semibold text-cyan-300 hover:underline"
                     >
-                      Mark all read
+                      {isAr ? 'تحديد كمقروء' : 'Mark all read'}
                     </button>
                   </div>
                   <div className="max-h-64 space-y-2 overflow-y-auto">
                     {notifications.length === 0 ? (
                       <p className="py-4 text-center text-xs text-slate-400">
-                        No recent alerts.
+                        {isAr ? 'لا توجد تنبيهات حديثة.' : 'No recent alerts.'}
                       </p>
                     ) : (
                       notifications.map((n, idx) => (
@@ -351,7 +386,7 @@ export function Navbar() {
             </div>
 
             <span className="hidden rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 sm:inline">
-              {isAdmin ? 'Admin' : isCustomerService ? 'Agent' : 'Courier'}:{' '}
+              {isAdmin ? (isAr ? 'أدمن' : 'Admin') : isCustomerService ? (isAr ? 'دعم' : 'Agent') : (isAr ? 'مندوب' : 'Courier')}:{' '}
               {user?.fullName.split(' ')[0]}
             </span>
 
@@ -361,10 +396,10 @@ export function Navbar() {
                 clearAuthSession();
                 router.push('/login');
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span>Sign Out</span>
+              <span className="hidden sm:inline">{isAr ? 'خروج' : 'Sign Out'}</span>
             </button>
           </div>
         </div>
@@ -374,8 +409,8 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAFBFB]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-4">
+        <div className="flex items-center gap-5">
           <BrandLogo darkText showTagline />
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -415,34 +450,66 @@ export function Navbar() {
           onSubmit={handleSearch}
           className="order-last flex w-full flex-1 items-center rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-1.5 shadow-sm focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-500/15 md:order-none md:max-w-xs lg:max-w-sm"
         >
-          <Search className="mr-2 h-4 w-4 shrink-0 text-slate-400" />
+          <Search className="me-2 h-4 w-4 shrink-0 text-slate-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search laptops, headphones, 4K gear..."
+            placeholder={
+              isAr ? 'ابحث عن أجهزة ألعاب، لابتوب، سماعات...' : 'Search laptops, headphones, 4K gear...'
+            }
             className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="submit"
-            className="store-btn-accent ml-2 rounded-xl px-3.5 py-1 text-xs font-bold transition"
+            className="store-btn-accent ms-2 rounded-xl px-3.5 py-1 text-xs font-bold transition"
           >
-            Find
+            {isAr ? 'بحث' : 'Find'}
           </button>
         </form>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Dark Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? (isAr ? 'الوضع الفاتح' : 'Light Mode') : (isAr ? 'الوضع الليلي' : 'Dark Mode')}
+            className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-teal-500"
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-slate-700" />
+            )}
+          </button>
+
+          {/* Arabic / English Toggle */}
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={isAr ? 'Switch to English' : 'التبديل للعربية'}
+            title={isAr ? 'English' : 'العربية'}
+            className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-500"
+          >
+            <Languages className="h-3.5 w-3.5 text-teal-700" />
+            <span>{isAr ? 'EN' : 'عربي'}</span>
+          </button>
+
           {/* GPS Country + Currency Selector */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setLocationMenuOpen((o) => !o)}
-              className="flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-teal-500"
-              title="Delivery country via GPS"
+              onClick={() => {
+                setDropdownOpen(false);
+                setLocationMenuOpen((o) => !o);
+              }}
+              className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-teal-500 sm:gap-1.5 sm:px-3"
+              title={isAr ? 'دولة التوصيل والعملة' : 'Delivery country via GPS'}
             >
-              <MapPin className="h-3.5 w-3.5 text-teal-700" />
+              <MapPin className="hidden h-3.5 w-3.5 text-teal-700 sm:block" />
               <span className="text-sm leading-none">{location.flag}</span>
-              <span className="hidden sm:inline">{location.name}</span>
+              <span className="hidden sm:inline">{locDisplayName}</span>
               <span className="rounded-md bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
                 {location.currency}
               </span>
@@ -450,14 +517,27 @@ export function Navbar() {
             </button>
 
             {locationMenuOpen && (
-              <div className="absolute right-0 z-50 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Delivery Country
+              <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-72">
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    {isAr ? 'دولة التوصيل والعملة' : 'Delivery Country & Currency'}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLocationMenuOpen(false)}
+                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 sm:hidden"
+                    aria-label="Close country selector"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">
-                  Current: <strong>{location.flag} {location.name}</strong>{' '}
+                  {isAr ? 'الحالي: ' : 'Current: '}
+                  <strong>
+                    {location.flag} {locDisplayName}
+                  </strong>{' '}
                   <span className="text-slate-400">
-                    ({location.source === 'gps' ? 'GPS verified' : location.source})
+                    ({location.source === 'gps' ? (isAr ? 'مُحدد بـ GPS' : 'GPS verified') : location.source})
                   </span>
                 </p>
 
@@ -468,7 +548,11 @@ export function Navbar() {
                   className="store-btn-accent mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition disabled:opacity-50"
                 >
                   <Crosshair className="h-3.5 w-3.5" />
-                  <span>{gpsBusy ? 'Detecting GPS...' : 'Detect Country via GPS'}</span>
+                  <span>
+                    {gpsBusy
+                      ? isAr ? 'جاري تحديد الموقع...' : 'Detecting GPS...'
+                      : isAr ? 'تحديد الدولة بالـ GPS' : 'Detect Country via GPS'}
+                  </span>
                 </button>
 
                 {gpsMessage && (
@@ -487,7 +571,7 @@ export function Navbar() {
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    🇪🇬 Egypt (ج.م)
+                    🇪🇬 {isAr ? 'مصر (ج.م)' : 'Egypt (ج.م)'}
                   </button>
                   <button
                     type="button"
@@ -498,7 +582,7 @@ export function Navbar() {
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    🇺🇸 USA ($)
+                    🇺🇸 {isAr ? 'أمريكا ($)' : 'USA ($)'}
                   </button>
                 </div>
               </div>
@@ -507,10 +591,10 @@ export function Navbar() {
 
           <Link
             href="/checkout"
-            className="relative flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-500"
+            className="relative flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-500 sm:gap-1.5 sm:px-3"
           >
             <ShoppingBag className="h-4 w-4 text-teal-700" />
-            <span className="hidden sm:inline">Bag</span>
+            <span className="hidden sm:inline">{isAr ? 'السلة' : 'Bag'}</span>
             <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-teal-700 px-1.5 text-[11px] font-bold text-white">
               {cartCount}
             </span>
@@ -520,7 +604,10 @@ export function Navbar() {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setDropdownOpen((o) => !o)}
+                onClick={() => {
+                  setLocationMenuOpen(false);
+                  setDropdownOpen((o) => !o);
+                }}
                 className="relative flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm hover:bg-teal-50"
                 aria-label="Order Updates"
               >
@@ -533,23 +620,23 @@ export function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl">
+                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
                   <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
                     <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                      Order Updates
+                      {isAr ? 'تحديثات الطلبات' : 'Order Updates'}
                     </span>
                     <button
                       type="button"
                       onClick={markAllRead}
                       className="text-xs font-semibold text-teal-700 hover:underline"
                     >
-                      Mark all read
+                      {isAr ? 'تحديد كمقروء' : 'Mark all read'}
                     </button>
                   </div>
                   <div className="max-h-64 space-y-2 overflow-y-auto">
                     {notifications.length === 0 ? (
                       <p className="py-4 text-center text-xs text-slate-500">
-                        No order updates yet.
+                        {isAr ? 'لا توجد تحديثات بعد.' : 'No order updates yet.'}
                       </p>
                     ) : (
                       notifications.map((n, idx) => (
@@ -581,19 +668,19 @@ export function Navbar() {
                   clearAuthSession();
                   router.push('/login');
                 }}
-                className="store-btn-primary flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-semibold transition"
+                className="store-btn-primary flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold transition sm:px-3.5"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Sign Out</span>
+                <span className="hidden sm:inline">{isAr ? 'خروج' : 'Sign Out'}</span>
               </button>
             </div>
           ) : (
             <Link
               href="/login"
-              className="store-btn-accent flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold shadow-sm transition"
+              className="store-btn-accent flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-bold shadow-sm transition sm:px-4"
             >
               <LogIn className="h-3.5 w-3.5" />
-              <span>Sign In</span>
+              <span>{isAr ? 'دخول' : 'Sign In'}</span>
             </Link>
           )}
         </div>
@@ -628,11 +715,11 @@ export function Navbar() {
       </div>
 
       {liveToast && (
-        <div className="fixed bottom-5 left-5 z-50 max-w-xs rounded-2xl border border-teal-400/40 bg-[#1B2632] p-4 text-white shadow-2xl">
+        <div className="fixed bottom-5 start-5 z-50 max-w-xs rounded-2xl border border-teal-400/40 bg-[#1B2632] p-4 text-white shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className="inline-block rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
-                Live Update • {liveToast.status}
+                {isAr ? 'تحديث مباشر' : 'Live Update'} • {liveToast.status}
               </span>
               <div className="mt-1 text-xs font-black">{liveToast.title}</div>
               <p className="mt-0.5 text-[11px] text-slate-300">{liveToast.message}</p>
@@ -641,7 +728,7 @@ export function Navbar() {
                 onClick={() => setLiveToast(null)}
                 className="mt-2 inline-block text-[11px] font-bold text-cyan-300 hover:underline"
               >
-                Open Live Tracker →
+                {isAr ? 'فتح التتبع المباشر ←' : 'Open Live Tracker →'}
               </Link>
             </div>
             <button

@@ -107,12 +107,12 @@ export function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#F6F8F7] via-[#EEF3F2] to-[#F3F6FA]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#F6F8F7] via-[#EEF3F2] to-[#F3F6FA] dark:from-[#0C141D] dark:via-[#101B26] dark:to-[#0E1A22]"
     >
       {/* Flowing Soft Mist Orbs (Eye-Comfortable) */}
-      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-teal-200/30 via-emerald-100/20 to-transparent blur-3xl" />
-      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-slate-200/40 via-sky-100/25 to-transparent blur-3xl" />
-      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-teal-100/25 via-slate-200/20 to-transparent blur-3xl" />
+      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-teal-200/30 via-emerald-100/20 to-transparent blur-3xl dark:from-teal-500/15 dark:via-emerald-500/10" />
+      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-slate-200/40 via-sky-100/25 to-transparent blur-3xl dark:from-sky-500/15 dark:via-slate-700/20" />
+      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-teal-100/25 via-slate-200/20 to-transparent blur-3xl dark:from-teal-600/15 dark:via-slate-800/15" />
 
       {/* Interactive Constellation Particles Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

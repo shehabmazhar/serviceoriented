@@ -1,5 +1,6 @@
 import { Award, Globe2, Headphones, Mail, MapPin, Phone, ShieldCheck, Truck } from 'lucide-react';
 import Link from 'next/link';
+import { T } from '@/components/T';
 
 export const dynamic = 'force-static';
 
@@ -8,16 +9,19 @@ export default function AboutPage() {
     <div className="space-y-8">
       <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm backdrop-blur md:p-10">
         <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
-          About SHEHAB STORE
+          <T en="About SHEHAB STORE" ar="عن متجر شهاب" />
         </span>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900">
-          Built for Creators, Engineers &amp; Everyday Performance
+          <T
+            en="Built for Creators, Engineers & Everyday Performance"
+            ar="مصمم لصنّاع المحتوى والمهندسين وعشاق الأداء"
+          />
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Founded with a focus on studio-grade hardware and effortless fulfillment, SHEHAB
-          STORE curates high-performance laptops, wireless audio, 4K IPS displays, and
-          precision peripherals. With regional distribution centers in Cairo and New York, we
-          deliver verified electronics to your doorstep with real-time order transparency.
+          <T
+            en="Founded with a focus on studio-grade hardware and effortless fulfillment, SHEHAB STORE curates high-performance laptops, wireless audio, 4K IPS displays, gaming consoles, and precision peripherals with regional hubs in Cairo and New York."
+            ar="نقدم في متجر شهاب مظهر أحدث أجهزة الألعاب واللابتوبات الاحترافية والشاشات والصوتيات مع شحن سريع وتتبع مباشر من مراكزنا في القاهرة ونيويورك."
+          />
         </p>
       </div>
 
@@ -59,10 +63,14 @@ export default function AboutPage() {
       {/* Contact Us Section */}
       <div className="grid gap-6 rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm md:grid-cols-2">
         <div className="space-y-3">
-          <h2 className="text-xl font-black text-slate-900">Contact Us</h2>
+          <h2 className="text-xl font-black text-slate-900">
+            <T en="Contact Us" ar="تواصل معنا" />
+          </h2>
           <p className="text-xs leading-relaxed text-slate-600">
-            Have a question about an order, bulk corporate pricing, or product compatibility?
-            Reach our regional customer care hubs directly.
+            <T
+              en="Have a question about an order, bulk corporate pricing, or product compatibility? Reach our regional customer care hubs directly."
+              ar="هل لديك استفسار عن طلب أو ضمان أو توافق أجهزة؟ تواصل مع فريق خدمة العملاء مباشرة."
+            />
           </p>
           <div className="space-y-2.5 pt-2 text-sm text-slate-700">
             <div className="flex items-center gap-2.5">
@@ -96,13 +104,13 @@ export default function AboutPage() {
               href="/catalog"
               className="store-btn-accent rounded-xl px-5 py-2.5 text-xs font-bold"
             >
-              Browse Catalog
+              <T en="Browse Catalog" ar="تصفح الكتالوج" />
             </Link>
             <Link
               href="/track"
               className="store-btn-primary rounded-xl px-5 py-2.5 text-xs font-bold"
             >
-              Track Order
+              <T en="Track Order" ar="تتبع الطلب" />
             </Link>
           </div>
         </div>

@@ -16,6 +16,7 @@ import { InvoiceButton } from '@/components/InvoiceButton';
 import { getAuthToken } from '@/lib/client-auth';
 import { API_GATEWAY_URL, getProductVisual, WS_URL } from '@/lib/config';
 import { formatStorePrice, useStoreLocation } from '@/lib/location';
+import { useStorePreferences } from '@/lib/preferences';
 
 interface OrderItem {
   sku: string;
@@ -51,6 +52,7 @@ const STEPS = ['PENDING', 'CONFIRMED', 'PACKING', 'SHIPPED', 'DELIVERED'];
 
 function TrackContent() {
   const location = useStoreLocation();
+  const { isAr } = useStorePreferences();
   const searchParams = useSearchParams();
   const initialOrderId = searchParams.get('orderId') || '';
 
@@ -184,16 +186,18 @@ function TrackContent() {
       <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
         <Package className="mx-auto h-12 w-12 text-slate-300" />
         <h2 className="mt-3 text-lg font-bold text-slate-900">
-          Sign in to track your delivery
+          {isAr ? 'سجّل الدخول لتتبع شحنتك' : 'Sign in to track your delivery'}
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Log in to your account to follow real-time dispatch and courier arrival updates.
+          {isAr
+            ? 'ادخل لحسابك لمتابعة تحديثات الشحن والتوصيل لحظة بلحظة.'
+            : 'Log in to your account to follow real-time dispatch and courier arrival updates.'}
         </p>
         <Link
           href="/login"
           className="store-btn-accent mt-5 inline-block rounded-xl px-6 py-2.5 text-sm font-bold shadow-sm"
         >
-          Sign In
+          {isAr ? 'تسجيل الدخول' : 'Sign In'}
         </Link>
       </div>
     );
@@ -207,10 +211,12 @@ function TrackContent() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
-              Live Shipment Tracking
+              {isAr ? 'التتبع المباشر للشحنة' : 'Live Shipment Tracking'}
             </h1>
             <p className="mt-1 text-xs text-slate-600">
-              Monitor your package progress automatically without refreshing the page.
+              {isAr
+                ? 'تابع تقدم شحنتك تلقائياً دون الحاجة لتحديث الصفحة.'
+                : 'Monitor your package progress automatically without refreshing the page.'}
             </p>
           </div>
           <span
@@ -221,7 +227,9 @@ function TrackContent() {
             }`}
           >
             <Radio className="h-3.5 w-3.5" />
-            {liveReady ? 'Live Tracking Active' : 'Connecting...'}
+            {liveReady
+              ? isAr ? 'التتبع المباشر نشط' : 'Live Tracking Active'
+              : isAr ? 'جاري الاتصال...' : 'Connecting...'}
           </span>
         </div>
       </div>
@@ -229,7 +237,7 @@ function TrackContent() {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-xs font-bold uppercase tracking-wide text-slate-500">
-            Select Order:
+            {isAr ? 'اختر الطلب:' : 'Select Order:'}
           </label>
           <select
             value={selectedOrderId}
@@ -270,7 +278,7 @@ function TrackContent() {
               className="store-btn-accent inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold shadow-sm disabled:opacity-40"
             >
               <FastForward className="h-3.5 w-3.5" />
-              <span>Simulate Next Step</span>
+              <span>{isAr ? 'محاكاة الخطوة التالية' : 'Simulate Next Step'}</span>
             </button>
             <button
               type="button"
@@ -284,7 +292,7 @@ function TrackContent() {
               className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-40"
             >
               <XCircle className="h-3.5 w-3.5" />
-              <span>Cancel Order</span>
+              <span>{isAr ? 'إلغاء الطلب' : 'Cancel Order'}</span>
             </button>
           </div>
         )}
@@ -410,15 +418,17 @@ function TrackContent() {
           <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Radio className="h-4 w-4 text-teal-700" />
-              <span>Live Status Feed</span>
+              <span>{isAr ? 'سجل التحديثات المباشر' : 'Live Status Feed'}</span>
             </h3>
             <p className="mt-1 text-xs text-slate-500">
-              Instant notifications appear here as your package moves.
+              {isAr
+                ? 'تظهر الإشعارات الفورية هنا فور تحرك شحنتك.'
+                : 'Instant notifications appear here as your package moves.'}
             </p>
             <div className="mt-4 space-y-2.5">
               {liveEvents.length === 0 ? (
                 <p className="rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
-                  Waiting for new shipment updates...
+                  {isAr ? 'بانتظار تحديثات الشحنة الجديدة...' : 'Waiting for new shipment updates...'}
                 </p>
               ) : (
                 liveEvents.map((ev, idx) => (

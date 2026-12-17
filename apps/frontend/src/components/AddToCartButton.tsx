@@ -3,6 +3,7 @@
 import { Check, Eye, ShoppingBag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { addToCart, AuthUser, getAuthUser } from '@/lib/client-auth';
+import { useStorePreferences } from '@/lib/preferences';
 
 export function AddToCartButton({
   sku,
@@ -17,6 +18,7 @@ export function AddToCartButton({
   disabled?: boolean;
   label?: string;
 }) {
+  const { isAr } = useStorePreferences();
   const [added, setAdded] = useState(false);
   const [staffRole, setStaffRole] = useState<AuthUser['role'] | null>(null);
 
@@ -38,7 +40,9 @@ export function AddToCartButton({
     return (
       <div className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-500">
         <Eye className="h-3.5 w-3.5" />
-        <span>Staff View Only (No Ordering)</span>
+        <span>
+          {isAr ? 'وضع عرض الموظفين (الطلب غير متاح)' : 'Staff View Only (No Ordering)'}
+        </span>
       </div>
     );
   }
@@ -65,12 +69,16 @@ export function AddToCartButton({
       {added ? (
         <>
           <Check className="h-4 w-4" />
-          <span>Added to Bag</span>
+          <span>{isAr ? 'تمت الإضافة للسلة' : 'Added to Bag'}</span>
         </>
       ) : (
         <>
           <ShoppingBag className="h-4 w-4" />
-          <span>{disabled ? 'Out of Stock' : label || 'Add to Bag'}</span>
+          <span>
+            {disabled
+              ? isAr ? 'نفذت الكمية' : 'Out of Stock'
+              : label || (isAr ? 'أضف إلى السلة' : 'Add to Bag')}
+          </span>
         </>
       )}
     </button>

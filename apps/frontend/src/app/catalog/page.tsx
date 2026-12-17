@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { CatalogBrowser } from '@/components/CatalogBrowser';
+import { T } from '@/components/T';
 import {
   API_GATEWAY_INTERNAL_URL,
   FALLBACK_PRODUCTS,
@@ -31,12 +32,13 @@ export default async function CatalogPage() {
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <h1 className="text-2xl font-black tracking-tight text-slate-900">
-          SHEHAB STORE Catalog
+          <T en="SHEHAB STORE Catalog" ar="كتالوج متجر شهاب" />
         </h1>
         <p className="mt-1 text-xs text-slate-600">
-          Explore our PlayStation, Xbox, Nintendo Switch, Wii, PSP consoles, physical
-          games, laptops, and studio essentials with express delivery in Egypt &amp; the
-          United States.
+          <T
+            en="Explore our PlayStation, Xbox, Nintendo Switch, Wii, PSP consoles, physical games, laptops, and studio essentials with express delivery in Egypt & the United States."
+            ar="تصفح أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP والألعاب واللابتوبات ومعدات الاستوديو مع توصيل سريع في مصر وأمريكا."
+          />
         </p>
       </div>
 
