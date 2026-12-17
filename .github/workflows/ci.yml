@@ -22,6 +22,9 @@ jobs:
       - name: Install dependencies across microservices and frontend
         run: npm run install:all
 
+      - name: Run Auth Service unit tests
+        run: npm --prefix services/auth-service test
+
       - name: Run Orders Service unit tests
         run: npm --prefix services/orders-service test
 

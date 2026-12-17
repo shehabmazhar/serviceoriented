@@ -7,13 +7,16 @@ import {
   OnModuleInit,
   UnauthorizedException,
 } from '@nestjs/common';
+import { randomInt } from 'crypto';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcryptjs';
 import { isValidObjectId, Model } from 'mongoose';
+import { ForgotPasswordDto, ResetPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { CreateUserDto, UpdateUserAccessDto } from './dto/manage-user.dto';
 import { RegisterDto } from './dto/register.dto';
+import { EmailService } from './email.service';
 import {
   ALL_PERMISSIONS,
   User,
@@ -44,6 +47,7 @@ export class AuthService implements OnModuleInit {
   constructor(
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
     private readonly jwtService: JwtService,
+    private readonly emailService: EmailService,
   ) {}
 
   async onModuleInit() {
@@ -152,6 +156,74 @@ export class AuthService implements OnModuleInit {
     const user = this.sanitizeUser(userDoc);
     const accessToken = await this.signToken(user);
     return { user, accessToken };
+  }
+
+  async forgotPassword(dto: ForgotPasswordDto) {
+    const email = dto.email.toLowerCase().trim();
+    const userDoc = await this.userModel.findOne({ email });
+    if (!userDoc) {
+      return {
+        sent: true,
+        deliveryMode: 'none',
+        message:
+          'If an account exists with this email, a 6-digit verification code has been sent.',
+      };
+    }
+
+    const code = String(randomInt(100000, 1000000));
+    userDoc.resetCodeHash = await bcrypt.hash(code, 10);
+    userDoc.resetCodeExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    await userDoc.save();
+
+    const delivery = await this.emailService.sendPasswordResetEmail(
+      userDoc.email,
+      userDoc.fullName,
+      code,
+    );
+
+    return {
+      sent: true,
+      deliveryMode: delivery.mode,
+      ...(delivery.previewUrl ? { previewUrl: delivery.previewUrl } : {}),
+      message:
+        delivery.mode === 'smtp' || delivery.mode === 'resend'
+          ? `A 6-digit reset verification code has been sent to ${userDoc.email}.`
+          : delivery.mode === 'ethereal'
+            ? `Test email dispatched for ${userDoc.email}. Open the inbox preview below to read your 6-digit code.`
+            : 'Verification code generated on server (configure SMTP_USER/SMTP_PASS or RESEND_API_KEY to deliver to external inboxes).',
+    };
+  }
+
+  async resetPassword(dto: ResetPasswordDto) {
+    const email = dto.email.toLowerCase().trim();
+    const userDoc = await this.userModel.findOne({ email });
+    if (
+      !userDoc ||
+      !userDoc.resetCodeHash ||
+      !userDoc.resetCodeExpiresAt ||
+      userDoc.resetCodeExpiresAt.getTime() < Date.now()
+    ) {
+      throw new BadRequestException('Invalid or expired verification code');
+    }
+
+    const codeValid = await bcrypt.compare(
+      dto.code.trim(),
+      userDoc.resetCodeHash,
+    );
+    if (!codeValid) {
+      throw new BadRequestException('Invalid or expired verification code');
+    }
+
+    userDoc.passwordHash = await bcrypt.hash(dto.newPassword, 10);
+    userDoc.resetCodeHash = undefined;
+    userDoc.resetCodeExpiresAt = undefined;
+    await userDoc.save();
+
+    return {
+      reset: true,
+      message:
+        'Password updated successfully. You can now sign in with your new password.',
+    };
   }
 
   async getProfile(userId: string) {

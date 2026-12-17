@@ -45,6 +45,12 @@ export class User {
 
   @Prop({ type: [String], default: [] })
   permissions!: string[];
+
+  @Prop({ type: String, required: false })
+  resetCodeHash?: string;
+
+  @Prop({ type: Date, required: false })
+  resetCodeExpiresAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

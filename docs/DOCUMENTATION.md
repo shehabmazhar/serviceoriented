@@ -292,7 +292,7 @@ Because **Vercel Serverless Functions** do not support long-lived stateful WebSo
 
 | Service | Required Environment Variables |
 | :--- | :--- |
-| `auth-service` | `PORT`, `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGINS` |
+| `auth-service` | `PORT`, `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGINS`, `SMTP_USER` / `SMTP_PASS` (or `RESEND_API_KEY`) |
 | `api-gateway` | `PORT`, `JWT_SECRET`, `AUTH_SERVICE_URL`, `ORDERS_SERVICE_URL`, `NOTIFICATIONS_SERVICE_URL`, `INVENTORY_SERVICE_URL`, `CORS_ORIGINS` |
 | `orders-service` | `PORT`, `MONGODB_URI`, `JWT_SECRET`, `INTERNAL_SERVICE_KEY`, `INVENTORY_SERVICE_URL`, `NOTIFICATIONS_SERVICE_URL`, `CORS_ORIGINS` |
 | `notifications-service` | `PORT`, `MONGODB_URI`, `JWT_SECRET`, `INTERNAL_SERVICE_KEY`, `CORS_ORIGINS` |
