@@ -270,8 +270,8 @@ export default function CustomerServicePortalPage() {
           Customer Service Workspace Required
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Sign in with a Customer Service agent account (<code>shehab.support@hotmail.com</code>)
-          to open the dedicated Helpdesk CRM and Live Customer Chat Inbox.
+          Sign in with an authorized Customer Service agent account to open the Helpdesk
+          CRM and Live Customer Chat Inbox.
         </p>
         <Link
           href="/login"
