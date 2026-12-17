@@ -88,7 +88,7 @@ export function ProductReviews({
   };
 
   return (
-    <section className="rounded-3xl border border-violet-100/90 bg-white/95 p-6 shadow-sm backdrop-blur md:p-8">
+    <section className="rounded-3xl border border-sky-200/70 bg-white/95 p-6 shadow-sm backdrop-blur md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
         <div>
           <h2 className="text-xl font-black text-slate-900">
@@ -99,13 +99,13 @@ export function ProductReviews({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl bg-violet-50 px-4 py-2.5">
-          <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
+        <div className="flex items-center gap-3 rounded-2xl bg-sky-50 px-4 py-2.5">
+          <Star className="h-5 w-5 fill-orange-400 text-orange-400" />
           <div>
             <div className="text-lg font-black text-slate-900">
               {avgRating.toFixed(1)} / 5.0
             </div>
-            <div className="text-[11px] font-semibold text-violet-700">
+            <div className="text-[11px] font-semibold text-sky-800">
               {reviews.length} customer {reviews.length === 1 ? 'review' : 'reviews'}
             </div>
           </div>
@@ -117,10 +117,10 @@ export function ProductReviews({
           {hasToken ? (
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-2xl border border-violet-100 bg-slate-50/80 p-5"
+              className="space-y-4 rounded-2xl border border-sky-100 bg-slate-50/80 p-5"
             >
               <div className="flex items-center gap-2 text-sm font-black text-slate-900">
-                <MessageSquarePlus className="h-4 w-4 text-violet-600" />
+                <MessageSquarePlus className="h-4 w-4 text-sky-700" />
                 <span>Write a Review</span>
               </div>
 
@@ -163,12 +163,12 @@ export function ProductReviews({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share build quality, performance, or delivery speed..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-violet-600 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-sky-600 focus:outline-none"
                 />
               </div>
 
               {notice && (
-                <div className="rounded-xl bg-violet-100 px-3 py-2 text-xs font-bold text-violet-800">
+                <div className="rounded-xl bg-sky-100 px-3 py-2 text-xs font-bold text-sky-900">
                   {notice}
                 </div>
               )}
@@ -187,7 +187,7 @@ export function ProductReviews({
               </button>
             </form>
           ) : (
-            <div className="rounded-2xl border border-violet-100 bg-slate-50/80 p-6 text-center">
+            <div className="rounded-2xl border border-sky-100 bg-slate-50/80 p-6 text-center">
               <p className="text-xs font-semibold text-slate-700">
                 Sign in to rate this product and share your review.
               </p>
@@ -218,7 +218,7 @@ export function ProductReviews({
                       {rev.authorName}
                     </span>
                     {rev.verifiedPurchase && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold text-violet-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">
                         <CheckCircle2 className="h-3 w-3" />
                         Verified Buyer
                       </span>

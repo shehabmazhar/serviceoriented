@@ -61,7 +61,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-violet-950/20 bg-[#110B29] text-slate-300">
+    <footer className="mt-16 border-t border-sky-900/40 bg-[#07111E] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <BrandLogo darkText={false} showTagline href="/" />
@@ -173,7 +173,7 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="w-full rounded-xl border border-violet-800/70 bg-[#1B133D] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-sky-800/60 bg-[#0F2138] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-orange-400 focus:outline-none"
               />
               <button
                 type="submit"
@@ -188,7 +188,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-violet-900/50 px-4 py-5 text-center text-[11px] text-slate-400">
+      <div className="border-t border-sky-900/50 px-4 py-5 text-center text-[11px] text-slate-400">
         © 2026 SHEHAB STORE. All rights reserved. • Express Delivery in Egypt &amp; United States
       </div>
     </footer>

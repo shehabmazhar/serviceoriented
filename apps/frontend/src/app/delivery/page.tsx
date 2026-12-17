@@ -84,7 +84,7 @@ export default function DeliveryPortalPage() {
   if (!user || !['delivery', 'admin'].includes(user.role)) {
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <Truck className="mx-auto h-12 w-12 text-violet-700" />
+        <Truck className="mx-auto h-12 w-12 text-emerald-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           Delivery Team Access Only
         </h1>
@@ -208,7 +208,7 @@ export default function DeliveryPortalPage() {
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] font-bold ${
                       order.status === 'DELIVERED'
-                        ? 'bg-violet-100 text-violet-700'
+                        ? 'bg-emerald-100 text-emerald-700'
                         : 'bg-sky-100 text-sky-700'
                     }`}
                   >
@@ -217,7 +217,7 @@ export default function DeliveryPortalPage() {
                 </div>
 
                 <div className="mt-3 flex items-start gap-2 text-xs text-slate-700">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span className="font-semibold">{order.shippingAddress}</span>
                 </div>
 
@@ -258,7 +258,7 @@ export default function DeliveryPortalPage() {
                   </button>
                 </div>
               ) : (
-                <div className="mt-4 border-t border-slate-100 pt-3 text-xs font-semibold text-violet-700">
+                <div className="mt-4 border-t border-slate-100 pt-3 text-xs font-semibold text-emerald-700">
                   {order.status === 'DELIVERED' ? '✓ Drop-off completed' : 'Order cancelled'}
                 </div>
               )}

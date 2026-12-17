@@ -55,23 +55,23 @@ export function InvoiceButton({ order }: { order: InvoiceOrder }) {
   <meta charset="utf-8" />
   <title>Invoice ${escapeHtml(order.orderNumber)} — SHEHAB STORE</title>
   <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; color: #110B29; margin: 0; padding: 36px; background: #F8FAFC; }
-    .sheet { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 36px; box-shadow: 0 12px 30px rgba(17,11,41,0.08); }
-    .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #EDE9FE; padding-bottom: 20px; }
-    .brand { font-size: 24px; font-weight: 900; color: #110B29; letter-spacing: 0.4px; }
-    .brand span { color: #6D28D9; }
-    .badge { display: inline-block; background: #EDE9FE; color: #5B21B6; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0A1628; margin: 0; padding: 36px; background: #EFF4F9; }
+    .sheet { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #CBD5E1; border-radius: 16px; padding: 36px; box-shadow: 0 12px 30px rgba(10,22,40,0.08); }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #E0F2FE; padding-bottom: 20px; }
+    .brand { font-size: 24px; font-weight: 900; color: #0A1628; letter-spacing: 0.4px; }
+    .brand span { color: #EA580C; }
+    .badge { display: inline-block; background: #E0F2FE; color: #0369A1; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; font-size: 13px; }
-    .card { background: #F8F7FD; border: 1px solid #EDE9FE; border-radius: 10px; padding: 12px 14px; }
+    .card { background: #F4F8FC; border: 1px solid #BAE6FD; border-radius: 10px; padding: 12px 14px; }
     .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; font-weight: 700; margin-bottom: 4px; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th { background: #110B29; color: #fff; text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    th { background: #0A1628; color: #fff; text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
     td { padding: 12px; border-bottom: 1px solid #E2E8F0; }
     .totals { margin-top: 20px; margin-left: auto; width: 300px; font-size: 13px; }
     .trow { display: flex; justify-content: space-between; padding: 6px 0; color: #475569; }
-    .tgrand { border-top: 2px solid #110B29; margin-top: 8px; padding-top: 10px; font-size: 17px; font-weight: 900; color: #110B29; }
+    .tgrand { border-top: 2px solid #0A1628; margin-top: 8px; padding-top: 10px; font-size: 17px; font-weight: 900; color: #0A1628; }
     .actions { margin-top: 24px; display: flex; justify-content: flex-end; gap: 10px; }
-    .btn { background: #6D28D9; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn { background: #0284C7; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 13px; }
     @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; border: none; } .actions { display: none; } }
   </style>
 </head>
@@ -121,7 +121,7 @@ export function InvoiceButton({ order }: { order: InvoiceOrder }) {
           ? `<div class="trow" style="color:#059669;font-weight:700;"><span>Promo (${escapeHtml(order.promoCode || 'DISCOUNT')})</span><span>-${escapeHtml(formatStorePrice(discount, location.code, true))}</span></div>`
           : ''
       }
-      <div class="trow"><span>Express Shipping</span><span style="color:#6D28D9;font-weight:700;">FREE</span></div>
+      <div class="trow"><span>Express Shipping</span><span style="color:#0284C7;font-weight:700;">FREE</span></div>
       <div class="trow tgrand"><span>Total Paid</span><span>${escapeHtml(formatStorePrice(order.totalAmount, location.code, true))}</span></div>
     </div>
 
@@ -145,7 +145,7 @@ export function InvoiceButton({ order }: { order: InvoiceOrder }) {
     <button
       type="button"
       onClick={handleOpenInvoice}
-      className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:bg-violet-100"
+      className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-900 transition hover:bg-sky-100"
     >
       <FileDown className="h-3.5 w-3.5" />
       <span>PDF Invoice</span>

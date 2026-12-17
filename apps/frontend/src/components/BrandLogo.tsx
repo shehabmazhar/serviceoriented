@@ -22,9 +22,9 @@ export function BrandLogo({
       >
         <defs>
           <linearGradient id="shehabLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#6D28D9" />
-            <stop offset="55%" stopColor="#4F46E5" />
-            <stop offset="100%" stopColor="#06B6D4" />
+            <stop offset="0%" stopColor="#0A1628" />
+            <stop offset="52%" stopColor="#0284C7" />
+            <stop offset="100%" stopColor="#EA580C" />
           </linearGradient>
           <linearGradient id="shehabAccentGrad" x1="10" y1="8" x2="30" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FFFFFF" />
@@ -38,19 +38,19 @@ export function BrandLogo({
           strokeWidth="3.2"
           strokeLinecap="round"
         />
-        <circle cx="28" cy="12" r="2.2" fill="#22D3EE" />
+        <circle cx="28" cy="12" r="2.2" fill="#FB923C" />
       </svg>
 
       <span className="leading-none">
         <span className="flex items-baseline gap-1">
           <span
             className={`text-base font-black tracking-tight sm:text-lg ${
-              darkText ? 'text-[#120D2D]' : 'text-white'
+              darkText ? 'text-[#0A1628]' : 'text-white'
             }`}
           >
             SHEHAB
           </span>
-          <span className="bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-base font-black tracking-tight text-transparent sm:text-lg">
+          <span className="bg-gradient-to-r from-sky-600 via-cyan-500 to-orange-500 bg-clip-text text-base font-black tracking-tight text-transparent sm:text-lg">
             STORE
           </span>
         </span>
