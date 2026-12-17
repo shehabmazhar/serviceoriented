@@ -57,10 +57,10 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200/70 bg-white/90 px-5 py-3.5 shadow-sm backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-5 py-3.5 shadow-sm backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-sky-700" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-teal-700" />
             Category:
           </span>
           {categories.map((cat) => {
@@ -72,8 +72,8 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
                 onClick={() => selectCategory(cat)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                   active
-                    ? 'bg-[#0A1628] text-white shadow-sm'
-                    : 'bg-sky-50/80 text-slate-700 hover:bg-orange-50 hover:text-orange-700'
+                    ? 'bg-[#1E293B] text-white shadow-sm'
+                    : 'bg-slate-100/90 text-slate-700 hover:bg-teal-50 hover:text-teal-800'
                 }`}
               >
                 {cat}
@@ -85,7 +85,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700 hover:bg-orange-100"
+              className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100"
             >
               <span>&ldquo;{urlQuery}&rdquo;</span>
               <X className="h-3 w-3" />
@@ -95,13 +95,13 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="font-medium text-slate-500">
-            <strong className="text-[#0A1628]">{filtered.length}</strong> items
+            <strong className="text-[#1E293B]">{filtered.length}</strong> items
           </span>
           <select
             aria-label="Sort products"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-xl border border-sky-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-sky-600 focus:outline-none"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
           >
             <option value="featured">Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -112,7 +112,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-sky-200/70 bg-white/90 p-12 text-center shadow-sm">
+        <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <p className="text-sm font-semibold text-slate-700">
             No products match your search or selected category.
           </p>

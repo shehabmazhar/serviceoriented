@@ -12,21 +12,21 @@ export function ProductCard({ product }: { product: ProductItem }) {
       : 0;
 
   return (
-    <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-200/70 bg-white/95 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-2xl">
+    <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-teal-400/70 hover:shadow-xl">
       <Link
         href={`/catalog/${encodeURIComponent(product.sku)}`}
-        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#EAF1F8] to-[#F7FAFD] p-6"
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F1F5F4] to-[#F8FAFA] p-6"
       >
         <img
           src={visual.image}
           alt={product.name}
           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
-        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#0A1628]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
+        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#1E293B]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
           {visual.badge}
         </span>
         {discountPct > 0 && (
-          <span className="absolute right-3.5 top-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-sky-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+          <span className="absolute right-3.5 top-3.5 rounded-xl bg-teal-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
             -{discountPct}%
           </span>
         )}
@@ -35,11 +35,11 @@ export function ProductCard({ product }: { product: ProductItem }) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <div className="flex items-center justify-between text-[11px] font-semibold">
-            <span className="uppercase tracking-wider text-sky-700">
+            <span className="uppercase tracking-wider text-teal-700">
               {visual.brand} • {product.category}
             </span>
             <span className="inline-flex items-center gap-1 text-slate-700">
-              <Star className="h-3.5 w-3.5 fill-orange-400 text-orange-400" />
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               <span>{product.rating.toFixed(1)}</span>
               <span className="text-slate-400">({visual.reviews.toLocaleString()})</span>
             </span>
@@ -47,7 +47,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
           <Link
             href={`/catalog/${encodeURIComponent(product.sku)}`}
-            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#0A1628] transition group-hover:text-orange-600"
+            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#1E293B] transition group-hover:text-teal-700"
           >
             {product.name}
           </Link>
@@ -61,7 +61,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <div className="flex items-end justify-between">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black tracking-tight text-[#0A1628]">
+                <span className="text-2xl font-black tracking-tight text-[#1E293B]">
                   <PriceDisplay amountUsd={product.price} />
                 </span>
                 {discountPct > 0 && (
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
                 )}
               </div>
               <div className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Truck className="h-3 w-3 text-sky-600" />
+                <Truck className="h-3 w-3 text-teal-600" />
                 <span>Express shipping</span>
               </div>
             </div>
@@ -79,7 +79,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 product.stock > 0
-                  ? 'bg-sky-50 text-sky-800'
+                  ? 'bg-teal-50 text-teal-800'
                   : 'bg-rose-50 text-rose-700'
               }`}
             >

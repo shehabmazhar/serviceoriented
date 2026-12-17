@@ -181,7 +181,7 @@ function TrackContent() {
 
   if (!token) {
     return (
-      <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-12 text-center shadow-sm">
+      <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
         <Package className="mx-auto h-12 w-12 text-slate-300" />
         <h2 className="mt-3 text-lg font-bold text-slate-900">
           Sign in to track your delivery
@@ -203,7 +203,7 @@ function TrackContent() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-sky-200/70 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
+      <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
@@ -216,7 +216,7 @@ function TrackContent() {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
               liveReady
-                ? 'bg-sky-600 text-white'
+                ? 'bg-teal-700 text-white'
                 : 'bg-slate-200 text-slate-700'
             }`}
           >
@@ -226,7 +226,7 @@ function TrackContent() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200/70 bg-white/95 p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-xs font-bold uppercase tracking-wide text-slate-500">
             Select Order:
@@ -299,7 +299,7 @@ function TrackContent() {
       {activeOrder && (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-5 lg:col-span-2">
-            <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                 <div>
                   <div className="font-mono text-lg font-black text-slate-900">
@@ -315,7 +315,7 @@ function TrackContent() {
                       ? 'bg-rose-100 text-rose-700'
                       : activeOrder.status === 'DELIVERED'
                         ? 'bg-emerald-100 text-emerald-700'
-                        : 'bg-sky-100 text-sky-700'
+                        : 'bg-teal-100 text-teal-800'
                   }`}
                 >
                   {activeOrder.status}
@@ -331,18 +331,18 @@ function TrackContent() {
                       <div className="mb-2 flex justify-center">
                         <CheckCircle2
                           className={`h-5 w-5 ${
-                            completed ? 'text-orange-600' : 'text-slate-300'
+                            completed ? 'text-teal-700' : 'text-slate-300'
                           }`}
                         />
                       </div>
                       <div
                         className={`h-2 rounded-full transition-all ${
-                          completed ? 'bg-gradient-to-r from-sky-600 to-orange-500' : 'bg-slate-200'
+                          completed ? 'bg-teal-600' : 'bg-slate-200'
                         }`}
                       />
                       <div
                         className={`mt-2 text-[11px] font-bold ${
-                          completed ? 'text-sky-800' : 'text-slate-400'
+                          completed ? 'text-teal-800' : 'text-slate-400'
                         }`}
                       >
                         {step}
@@ -407,9 +407,9 @@ function TrackContent() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Radio className="h-4 w-4 text-orange-600" />
+              <Radio className="h-4 w-4 text-teal-700" />
               <span>Live Status Feed</span>
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -424,14 +424,14 @@ function TrackContent() {
                 liveEvents.map((ev, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs"
+                    className="rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs"
                   >
-                    <div className="flex items-center justify-between font-bold text-sky-900">
+                    <div className="flex items-center justify-between font-bold text-teal-900">
                       <span>{ev.title}</span>
                       <span>{ev.status}</span>
                     </div>
-                    <div className="mt-1 text-sky-800">{ev.message}</div>
-                    <div className="mt-1 text-[10px] text-orange-600">
+                    <div className="mt-1 text-teal-800">{ev.message}</div>
+                    <div className="mt-1 text-[10px] text-teal-700">
                       {new Date(ev.timestamp).toLocaleTimeString()}
                     </div>
                   </div>

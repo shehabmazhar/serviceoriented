@@ -506,12 +506,12 @@ export function SupportChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       {open && (
-        <div className="mb-3 flex h-[495px] w-[340px] flex-col overflow-hidden rounded-3xl border border-sky-200/90 bg-white shadow-2xl sm:w-[390px]">
-          <div className="flex items-center justify-between bg-[#07111E] px-4 py-3.5 text-white">
+        <div className="mb-3 flex h-[495px] w-[340px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl sm:w-[390px]">
+          <div className="flex items-center justify-between bg-[#1B2632] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-600 to-orange-500 text-white">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-slate-600 text-white">
                 <Headphones className="h-4 w-4" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#07111E] bg-orange-400" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#1B2632] bg-teal-300" />
               </span>
               <div className="leading-tight">
                 <div className="text-xs font-black tracking-wide">
@@ -537,7 +537,7 @@ export function SupportChatWidget() {
           </div>
 
           {/* Topic Category Tabs */}
-          <div className="flex gap-1 overflow-x-auto border-b border-sky-100 bg-slate-50 px-3 py-1.5">
+          <div className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 px-3 py-1.5">
             {(['All', 'Orders', 'Gaming', 'Promos & PDF', 'Shipping'] as TopicCategory[]).map(
               (cat) => (
                 <button
@@ -546,8 +546,8 @@ export function SupportChatWidget() {
                   onClick={() => setActiveCategory(cat)}
                   className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold transition ${
                     activeCategory === cat
-                      ? 'bg-[#0A1628] text-white'
-                      : 'text-slate-600 hover:bg-sky-100 hover:text-sky-800'
+                      ? 'bg-[#1E293B] text-white'
+                      : 'text-slate-600 hover:bg-teal-50 hover:text-teal-800'
                   }`}
                 >
                   {cat}
@@ -557,13 +557,13 @@ export function SupportChatWidget() {
           </div>
 
           {/* Varied Quick Questions */}
-          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-b border-sky-100 bg-sky-50/50 px-3 py-2">
+          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-b border-slate-200 bg-teal-50/35 px-3 py-2">
             {visibleTopics.map((topic) => (
               <button
                 key={topic.key}
                 type="button"
                 onClick={() => handleQuickAction(topic)}
-                className="rounded-full border border-sky-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-orange-500 hover:text-orange-600"
+                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-teal-500 hover:text-teal-800"
               >
                 {topic.label}
               </button>
@@ -584,8 +584,8 @@ export function SupportChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-sm ${
                     msg.sender === 'user'
-                      ? 'rounded-br-sm bg-[#0A1628] text-white'
-                      : 'rounded-bl-sm border border-sky-100 bg-white text-slate-800'
+                      ? 'rounded-br-sm bg-[#1E293B] text-white'
+                      : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
                   }`}
                 >
                   {msg.tag && (
@@ -612,7 +612,7 @@ export function SupportChatWidget() {
 
             {typing && (
               <div className="flex items-start">
-                <div className="rounded-2xl rounded-bl-sm border border-sky-100 bg-white px-3.5 py-2 text-xs font-semibold text-slate-400">
+                <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-400">
                   Support specialist is typing...
                 </div>
               </div>
@@ -621,14 +621,14 @@ export function SupportChatWidget() {
 
           <form
             onSubmit={handleSend}
-            className="flex items-center gap-2 border-t border-sky-100 bg-white p-3"
+            className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask in English or Arabic..."
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
@@ -647,11 +647,11 @@ export function SupportChatWidget() {
           setOpen((o) => !o);
           setUnread(0);
         }}
-        className="group relative flex items-center gap-2.5 rounded-full bg-[#07111E] px-4 py-3 text-xs font-bold text-white shadow-2xl ring-2 ring-orange-500/60 transition hover:scale-105 hover:bg-[#0D213B]"
+        className="group relative flex items-center gap-2.5 rounded-full bg-[#1B2632] px-4 py-3 text-xs font-bold text-white shadow-xl ring-2 ring-teal-500/35 transition hover:scale-105 hover:bg-[#243342]"
       >
-        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-orange-500 text-white">
+        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-teal-600 to-slate-600 text-white">
           <MessageCircle className="h-3.5 w-3.5" />
-          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-orange-300" />
+          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-teal-300" />
         </span>
         <span>Customer Service</span>
         {unread > 0 && !open && (

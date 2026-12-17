@@ -369,7 +369,7 @@ export default function AdminDashboardPage() {
   if (!currentUser || currentUser.role !== 'admin') {
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <Shield className="mx-auto h-12 w-12 text-sky-700" />
+        <Shield className="mx-auto h-12 w-12 text-teal-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           Admin Access Required
         </h1>
@@ -390,9 +390,9 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Admin Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-900/30 bg-[#07111E] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-700/30 bg-[#1B2632] p-6 text-white shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/20 px-3 py-1 text-[11px] font-bold text-orange-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 px-3 py-1 text-[11px] font-bold text-teal-200">
             <Shield className="h-3.5 w-3.5" />
             <span>SHEHAB STORE • Executive Admin Console</span>
           </div>
@@ -440,7 +440,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {notice && (
-        <div className="flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-bold text-sky-900">
+        <div className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-xs font-bold text-teal-900">
           <Check className="h-4 w-4" />
           <span>{notice}</span>
         </div>
@@ -460,7 +460,7 @@ export default function AdminDashboardPage() {
             <div className="mt-2 text-3xl font-black text-slate-900">
               ${stats.totalRevenue.toLocaleString(undefined, { maximumFractionDigits: 2 })}
             </div>
-            <div className="mt-1 text-xs text-sky-700">Excluding cancelled orders</div>
+            <div className="mt-1 text-xs text-teal-700">Excluding cancelled orders</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-sm">
             <div className="text-xs font-bold uppercase text-slate-400">Total Orders</div>
@@ -490,7 +490,7 @@ export default function AdminDashboardPage() {
             className="space-y-4 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm lg:col-span-4"
           >
             <h2 className="flex items-center gap-2 text-base font-black text-slate-900">
-              <Plus className="h-4 w-4 text-orange-600" />
+              <Plus className="h-4 w-4 text-teal-700" />
               <span>Add New Product</span>
             </h2>
 
@@ -636,7 +636,7 @@ export default function AdminDashboardPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleUpdateStock(p.sku)}
-                        className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700"
+                        className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-700"
                       >
                         Save Stock
                       </button>
@@ -666,7 +666,7 @@ export default function AdminDashboardPage() {
             className="space-y-4 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm lg:col-span-4"
           >
             <h2 className="flex items-center gap-2 text-base font-black text-slate-900">
-              <Plus className="h-4 w-4 text-orange-600" />
+              <Plus className="h-4 w-4 text-teal-700" />
               <span>Add Staff / User Account</span>
             </h2>
 
@@ -795,7 +795,7 @@ export default function AdminDashboardPage() {
                           onClick={() => toggleUserPermission(u.id, perm.key)}
                           className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                             active
-                              ? 'border-sky-600 bg-sky-600 text-white'
+                              ? 'border-teal-700 bg-teal-700 text-white'
                               : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                           }`}
                         >

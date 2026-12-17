@@ -220,7 +220,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-sky-200/70 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
+      <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
@@ -231,7 +231,7 @@ export default function CheckoutPage() {
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800">
-            <MapPin className="h-3.5 w-3.5 text-orange-600" />
+            <MapPin className="h-3.5 w-3.5 text-teal-700" />
             <span>
               {location.flag} Delivering to {location.name}
             </span>
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
       </div>
 
       {cart.length === 0 ? (
-        <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-12 text-center shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <ShoppingBag className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
             Your SHEHAB STORE bag is empty
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
       ) : (
         <form onSubmit={handlePlaceOrder} className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
-            <div className="divide-y divide-slate-200 rounded-2xl border border-sky-200/70 bg-white/95 shadow-sm">
+            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm">
               {cart.map((item) => {
                 const visual = getProductVisual(item.sku, item.price);
                 return (
@@ -280,11 +280,11 @@ export default function CheckoutPage() {
                       <div>
                         <Link
                           href={`/catalog/${encodeURIComponent(item.sku)}`}
-                          className="text-base font-bold text-slate-900 hover:text-orange-600"
+                          className="text-base font-bold text-slate-900 hover:text-teal-700"
                         >
                           {item.name}
                         </Link>
-                        <div className="mt-0.5 text-xs font-semibold text-sky-700">
+                        <div className="mt-0.5 text-xs font-semibold text-teal-700">
                           In Stock • Express Dispatch
                         </div>
                         <div className="mt-1 text-[11px] text-slate-500">
@@ -335,9 +335,9 @@ export default function CheckoutPage() {
           </div>
 
           <div className="lg:col-span-4">
-            <div className="sticky top-24 space-y-4 rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
-              <div className="flex items-center gap-2 rounded-xl bg-sky-50 p-3 text-xs font-semibold text-sky-900">
-                <Truck className="h-4 w-4 shrink-0 text-orange-600" />
+            <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
+              <div className="flex items-center gap-2 rounded-xl bg-teal-50 p-3 text-xs font-semibold text-teal-900">
+                <Truck className="h-4 w-4 shrink-0 text-teal-700" />
                 <span>Complimentary express shipping to {location.name}.</span>
               </div>
 
@@ -350,7 +350,7 @@ export default function CheckoutPage() {
                     type="button"
                     disabled={gpsBusy}
                     onClick={handleUseGps}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 hover:underline"
                   >
                     <Crosshair className="h-3 w-3" />
                     <span>{gpsBusy ? 'Locating...' : 'Use GPS'}</span>
@@ -362,13 +362,13 @@ export default function CheckoutPage() {
                   minLength={5}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
                 />
               </div>
 
               <div className="border-t border-slate-100 pt-3">
                 <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-600">
-                  <Tag className="h-3.5 w-3.5 text-orange-600" />
+                  <Tag className="h-3.5 w-3.5 text-teal-700" />
                   <span>Promo Code</span>
                 </label>
                 <div className="mt-1.5 flex gap-2">
@@ -377,13 +377,13 @@ export default function CheckoutPage() {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="SHEHAB10"
-                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-sky-600 focus:outline-none"
+                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-teal-600 focus:outline-none"
                   />
                   <button
                     type="button"
                     disabled={promoBusy}
                     onClick={() => handleApplyPromo()}
-                    className="rounded-xl bg-[#0A1628] px-3.5 py-2 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
+                    className="rounded-xl bg-[#1E293B] px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50"
                   >
                     {promoBusy ? '...' : 'Apply'}
                   </button>
@@ -394,7 +394,7 @@ export default function CheckoutPage() {
                       key={code}
                       type="button"
                       onClick={() => handleApplyPromo(code)}
-                      className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-[10px] font-bold text-orange-700 hover:bg-orange-100"
+                      className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-800 hover:bg-teal-100"
                     >
                       {code}
                     </button>
@@ -424,7 +424,7 @@ export default function CheckoutPage() {
                 )}
                 <div className="flex justify-between text-slate-600">
                   <span>Express Shipping ({location.code})</span>
-                  <span className="font-semibold text-sky-700">FREE</span>
+                  <span className="font-semibold text-teal-700">FREE</span>
                 </div>
                 <div className="flex justify-between border-t border-slate-100 pt-2.5 text-lg font-black text-slate-900">
                   <span>Order Total</span>

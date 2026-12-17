@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 body {
-  background-color: #eef4fa;
-  color: #09131f;
+  background-color: #f6f8f7;
+  color: #1e293b;
 }
 
 .store-btn-primary {
-  background-color: #0a1628;
+  background-color: #1e293b;
   color: #ffffff;
 }
 
 .store-btn-primary:hover:not(:disabled) {
-  background-color: #162a45;
+  background-color: #334155;
 }
 
 .store-btn-accent {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #ea580c 100%);
+  background: linear-gradient(135deg, #2a6f68 0%, #317b7d 52%, #3d7a99 100%);
   color: #ffffff;
 }
 
@@ -173,21 +173,21 @@ body {
 .bf3-glitch-layer-cyan {
   position: absolute;
   inset: 0;
-  color: #38bdf8;
-  text-shadow: -1px 0 #0284c7;
+  color: #5eead4;
+  text-shadow: -1px 0 #2a6f68;
   pointer-events: none;
   user-select: none;
-  animation: bf3GlitchCyan 3.6s steps(1, end) infinite;
+  animation: bf3GlitchCyan 4.5s steps(1, end) infinite;
 }
 
 .bf3-glitch-layer-orange {
   position: absolute;
   inset: 0;
-  color: #fb923c;
-  text-shadow: 1px 0 #ea580c;
+  color: #7dd3fc;
+  text-shadow: 1px 0 #3d7a99;
   pointer-events: none;
   user-select: none;
-  animation: bf3GlitchOrange 3.6s steps(1, end) infinite;
+  animation: bf3GlitchOrange 4.5s steps(1, end) infinite;
 }
 
 .group:hover .bf3-glitch-wrap,

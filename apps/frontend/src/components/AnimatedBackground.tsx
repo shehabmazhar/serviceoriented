@@ -25,9 +25,9 @@ export function AnimatedBackground() {
     let height = (canvas.height = window.innerHeight);
 
     const palette = [
-      'rgba(14, 165, 233, 0.58)', // BF3 Cold Steel Blue
-      'rgba(249, 115, 22, 0.56)', // BF3 Ember Flare Orange
-      'rgba(56, 189, 248, 0.45)', // Frost Tactical Cyan
+      'rgba(45, 118, 110, 0.32)', // Calm Pine Teal
+      'rgba(90, 132, 162, 0.30)', // Soft Mist Blue
+      'rgba(148, 163, 184, 0.35)', // Gentle Cool Slate
     ];
 
     const count = Math.min(58, Math.max(28, Math.floor((width * height) / 25000)));
@@ -81,11 +81,11 @@ export function AnimatedBackground() {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
           if (dist < 150) {
-            const alpha = (1 - dist / 150) * 0.24;
+            const alpha = (1 - dist / 150) * 0.14;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(14, 165, 233, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(71, 125, 120, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -107,12 +107,12 @@ export function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#EEF4FA] via-[#E3EEF8] to-[#FFF4EB]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#F6F8F7] via-[#EEF3F2] to-[#F3F6FA]"
     >
-      {/* Flowing Battlefield 3 Cold Steel & Ember Orbs */}
-      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-sky-500/30 via-blue-400/20 to-transparent blur-3xl" />
-      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-orange-400/30 via-amber-300/20 to-transparent blur-3xl" />
-      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-cyan-400/25 via-sky-300/20 to-transparent blur-3xl" />
+      {/* Flowing Soft Mist Orbs (Eye-Comfortable) */}
+      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-teal-200/30 via-emerald-100/20 to-transparent blur-3xl" />
+      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-slate-200/40 via-sky-100/25 to-transparent blur-3xl" />
+      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-teal-100/25 via-slate-200/20 to-transparent blur-3xl" />
 
       {/* Interactive Constellation Particles Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

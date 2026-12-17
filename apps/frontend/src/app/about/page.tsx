@@ -6,8 +6,8 @@ export const dynamic = 'force-static';
 export default function AboutPage() {
   return (
     <div className="space-y-8">
-      <div className="rounded-3xl border border-sky-200/70 bg-white/95 p-8 shadow-sm backdrop-blur md:p-10">
-        <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
+      <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm backdrop-blur md:p-10">
+        <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
           About SHEHAB STORE
         </span>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900">
@@ -22,32 +22,32 @@ export default function AboutPage() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
-          <Globe2 className="h-6 w-6 text-sky-700" />
+        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
+          <Globe2 className="h-6 w-6 text-teal-700" />
           <h2 className="mt-3 text-base font-bold text-slate-900">Egypt &amp; US Hubs</h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             GPS-aware regional storefront serving customers across Cairo, Giza, Alexandria,
             and all 50 US states.
           </p>
         </div>
-        <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
-          <Truck className="h-6 w-6 text-orange-600" />
+        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
+          <Truck className="h-6 w-6 text-teal-700" />
           <h2 className="mt-3 text-base font-bold text-slate-900">Express Courier Fleet</h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             Dedicated delivery specialists update every milestone from warehouse dispatch to
             doorstep handoff.
           </p>
         </div>
-        <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
-          <Headphones className="h-6 w-6 text-sky-700" />
+        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
+          <Headphones className="h-6 w-6 text-teal-700" />
           <h2 className="mt-3 text-base font-bold text-slate-900">Customer Service Desk</h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             Direct support specialists available 7 days a week for order adjustments,
             warranty claims, and returns.
           </p>
         </div>
-        <div className="rounded-2xl border border-sky-200/70 bg-white/95 p-6 shadow-sm">
-          <Award className="h-6 w-6 text-orange-600" />
+        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
+          <Award className="h-6 w-6 text-teal-700" />
           <h2 className="mt-3 text-base font-bold text-slate-900">Verified Warranty</h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             Every product includes an official 2-year hardware warranty and a 30-day
@@ -57,7 +57,7 @@ export default function AboutPage() {
       </div>
 
       {/* Contact Us Section */}
-      <div className="grid gap-6 rounded-3xl border border-sky-200/70 bg-white/95 p-8 shadow-sm md:grid-cols-2">
+      <div className="grid gap-6 rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm md:grid-cols-2">
         <div className="space-y-3">
           <h2 className="text-xl font-black text-slate-900">Contact Us</h2>
           <p className="text-xs leading-relaxed text-slate-600">
@@ -66,15 +66,15 @@ export default function AboutPage() {
           </p>
           <div className="space-y-2.5 pt-2 text-sm text-slate-700">
             <div className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 text-sky-700" />
+              <Mail className="h-4 w-4 text-teal-700" />
               <span>support@shehabstore.com</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 text-orange-600" />
+              <Phone className="h-4 w-4 text-teal-700" />
               <span>+20 2 5550 1940 (Egypt) • +1 (800) 555-0194 (USA)</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <MapPin className="h-4 w-4 text-sky-700" />
+              <MapPin className="h-4 w-4 text-teal-700" />
               <span>Maadi Tech Hub, Cairo • Fifth Ave Suite, New York</span>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function AboutPage() {
         <div className="flex flex-col justify-between rounded-2xl border border-slate-100 bg-slate-50 p-6">
           <div>
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ShieldCheck className="h-5 w-5 text-orange-600" />
+              <ShieldCheck className="h-5 w-5 text-teal-700" />
               <span>Ready to explore?</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
