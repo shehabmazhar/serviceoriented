@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 
 function createOrdersServiceMocks() {
@@ -104,5 +104,22 @@ describe('OrdersService Unit Tests', () => {
         ),
       BadRequestException,
     );
+  });
+
+  it('forbids staff accounts (admin, delivery, customer_service) from placing orders', async () => {
+    const { service } = createOrdersServiceMocks();
+    for (const role of ['admin', 'delivery', 'customer_service']) {
+      await assert.rejects(
+        () =>
+          service.createOrder(
+            { sub: 'staff-1', email: `${role}@shehabstore.com`, role },
+            {
+              items: [{ sku: 'SH-PS5-07', quantity: 1 }],
+              shippingAddress: 'Cairo HQ',
+            },
+          ),
+        ForbiddenException,
+      );
+    }
   });
 });

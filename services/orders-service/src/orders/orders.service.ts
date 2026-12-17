@@ -67,6 +67,12 @@ export class OrdersService {
   }
 
   async createOrder(user: AuthUser, dto: CreateOrderDto) {
+    if (this.isElevatedRole(user.role)) {
+      throw new ForbiddenException(
+        'Staff accounts (Admin, Delivery, Customer Service) manage store operations and cannot place customer orders.',
+      );
+    }
+
     const cleanPromo = dto.promoCode?.trim().toUpperCase();
     if (cleanPromo && !PROMO_RULES[cleanPromo]) {
       throw new BadRequestException(`Invalid promo code: ${cleanPromo}`);

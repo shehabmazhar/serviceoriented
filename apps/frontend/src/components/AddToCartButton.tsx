@@ -1,8 +1,8 @@
 'use client';
 
-import { Check, ShoppingBag } from 'lucide-react';
-import { useState } from 'react';
-import { addToCart } from '@/lib/client-auth';
+import { Check, Eye, ShoppingBag } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { addToCart, AuthUser, getAuthUser } from '@/lib/client-auth';
 
 export function AddToCartButton({
   sku,
@@ -18,6 +18,30 @@ export function AddToCartButton({
   label?: string;
 }) {
   const [added, setAdded] = useState(false);
+  const [staffRole, setStaffRole] = useState<AuthUser['role'] | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      const u = getAuthUser();
+      setStaffRole(
+        u && ['admin', 'delivery', 'customer_service'].includes(u.role)
+          ? u.role
+          : null,
+      );
+    };
+    sync();
+    window.addEventListener('novacart-auth-changed', sync);
+    return () => window.removeEventListener('novacart-auth-changed', sync);
+  }, []);
+
+  if (staffRole) {
+    return (
+      <div className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-500">
+        <Eye className="h-3.5 w-3.5" />
+        <span>Staff View Only (No Ordering)</span>
+      </div>
+    );
+  }
 
   const handleClick = () => {
     addToCart({ sku, name, price });

@@ -114,29 +114,52 @@ export default function DeliveryPortalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#110B29] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-emerald-900/30 bg-gradient-to-r from-[#0A1F24] via-[#0F2F36] to-[#047857] p-6 text-white shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 text-[11px] font-bold text-violet-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200">
             <Truck className="h-3.5 w-3.5" />
-            <span>Delivery Courier Portal</span>
+            <span>SHEHAB LOGISTICS • Courier Operations Console</span>
           </div>
-          <h1 className="mt-2 text-2xl font-black tracking-tight">
+          <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
             Active Dispatch &amp; Drop-Off Queue
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Update transit milestones in real time so customers see instant delivery
-            alerts.
+          <p className="mt-1 text-xs text-emerald-100/80">
+            Courier Agent: <strong>{user.fullName}</strong> ({user.email}) — Customer ordering disabled in Logistics view.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => token && loadOrders(token)}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold hover:bg-white/20"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold hover:bg-white/20"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>Refresh Route</span>
         </button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
+          <div className="text-xs font-bold uppercase text-slate-400">Active Deliveries</div>
+          <div className="mt-1 text-3xl font-black text-slate-900">
+            {orders.filter((o) => ['PENDING', 'CONFIRMED', 'PACKING', 'SHIPPED'].includes(o.status)).length}
+          </div>
+          <div className="mt-0.5 text-xs text-emerald-700">Ready for packing or transit</div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
+          <div className="text-xs font-bold uppercase text-slate-400">In Transit Now</div>
+          <div className="mt-1 text-3xl font-black text-slate-900">
+            {orders.filter((o) => o.status === 'SHIPPED').length}
+          </div>
+          <div className="mt-0.5 text-xs text-slate-500">Out for customer drop-off</div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
+          <div className="text-xs font-bold uppercase text-slate-400">Completed Drop-Offs</div>
+          <div className="mt-1 text-3xl font-black text-slate-900">
+            {orders.filter((o) => o.status === 'DELIVERED').length}
+          </div>
+          <div className="mt-0.5 text-xs text-slate-500">Signed at destination</div>
+        </div>
       </div>
 
       <div className="flex gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-sm">

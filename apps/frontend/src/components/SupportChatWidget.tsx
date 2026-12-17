@@ -7,17 +7,11 @@ import { io, Socket } from 'socket.io-client';
 import { getAuthToken, getAuthUser } from '@/lib/client-auth';
 import { API_GATEWAY_URL, WS_URL } from '@/lib/config';
 import { useStoreLocation } from '@/lib/location';
-
-interface ServerSupportMsg {
-  id?: string;
-  _id?: string;
-  threadId: string;
-  senderId: string;
-  senderName: string;
-  senderRole: string;
-  message: string;
-  createdAt?: string;
-}
+import {
+  appendLocalSupportMessage,
+  readLocalSupportMessages,
+  SharedSupportMsg,
+} from '@/lib/support-sync';
 
 interface ChatMessage {
   id: string;
@@ -26,16 +20,39 @@ interface ChatMessage {
   time: string;
   actionHref?: string;
   actionLabel?: string;
+  tag?: string;
 }
 
-function nowTime() {
-  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+type TopicCategory = 'All' | 'Orders' | 'Gaming' | 'Promos & PDF' | 'Shipping';
+
+interface QuickTopic {
+  label: string;
+  category: Exclude<TopicCategory, 'All'>;
+  key: string;
+}
+
+const QUICK_TOPICS: QuickTopic[] = [
+  { label: 'Check my latest order', category: 'Orders', key: 'latest_order' },
+  { label: 'Track live shipment', category: 'Orders', key: 'track_help' },
+  { label: 'Cancel & refund policy', category: 'Orders', key: 'cancel_policy' },
+  { label: 'Promo codes (SHEHAB10 / GAMER20)', category: 'Promos & PDF', key: 'promos' },
+  { label: 'Download PDF invoice', category: 'Promos & PDF', key: 'invoice' },
+  { label: 'PS5, Xbox, Switch, Wii & PSP', category: 'Gaming', key: 'consoles' },
+  { label: 'Reviews & 2-year warranty', category: 'Gaming', key: 'warranty' },
+  { label: 'Egypt (ج.م) & US ($) shipping', category: 'Shipping', key: 'shipping' },
+  { label: 'Talk to live agent', category: 'Orders', key: 'live_agent' },
+];
+
+function nowTime(iso?: string) {
+  const d = iso ? new Date(iso) : new Date();
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
 export function SupportChatWidget() {
   const location = useStoreLocation();
   const [hiddenForStaff, setHiddenForStaff] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<TopicCategory>('All');
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [unread, setUnread] = useState(1);
@@ -44,7 +61,7 @@ export function SupportChatWidget() {
     {
       id: 'welcome',
       sender: 'agent',
-      text: 'Hello! Welcome to SHEHAB STORE Customer Care. How can we help you today?',
+      text: 'Hello! Welcome to SHEHAB STORE Customer Care. Choose any topic below or write your question to reach our live support desk.',
       time: nowTime(),
     },
   ]);
@@ -71,29 +88,48 @@ export function SupportChatWidget() {
         return;
       }
 
+      const mergeThread = (serverList: SharedSupportMsg[]) => {
+        const localList = readLocalSupportMessages().filter(
+          (m) => m.threadId === user.id,
+        );
+        const combined = [...serverList, ...localList];
+        const deduped = new Map<string, SharedSupportMsg>();
+        combined.forEach((m) => {
+          const id = String(m._id || m.id || `${m.createdAt}-${m.message}`);
+          deduped.set(id, m);
+        });
+        const sorted = Array.from(deduped.values()).sort(
+          (a, b) =>
+            new Date(a.createdAt || 0).getTime() -
+            new Date(b.createdAt || 0).getTime(),
+        );
+        if (sorted.length > 0) {
+          setMessages([
+            {
+              id: 'welcome',
+              sender: 'agent',
+              text: `Hi ${user.fullName.split(' ')[0]}! Ask anything or pick a topic — messages sync directly with Customer Care.`,
+              time: nowTime(),
+            },
+            ...sorted.map((m) => ({
+              id: String(m._id || m.id || `${m.createdAt}-${Math.random()}`),
+              sender: (m.senderId === user.id ? 'user' : 'agent') as 'user' | 'agent',
+              text: m.message,
+              time: nowTime(m.createdAt),
+            })),
+          ]);
+        }
+      };
+
       fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
         headers: { Authorization: `Bearer ${token}` },
       })
         .then((res) => (res.ok ? res.json() : null))
         .then((body) => {
-          const list: ServerSupportMsg[] = body?.data || [];
-          if (list.length > 0) {
-            setMessages(
-              list.map((m) => ({
-                id: String(m._id || m.id || `${m.createdAt}-${Math.random()}`),
-                sender: m.senderId === user.id ? 'user' : 'agent',
-                text: m.message,
-                time: m.createdAt
-                  ? new Date(m.createdAt).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })
-                  : nowTime(),
-              })),
-            );
-          }
+          const list: SharedSupportMsg[] = body?.data || [];
+          mergeThread(list);
         })
-        .catch(() => {});
+        .catch(() => mergeThread([]));
 
       const socket: Socket = io(WS_URL, {
         auth: { token },
@@ -104,7 +140,7 @@ export function SupportChatWidget() {
         socket.emit('joinSupportThread', { threadId: user.id });
       });
       socket.on('disconnect', () => setWsLive(false));
-      socket.on('support:message', (incoming: ServerSupportMsg) => {
+      socket.on('support:message', (incoming: SharedSupportMsg) => {
         if (incoming.threadId !== user.id) return;
         const msgId = String(incoming.id || incoming._id || `${Date.now()}`);
         setMessages((prev) => {
@@ -115,7 +151,7 @@ export function SupportChatWidget() {
               id: msgId,
               sender: incoming.senderId === user.id ? 'user' : 'agent',
               text: incoming.message,
-              time: nowTime(),
+              time: nowTime(incoming.createdAt),
             },
           ];
         });
@@ -124,7 +160,11 @@ export function SupportChatWidget() {
         }
       });
 
+      const onLocalBridge = () => mergeThread([]);
+      window.addEventListener('shehab-support-bridge', onLocalBridge);
+
       return () => {
+        window.removeEventListener('shehab-support-bridge', onLocalBridge);
         socket.disconnect();
       };
     };
@@ -141,10 +181,48 @@ export function SupportChatWidget() {
     };
   }, []);
 
+  const persistToSupportDesk = async (text: string): Promise<'server' | 'local' | 'guest'> => {
+    const token = getAuthToken();
+    const user = getAuthUser();
+    if (!token || !user) {
+      return 'guest';
+    }
+
+    try {
+      const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ message: text }),
+      });
+      const body = await res.json().catch(() => null);
+      if (res.ok && body?.data) {
+        const saved = body.data as SharedSupportMsg;
+        appendLocalSupportMessage(saved);
+        return 'server';
+      }
+    } catch {
+      // fall through to local cross-role bridge
+    }
+
+    appendLocalSupportMessage({
+      threadId: user.id,
+      senderId: user.id,
+      senderName: user.fullName,
+      senderEmail: user.email,
+      senderRole: user.role,
+      message: text,
+    });
+    return 'local';
+  };
+
   const pushAgentReply = (
     text: string,
     actionHref?: string,
     actionLabel?: string,
+    tag?: string,
   ) => {
     setTyping(true);
     setTimeout(() => {
@@ -158,18 +236,22 @@ export function SupportChatWidget() {
           time: nowTime(),
           actionHref,
           actionLabel,
+          tag,
         },
       ]);
-    }, 450);
+    }, 380);
   };
 
-  const handleQuickAction = async (topic: string) => {
+  const handleQuickAction = async (topic: QuickTopic) => {
     setMessages((prev) => [
       ...prev,
-      { id: `u-${Date.now()}`, sender: 'user', text: topic, time: nowTime() },
+      { id: `u-${Date.now()}`, sender: 'user', text: topic.label, time: nowTime() },
     ]);
 
-    if (topic === 'Check my latest order') {
+    // Persist customer inquiry so Support Agents can see what the shopper asked
+    await persistToSupportDesk(topic.label);
+
+    if (topic.key === 'latest_order') {
       const token = getAuthToken();
       if (!token) {
         pushAgentReply(
@@ -189,60 +271,97 @@ export function SupportChatWidget() {
         const latest = body?.data?.[0];
         setTyping(false);
         if (!latest) {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `a-${Date.now()}`,
-              sender: 'agent',
-              text: 'You have no active orders yet. Browse our catalog to place your first order!',
-              time: nowTime(),
-              actionHref: '/catalog',
-              actionLabel: 'Browse Catalog',
-            },
-          ]);
+          pushAgentReply(
+            'You have no active orders yet. Browse our consoles, games, or studio laptops to place your first order!',
+            '/catalog',
+            'Browse Catalog',
+          );
           return;
         }
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `a-${Date.now()}`,
-            sender: 'agent',
-            text: `Your latest order ${latest.orderNumber} is currently ${latest.status} (Shipping to: ${latest.shippingAddress}).`,
-            time: nowTime(),
-            actionHref: `/track?orderId=${latest._id}`,
-            actionLabel: 'Open Live Tracker',
-          },
-        ]);
+        pushAgentReply(
+          `Your latest order ${latest.orderNumber} is currently ${latest.status} (Shipping to: ${latest.shippingAddress}).`,
+          `/track?orderId=${latest._id}`,
+          'Open Live Tracker',
+          'Sent to Support Desk',
+        );
       } catch {
         setTyping(false);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `a-${Date.now()}`,
-            sender: 'agent',
-            text: 'You can view all order details directly on your Orders page.',
-            time: nowTime(),
-            actionHref: '/orders',
-            actionLabel: 'View Orders',
-          },
-        ]);
+        pushAgentReply(
+          'View all order statuses and printable invoices on your Orders page.',
+          '/orders',
+          'View Orders',
+        );
       }
       return;
     }
 
-    if (topic === 'Egypt & US shipping') {
+    if (topic.key === 'track_help') {
       pushAgentReply(
-        `You are currently browsing in ${location.flag} ${location.name} (${location.currency}). We offer complimentary next-day express shipping across Cairo, Giza, Alexandria, and all US states.`,
+        'Open Track Order to follow live status updates (PENDING → CONFIRMED → PACKING → SHIPPED → DELIVERED) in real time via WebSockets.',
+        '/track',
+        'Open Live Tracker',
       );
       return;
     }
 
-    if (topic === 'Warranty & returns') {
+    if (topic.key === 'cancel_policy') {
       pushAgentReply(
-        'Every device from SHEHAB STORE includes a 2-year official warranty and 30-day hassle-free returns.',
+        'Any order that is PENDING, CONFIRMED, or PACKING can be cancelled immediately from Track Order (reserved inventory is returned automatically).',
+        '/track',
+        'Manage My Orders',
       );
       return;
     }
+
+    if (topic.key === 'promos') {
+      pushAgentReply(
+        'Active Promo Codes at Checkout: • SHEHAB10 (10% off any order) • VIP15 (15% off $50+) • GAMER20 (20% off $100+).',
+        '/checkout',
+        'Go to Checkout',
+      );
+      return;
+    }
+
+    if (topic.key === 'invoice') {
+      pushAgentReply(
+        'You can generate and print/save an official PDF Invoice for any purchase using the "PDF Invoice" button in Orders or Track Order.',
+        '/orders',
+        'Open Orders & Invoices',
+      );
+      return;
+    }
+
+    if (topic.key === 'consoles') {
+      pushAgentReply(
+        'We stock PlayStation 5 Slim 1TB, Xbox Series X, Nintendo Switch OLED, Nintendo Wii Family Bundle, PSP Collector Handheld, plus physical game editions & RGB controllers!',
+        '/catalog?category=Consoles',
+        'Browse Consoles',
+      );
+      return;
+    }
+
+    if (topic.key === 'warranty') {
+      pushAgentReply(
+        'All hardware includes a 2-year official warranty and 30-day returns. Signed-in shoppers can also leave star ratings & reviews on any product page.',
+        '/catalog/SH-PS5-07',
+        'View PS5 & Reviews',
+      );
+      return;
+    }
+
+    if (topic.key === 'shipping') {
+      pushAgentReply(
+        `Currently browsing in ${location.flag} ${location.name} (${location.currency}). Prices convert automatically between EGP (ج.م) and USD ($) using GPS, with 24h express delivery in Cairo, Giza, Alex, and the US.`,
+      );
+      return;
+    }
+
+    pushAgentReply(
+      'Your request is now highlighted in the live Customer Service Inbox! Type any details below and a specialist will reply to your thread.',
+      undefined,
+      undefined,
+      'Live Support Active',
+    );
   };
 
   const handleSend = async (e: React.FormEvent) => {
@@ -250,72 +369,128 @@ export function SupportChatWidget() {
     const text = input.trim();
     if (!text) return;
 
-    const token = getAuthToken();
-    const user = getAuthUser();
     setInput('');
-
-    if (token && user) {
-      try {
-        const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ message: text }),
-        });
-        const body = await res.json();
-        if (res.ok && body?.data) {
-          const saved: ServerSupportMsg = body.data;
-          const id = String(saved._id || saved.id || `u-${Date.now()}`);
-          setMessages((prev) =>
-            prev.some((p) => p.id === id)
-              ? prev
-              : [...prev, { id, sender: 'user', text: saved.message, time: nowTime() }],
-          );
-          return;
-        }
-      } catch {
-        // fallback below if API temporarily unreachable
-      }
-    }
-
+    const userMsgId = `u-${Date.now()}`;
     setMessages((prev) => [
       ...prev,
-      { id: `u-${Date.now()}`, sender: 'user', text, time: nowTime() },
+      { id: userMsgId, sender: 'user', text, time: nowTime() },
     ]);
 
+    const deliveryMode = await persistToSupportDesk(text);
     const lower = text.toLowerCase();
 
-    if (lower.includes('order') || lower.includes('track') || lower.includes('طلب') || lower.includes('شحن')) {
+    if (
+      lower.includes('promo') ||
+      lower.includes('discount') ||
+      lower.includes('coupon') ||
+      lower.includes('كود') ||
+      lower.includes('خصم') ||
+      lower.includes('كوبون')
+    ) {
       pushAgentReply(
-        'You can check live courier updates anytime from your Track Order page, or click "Check my latest order" above!',
+        'Try SHEHAB10 (10% off), VIP15 (15% off $50+), or GAMER20 (20% off $100+) directly on Checkout!',
+        '/checkout',
+        'Apply Promo Code',
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
+      );
+      return;
+    }
+
+    if (
+      lower.includes('ps5') ||
+      lower.includes('xbox') ||
+      lower.includes('switch') ||
+      lower.includes('wii') ||
+      lower.includes('psp') ||
+      lower.includes('game') ||
+      lower.includes('بلاي') ||
+      lower.includes('اكس') ||
+      lower.includes('العاب')
+    ) {
+      pushAgentReply(
+        'All gaming consoles (PS5, Xbox Series X, Switch OLED, Wii, PSP) and physical game bundles are in stock with 2-year warranty!',
+        '/catalog?category=Consoles',
+        'Shop Gaming',
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
+      );
+      return;
+    }
+
+    if (
+      lower.includes('invoice') ||
+      lower.includes('pdf') ||
+      lower.includes('فاتور')
+    ) {
+      pushAgentReply(
+        'Open Orders or Track Order and click "PDF Invoice" to print or save a PDF receipt in your selected currency.',
+        '/orders',
+        'View Invoices',
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
+      );
+      return;
+    }
+
+    if (
+      lower.includes('order') ||
+      lower.includes('track') ||
+      lower.includes('طلب') ||
+      lower.includes('شحن') ||
+      lower.includes('اوردر')
+    ) {
+      pushAgentReply(
+        'You can check live courier updates anytime from Track Order, and a support agent has also received your inquiry.',
         '/track',
         'Track Shipment',
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
       );
       return;
     }
 
-    if (lower.includes('price') || lower.includes('egp') || lower.includes('جنيه') || lower.includes('سعر')) {
+    if (
+      lower.includes('price') ||
+      lower.includes('egp') ||
+      lower.includes('جنيه') ||
+      lower.includes('سعر') ||
+      lower.includes('دولار')
+    ) {
       pushAgentReply(
-        'Prices automatically switch between EGP (ج.م) in Egypt and USD ($) in the United States based on your GPS or selected country in the top bar.',
+        'Prices automatically switch between EGP (ج.م) in Egypt and USD ($) in the United States via GPS or the country selector in the top bar.',
+        undefined,
+        undefined,
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
       );
       return;
     }
 
-    if (lower.includes('cancel') || lower.includes('refund') || lower.includes('الغاء')) {
+    if (
+      lower.includes('cancel') ||
+      lower.includes('refund') ||
+      lower.includes('الغاء') ||
+      lower.includes('استرجاع')
+    ) {
       pushAgentReply(
-        'Orders that have not shipped yet can be cancelled directly from Track Order for an instant refund. Our Customer Service team is also reviewing requests.',
-        user?.role === 'customer_service' || user?.role === 'admin' ? '/support' : '/track',
-        user?.role === 'customer_service' || user?.role === 'admin'
-          ? 'Open Support Desk'
-          : 'Manage Order',
+        'Unshipped orders can be cancelled immediately from Track Order for an instant inventory refund, or handled by our Customer Service team.',
+        '/track',
+        'Manage Order',
+        deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,
+      );
+      return;
+    }
+
+    if (deliveryMode === 'guest') {
+      pushAgentReply(
+        'Sign in with a Customer account so your message goes straight to a live Customer Service agent, or pick any quick question above!',
+        '/login',
+        'Sign In',
       );
       return;
     }
 
     pushAgentReply(
-      'Thank you for reaching out! A SHEHAB STORE customer service specialist has received your note. You can also reach us anytime at support@shehabstore.com.',
+      'Message delivered to our Customer Service Desk! A support specialist can view and reply directly to your conversation.',
+      undefined,
+      undefined,
+      deliveryMode === 'server' ? 'Live Socket Sent' : 'Sent to Support Queue',
     );
   };
 
@@ -323,10 +498,15 @@ export function SupportChatWidget() {
     return null;
   }
 
+  const visibleTopics =
+    activeCategory === 'All'
+      ? QUICK_TOPICS
+      : QUICK_TOPICS.filter((t) => t.category === activeCategory);
+
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       {open && (
-        <div className="mb-3 flex h-[430px] w-[330px] flex-col overflow-hidden rounded-3xl border border-violet-200/80 bg-white shadow-2xl sm:w-[365px]">
+        <div className="mb-3 flex h-[495px] w-[340px] flex-col overflow-hidden rounded-3xl border border-violet-200/80 bg-white shadow-2xl sm:w-[390px]">
           <div className="flex items-center justify-between bg-[#110B29] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white">
@@ -340,7 +520,8 @@ export function SupportChatWidget() {
                 <div className="flex items-center gap-1 text-[10px] text-cyan-300">
                   <Sparkles className="h-2.5 w-2.5" />
                   <span>
-                    {wsLive ? 'Live Chat Active' : 'Online'} • {location.flag} {location.name}
+                    {wsLive ? 'Live Socket Connected' : 'Helpdesk Ready'} • {location.flag}{' '}
+                    {location.name}
                   </span>
                 </div>
               </div>
@@ -355,19 +536,36 @@ export function SupportChatWidget() {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 border-b border-violet-100 bg-violet-50/50 px-3 py-2">
-            {[
-              'Check my latest order',
-              'Egypt & US shipping',
-              'Warranty & returns',
-            ].map((topic) => (
+          {/* Topic Category Tabs */}
+          <div className="flex gap-1 overflow-x-auto border-b border-violet-100 bg-slate-50 px-3 py-1.5">
+            {(['All', 'Orders', 'Gaming', 'Promos & PDF', 'Shipping'] as TopicCategory[]).map(
+              (cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold transition ${
+                    activeCategory === cat
+                      ? 'bg-[#120D2D] text-white'
+                      : 'text-slate-600 hover:bg-violet-100 hover:text-violet-800'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ),
+            )}
+          </div>
+
+          {/* Varied Quick Questions */}
+          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-b border-violet-100 bg-violet-50/40 px-3 py-2">
+            {visibleTopics.map((topic) => (
               <button
-                key={topic}
+                key={topic.key}
                 type="button"
                 onClick={() => handleQuickAction(topic)}
                 className="rounded-full border border-violet-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-violet-500 hover:text-violet-700"
               >
-                {topic}
+                {topic.label}
               </button>
             ))}
           </div>
@@ -390,6 +588,11 @@ export function SupportChatWidget() {
                       : 'rounded-bl-sm border border-violet-100 bg-white text-slate-800'
                   }`}
                 >
+                  {msg.tag && (
+                    <div className="mb-1 inline-block rounded-full bg-cyan-50 px-2 py-0.5 text-[9px] font-bold text-cyan-700">
+                      ✓ {msg.tag}
+                    </div>
+                  )}
                   <p>{msg.text}</p>
                   {msg.actionHref && msg.actionLabel && (
                     <Link
@@ -424,7 +627,7 @@ export function SupportChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask customer service..."
+              placeholder="Ask in English or Arabic..."
               className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-violet-600 focus:bg-white focus:outline-none"
             />
             <button

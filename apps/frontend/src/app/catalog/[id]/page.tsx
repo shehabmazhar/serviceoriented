@@ -8,8 +8,8 @@ import {
   Truck,
 } from 'lucide-react';
 import Link from 'next/link';
-import { AddToCartButton } from '@/components/AddToCartButton';
 import { PriceDisplay } from '@/components/PriceDisplay';
+import { ProductDetailActions } from '@/components/ProductDetailActions';
 import { ProductReviews } from '@/components/ProductReviews';
 import {
   API_GATEWAY_INTERNAL_URL,
@@ -172,20 +172,12 @@ export default async function ProductDetailPage({
               </span>
             </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <AddToCartButton
-                sku={product.sku}
-                name={product.name}
-                price={product.price}
-                disabled={product.stock <= 0}
-              />
-              <Link
-                href="/checkout"
-                className="store-btn-accent flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold shadow-sm transition"
-              >
-                Go to Checkout
-              </Link>
-            </div>
+            <ProductDetailActions
+              sku={product.sku}
+              name={product.name}
+              price={product.price}
+              stock={product.stock}
+            />
 
             <div className="flex flex-wrap gap-4 border-t border-slate-200/80 pt-3 text-[11px] text-slate-500">
               <span className="inline-flex items-center gap-1">

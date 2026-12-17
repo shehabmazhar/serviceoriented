@@ -20,6 +20,11 @@ import { io, Socket } from 'socket.io-client';
 import { InvoiceButton } from '@/components/InvoiceButton';
 import { AuthUser, getAuthToken, getAuthUser } from '@/lib/client-auth';
 import { API_GATEWAY_URL, WS_URL } from '@/lib/config';
+import {
+  appendLocalSupportMessage,
+  readLocalSupportMessages,
+  SharedSupportMsg,
+} from '@/lib/support-sync';
 
 interface SupportOrder {
   _id: string;
@@ -90,21 +95,37 @@ export default function CustomerServicePortalPage() {
   }, []);
 
   const loadChatMessages = useCallback(async (authToken: string) => {
+    const mergeWithLocal = (serverList: SupportChatMessage[]) => {
+      const localList = readLocalSupportMessages();
+      const map = new Map<string, SupportChatMessage>();
+      [...serverList, ...localList].forEach((m) => {
+        const key = String(m._id || m.id || `${m.createdAt}-${m.message}`);
+        map.set(key, m);
+      });
+      const merged = Array.from(map.values()).sort(
+        (a, b) =>
+          new Date(a.createdAt || 0).getTime() -
+          new Date(b.createdAt || 0).getTime(),
+      );
+      setChatMessages(merged);
+      if (merged.length > 0) {
+        setSelectedThread((prev) => prev || merged[0].threadId);
+      }
+    };
+
     try {
       const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
         headers: { Authorization: `Bearer ${authToken}` },
       });
-      const body = await res.json();
+      const body = await res.json().catch(() => null);
       if (res.ok && Array.isArray(body?.data)) {
-        const list = body.data as SupportChatMessage[];
-        setChatMessages(list);
-        if (list.length > 0) {
-          setSelectedThread((prev) => prev || list[0].threadId);
-        }
+        mergeWithLocal(body.data as SupportChatMessage[]);
+        return;
       }
     } catch {
-      // ignore if endpoint updating
+      // fall through to local sync
     }
+    mergeWithLocal([]);
   }, []);
 
   useEffect(() => {
@@ -129,14 +150,18 @@ export default function CustomerServicePortalPage() {
         );
         setSelectedThread((prev) => prev || msg.threadId);
       });
+      const onBridge = () => loadChatMessages(t);
+      window.addEventListener('shehab-support-bridge', onBridge);
       return () => {
+        window.removeEventListener('shehab-support-bridge', onBridge);
         socket.disconnect();
       };
     }
   }, [loadOrders, loadChatMessages]);
 
   const sendReplyMessage = async (text: string) => {
-    if (!token || !selectedThread || !text.trim()) return;
+    if (!token || !selectedThread || !text.trim() || !user) return;
+    let savedMsg: SharedSupportMsg | null = null;
     try {
       const res = await fetch(`${API_GATEWAY_URL}/notifications/support/messages`, {
         method: 'POST',
@@ -146,18 +171,30 @@ export default function CustomerServicePortalPage() {
         },
         body: JSON.stringify({ threadId: selectedThread, message: text.trim() }),
       });
-      const body = await res.json();
+      const body = await res.json().catch(() => null);
       if (res.ok && body?.data) {
-        const saved = body.data as SupportChatMessage;
-        const msgId = String(saved._id || saved.id || `${Date.now()}`);
-        setChatMessages((prev) =>
-          prev.some((m) => String(m._id || m.id) === msgId) ? prev : [...prev, saved],
-        );
-        setReplyText('');
+        savedMsg = body.data as SharedSupportMsg;
       }
     } catch {
-      setError('Unable to send live chat reply.');
+      // fallback below
     }
+
+    const finalMsg = appendLocalSupportMessage(
+      savedMsg || {
+        threadId: selectedThread,
+        senderId: user.id,
+        senderName: user.fullName,
+        senderEmail: user.email,
+        senderRole: user.role,
+        message: text.trim(),
+      },
+    );
+
+    const msgId = String(finalMsg._id || finalMsg.id || `${Date.now()}`);
+    setChatMessages((prev) =>
+      prev.some((m) => String(m._id || m.id) === msgId) ? prev : [...prev, finalMsg],
+    );
+    setReplyText('');
   };
 
   const handleAction = async (

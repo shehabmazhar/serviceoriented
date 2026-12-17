@@ -4,6 +4,7 @@ import {
   Crosshair,
   Lock,
   MapPin,
+  ShieldAlert,
   ShieldCheck,
   ShoppingBag,
   Tag,
@@ -13,7 +14,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { CartItem, getAuthToken, getCart, saveCart } from '@/lib/client-auth';
+import { AuthUser, CartItem, getAuthToken, getAuthUser, getCart, saveCart } from '@/lib/client-auth';
 import { API_GATEWAY_URL, getProductVisual } from '@/lib/config';
 import {
   COUNTRY_PRESETS,
@@ -25,6 +26,7 @@ import {
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const [staffUser, setStaffUser] = useState<AuthUser | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [location, setLocation] = useState<StoreLocation>({
     ...COUNTRY_PRESETS.EG,
@@ -47,6 +49,13 @@ export default function CheckoutPage() {
   const [promoMsg, setPromoMsg] = useState('');
 
   useEffect(() => {
+    const syncAuth = () => {
+      const u = getAuthUser();
+      setStaffUser(
+        u && ['admin', 'delivery', 'customer_service'].includes(u.role) ? u : null,
+      );
+    };
+    syncAuth();
     setCart(getCart());
     const init = inferInitialLocation();
     setLocation(init);
@@ -57,8 +66,12 @@ export default function CheckoutPage() {
       setLocation(updated);
       setShippingAddress(updated.defaultAddress);
     };
+    window.addEventListener('novacart-auth-changed', syncAuth);
     window.addEventListener('shehab-location-changed', handleLocChange);
-    return () => window.removeEventListener('shehab-location-changed', handleLocChange);
+    return () => {
+      window.removeEventListener('novacart-auth-changed', syncAuth);
+      window.removeEventListener('shehab-location-changed', handleLocChange);
+    };
   }, []);
 
   const updateQty = (sku: string, delta: number) => {
@@ -176,6 +189,34 @@ export default function CheckoutPage() {
       setLoading(false);
     }
   };
+
+  if (staffUser) {
+    const portalHref =
+      staffUser.role === 'admin'
+        ? '/admin'
+        : staffUser.role === 'delivery'
+          ? '/delivery'
+          : '/support';
+    return (
+      <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
+        <ShieldAlert className="mx-auto h-12 w-12 text-cyan-700" />
+        <h1 className="mt-3 text-2xl font-black text-slate-900">
+          Staff Accounts Cannot Place Orders
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          You are signed in as <strong>{staffUser.fullName}</strong> (
+          <code>{staffUser.role.replace('_', ' ')}</code>). Ordering and checkout are
+          reserved exclusively for Customer accounts.
+        </p>
+        <Link
+          href={portalHref}
+          className="mt-5 inline-block rounded-xl bg-[#0B162C] px-6 py-2.5 text-sm font-bold text-white hover:bg-cyan-700"
+        >
+          Return to {staffUser.role.replace('_', ' ').toUpperCase()} Dashboard
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -189,48 +189,95 @@ export function Navbar() {
           ? { href: '/support', label: 'Support Desk', icon: Headphones }
           : null;
 
+  const isAdmin = user?.role === 'admin';
   const isCustomerService = user?.role === 'customer_service';
   const isDelivery = user?.role === 'delivery';
-  const isStaffWorkspace = isCustomerService || isDelivery;
+  const isStaffWorkspace = isAdmin || isCustomerService || isDelivery;
 
   useEffect(() => {
-    if (pathname === '/' && isCustomerService) {
+    if (pathname === '/' && isAdmin) {
+      router.replace('/admin');
+    } else if (pathname === '/' && isCustomerService) {
       router.replace('/support');
     } else if (pathname === '/' && isDelivery) {
       router.replace('/delivery');
     }
-  }, [pathname, isCustomerService, isDelivery, router]);
+  }, [pathname, isAdmin, isCustomerService, isDelivery, router]);
 
   if (isStaffWorkspace) {
+    const primaryHref = isAdmin ? '/admin' : isCustomerService ? '/support' : '/delivery';
+    const workspaceBadge = isAdmin
+      ? 'Executive Admin Console'
+      : isCustomerService
+        ? 'Customer Service CRM'
+        : 'Delivery Operations Portal';
+    const workspaceTitle = isAdmin
+      ? 'Admin Console'
+      : isCustomerService
+        ? 'Support Inbox & Tickets'
+        : 'Dispatch Queue';
+
     return (
-      <header className="sticky top-0 z-50 border-b border-cyan-900/40 bg-[#0B162C] text-white shadow-lg">
+      <header
+        className={`sticky top-0 z-50 text-white shadow-lg ${
+          isAdmin
+            ? 'border-b border-violet-800/50 bg-[#140B33]'
+            : isDelivery
+              ? 'border-b border-emerald-900/40 bg-[#0A1F24]'
+              : 'border-b border-cyan-900/40 bg-[#0B162C]'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-5">
-            <BrandLogo
-              darkText={false}
-              showTagline={false}
-              href={isCustomerService ? '/support' : '/delivery'}
-            />
+            <BrandLogo darkText={false} showTagline={false} href={primaryHref} />
             <span className="hidden rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300 sm:inline-flex">
-              {isCustomerService ? 'Customer Service CRM' : 'Delivery Operations Portal'}
+              {workspaceBadge}
             </span>
 
             <nav className="hidden items-center gap-1.5 md:flex">
               <Link
-                href={isCustomerService ? '/support' : '/delivery'}
+                href={primaryHref}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  pathname?.startsWith(isCustomerService ? '/support' : '/delivery')
+                  pathname?.startsWith(primaryHref)
                     ? 'bg-cyan-500 text-slate-950 shadow-sm'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                {isCustomerService ? (
+                {isAdmin ? (
+                  <Shield className="h-3.5 w-3.5" />
+                ) : isCustomerService ? (
                   <Headphones className="h-3.5 w-3.5" />
                 ) : (
                   <Truck className="h-3.5 w-3.5" />
                 )}
-                <span>{isCustomerService ? 'Support Inbox & Orders' : 'Dispatch Queue'}</span>
+                <span>{workspaceTitle}</span>
               </Link>
+
+              {isAdmin && (
+                <>
+                  <Link
+                    href="/delivery"
+                    className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
+                      pathname?.startsWith('/delivery')
+                        ? 'bg-white/20 text-white'
+                        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    Delivery Queue
+                  </Link>
+                  <Link
+                    href="/support"
+                    className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
+                      pathname?.startsWith('/support')
+                        ? 'bg-white/20 text-white'
+                        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    Support Desk
+                  </Link>
+                </>
+              )}
+
               <Link
                 href="/track"
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
@@ -239,13 +286,13 @@ export function Navbar() {
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                Live Shipment Lookup
+                Shipment Lookup
               </Link>
               <Link
                 href="/catalog"
                 className="rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-400 hover:bg-white/10 hover:text-white"
               >
-                Catalog Reference
+                Inventory Reference
               </Link>
             </nav>
           </div>
@@ -304,7 +351,8 @@ export function Navbar() {
             </div>
 
             <span className="hidden rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 sm:inline">
-              {isCustomerService ? 'Agent' : 'Courier'}: {user?.fullName.split(' ')[0]}
+              {isAdmin ? 'Admin' : isCustomerService ? 'Agent' : 'Courier'}:{' '}
+              {user?.fullName.split(' ')[0]}
             </span>
 
             <button
