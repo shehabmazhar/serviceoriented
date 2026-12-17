@@ -281,7 +281,7 @@ Because **Vercel Serverless Functions** do not support long-lived stateful WebSo
 ### Online Service URLs
 | Component | Platform | Online URL |
 | :--- | :--- | :--- |
-| Frontend (Next.js) | Vercel | `https://shehabstore.vercel.app` |
+| Frontend (Next.js) | Vercel | `https://shehabproject.vercel.app` |
 | API Gateway | Railway | `https://novacart-api-gateway-production-5080148a.up.railway.app` |
 | Auth Service | Railway | `https://novacart-auth-service-production.up.railway.app` |
 | Orders Service | Railway | `https://novacart-orders-service-production.up.railway.app` |
@@ -331,7 +331,7 @@ npm run verify:e2e
 ```
 This script verifies API Gateway routing, JWT login, Teammate Inventory stock reservation & release, `ParseObjectIdPipe` (`400`), `RolesGuard` (`403` vs `200`), real-time WebSocket `order:update` & `notification:new` delivery, and all Next.js rendering routes (`/about`, `/catalog`, `/orders`, `/track`).
 
-### Live Production Screenshots (`https://shehabstore.vercel.app`)
+### Live Production Screenshots (`https://shehabproject.vercel.app`)
 
 | Storefront Home (Hero & Consoles) | 14-Item Gaming & Studio Catalog (ISR) |
 | :---: | :---: |
@@ -344,7 +344,7 @@ This script verifies API Gateway routing, JWT login, Teammate Inventory stock re
 ![About Us SSG Page](./screenshots/05-about.png)
 
 ### Browser Walkthrough & Demo Checklist
-1. Open `https://shehabstore.vercel.app/login` → Click **Customer** (`shehab.customer@gmail.com`) → **Sign In**.
+1. Open `https://shehabproject.vercel.app/login` → Sign in with your account credentials.
 2. Browse **PS5, Xbox Series X, Nintendo Switch OLED, Wii, PSP & Games** on `/catalog` (**ISR**), open `/catalog/SH-PS5-07` to submit a **Verified Customer Review**, and test GPS Country/Currency switching (Egypt `ج.م` / USA `$`).
 3. On `/checkout` (**CSR**), apply promo code **`SHEHAB10`** or **`GAMER20`** and complete your order.
 4. On `/track` (**CSR + WebSockets**), verify **Live Tracking Active**, click **Simulate Next Step** (triggers live stepper + bottom-left **Live Toast** + Navbar bell), and click **PDF Invoice** to print/save receipt.

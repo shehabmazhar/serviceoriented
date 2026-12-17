@@ -4,7 +4,7 @@ Complete Service-Oriented Architecture (SOA) E-Commerce & Live Order Tracking pl
 
 ## Live Deployment
 
-- **Storefront (Vercel):** https://shehabstore.vercel.app
+- **Storefront (Vercel):** https://shehabproject.vercel.app
 - **API Gateway (Railway):** https://novacart-api-gateway-production-5080148a.up.railway.app
 
 ## Features
