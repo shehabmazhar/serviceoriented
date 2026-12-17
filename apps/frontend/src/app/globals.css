@@ -66,3 +66,146 @@ body {
 .animate-aurora-c {
   animation: floatAuroraC 18s ease-in-out infinite;
 }
+
+/* Battlefield 3 Iconic Signal-Glitch Logo Effect */
+@keyframes bf3GlitchBase {
+  0%,
+  82%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  84% {
+    transform: translate3d(-1.5px, 0, 0) skewX(-6deg);
+  }
+  86% {
+    transform: translate3d(2px, 0, 0) skewX(4deg);
+  }
+  88% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  92% {
+    transform: translate3d(-1px, 0, 0) skewX(-3deg);
+  }
+  94% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+}
+
+@keyframes bf3GlitchCyan {
+  0%,
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translate3d(-2.5px, -0.5px, 0);
+    clip-path: inset(12% 0 58% 0);
+  }
+  83% {
+    opacity: 0.85;
+    transform: translate3d(2px, 0.5px, 0);
+    clip-path: inset(46% 0 24% 0);
+  }
+  86% {
+    opacity: 0.75;
+    transform: translate3d(-1.5px, 0, 0);
+    clip-path: inset(68% 0 6% 0);
+  }
+  90% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes bf3GlitchOrange {
+  0%,
+  79%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+  81% {
+    opacity: 0.92;
+    transform: translate3d(2.5px, 0.5px, 0);
+    clip-path: inset(56% 0 14% 0);
+  }
+  84% {
+    opacity: 0.85;
+    transform: translate3d(-2px, -0.5px, 0);
+    clip-path: inset(18% 0 50% 0);
+  }
+  87% {
+    opacity: 0.8;
+    transform: translate3d(1.5px, 0, 0);
+    clip-path: inset(34% 0 38% 0);
+  }
+  91% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes bf3FlareSweep {
+  0%,
+  75%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.92);
+  }
+  84% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+}
+
+.bf3-glitch-wrap {
+  position: relative;
+  display: inline-block;
+  animation: bf3GlitchBase 3.6s steps(1, end) infinite;
+}
+
+.bf3-glitch-layer-cyan {
+  position: absolute;
+  inset: 0;
+  color: #38bdf8;
+  text-shadow: -1px 0 #0284c7;
+  pointer-events: none;
+  user-select: none;
+  animation: bf3GlitchCyan 3.6s steps(1, end) infinite;
+}
+
+.bf3-glitch-layer-orange {
+  position: absolute;
+  inset: 0;
+  color: #fb923c;
+  text-shadow: 1px 0 #ea580c;
+  pointer-events: none;
+  user-select: none;
+  animation: bf3GlitchOrange 3.6s steps(1, end) infinite;
+}
+
+.group:hover .bf3-glitch-wrap,
+.group:hover .bf3-glitch-layer-cyan,
+.group:hover .bf3-glitch-layer-orange {
+  animation-duration: 0.9s;
+}
+
+.bf3-flare-line {
+  animation: bf3FlareSweep 3.6s ease-in-out infinite;
+}
+
+.bf3-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
