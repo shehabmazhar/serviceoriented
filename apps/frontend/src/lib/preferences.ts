@@ -2,21 +2,26 @@
 
 import { useEffect, useState } from 'react';
 
-export type StoreTheme = 'light' | 'dark';
+export type StoreTheme = 'sage' | 'sand' | 'dusk' | 'dark';
 export type StoreLang = 'en' | 'ar';
 
 const THEME_KEY = 'shehab_store_theme';
 const LANG_KEY = 'shehab_store_lang';
 
-export function readStoredTheme(): StoreTheme {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // ignore storage errors
+export function normalizeTheme(raw: string | null): StoreTheme {
+  if (raw === 'sand' || raw === 'dusk' || raw === 'dark' || raw === 'sage') {
+    return raw;
   }
-  return 'light';
+  return 'sage';
+}
+
+export function readStoredTheme(): StoreTheme {
+  if (typeof window === 'undefined') return 'sage';
+  try {
+    return normalizeTheme(localStorage.getItem(THEME_KEY));
+  } catch {
+    return 'sage';
+  }
 }
 
 export function readStoredLang(): StoreLang {
@@ -38,6 +43,7 @@ export function applyPreferencesToDom(theme: StoreTheme, lang: StoreLang) {
   } else {
     root.classList.remove('dark');
   }
+  root.setAttribute('data-theme', theme);
   root.lang = lang;
   root.dir = lang === 'ar' ? 'rtl' : 'ltr';
 }
@@ -61,17 +67,18 @@ export function useStorePreferences(): {
   lang: StoreLang;
   isAr: boolean;
   isDark: boolean;
+  setTheme: (theme: StoreTheme) => void;
   toggleTheme: () => void;
   toggleLang: () => void;
 } {
-  const [theme, setTheme] = useState<StoreTheme>('light');
+  const [theme, setThemeState] = useState<StoreTheme>('sage');
   const [lang, setLang] = useState<StoreLang>('en');
 
   useEffect(() => {
     const sync = () => {
       const t = readStoredTheme();
       const l = readStoredLang();
-      setTheme(t);
+      setThemeState(t);
       setLang(l);
       applyPreferencesToDom(t, l);
     };
@@ -89,7 +96,8 @@ export function useStorePreferences(): {
     lang,
     isAr: lang === 'ar',
     isDark: theme === 'dark',
-    toggleTheme: () => setStoreTheme(theme === 'dark' ? 'light' : 'dark'),
+    setTheme: (next: StoreTheme) => setStoreTheme(next),
+    toggleTheme: () => setStoreTheme(theme === 'dark' ? 'sage' : 'dark'),
     toggleLang: () => setStoreLang(lang === 'ar' ? 'en' : 'ar'),
   };
 }

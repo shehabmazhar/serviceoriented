@@ -10,6 +10,7 @@ import {
   LogOut,
   MapPin,
   Moon,
+  Palette,
   Search,
   Shield,
   ShoppingBag,
@@ -38,7 +39,7 @@ import {
   saveStoreLocation,
   StoreLocation,
 } from '@/lib/location';
-import { useStorePreferences } from '@/lib/preferences';
+import { StoreTheme, useStorePreferences } from '@/lib/preferences';
 
 interface LiveNotification {
   id?: string;
@@ -54,7 +55,8 @@ interface LiveNotification {
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { isDark, isAr, toggleTheme, toggleLang } = useStorePreferences();
+  const { theme, isDark, isAr, setTheme, toggleTheme, toggleLang } = useStorePreferences();
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
 
   const [user, setUser] = useState<AuthUser | null>(null);
   const [cartCount, setCartCount] = useState(0);
@@ -469,12 +471,80 @@ export function Navbar() {
         </form>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Dark Mode Toggle */}
+          {/* Eye-Comfort Background Theme Picker */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setDropdownOpen(false);
+                setLocationMenuOpen(false);
+                setThemeMenuOpen((o) => !o);
+              }}
+              aria-label={isAr ? 'تغيير لون الخلفية' : 'Choose eye-comfort background color'}
+              title={isAr ? 'ألوان مريحة للعين' : 'Eye-Comfort Colors'}
+              className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-brand-500"
+            >
+              <Palette className="h-4 w-4 text-brand-700" />
+            </button>
+
+            {themeMenuOpen && (
+              <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-64">
+                <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    {isAr ? 'لون الخلفية المريح للعين' : 'Eye-Comfort Theme'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setThemeMenuOpen(false)}
+                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 sm:hidden"
+                    aria-label="Close theme menu"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      { id: 'sage', swatch: '#C7D3CD', en: 'Sage Mist', ar: 'أخضر هادي' },
+                      { id: 'sand', swatch: '#D4CABD', en: 'Warm Sand', ar: 'رملي دافئ' },
+                      { id: 'dusk', swatch: '#C5D0DC', en: 'Dusk Blue', ar: 'أزرق ضبابي' },
+                      { id: 'dark', swatch: '#141923', en: 'Night Dark', ar: 'وضع ليلي' },
+                    ] as Array<{ id: StoreTheme; swatch: string; en: string; ar: string }>
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setTheme(opt.id);
+                        setThemeMenuOpen(false);
+                      }}
+                      className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-bold transition ${
+                        theme === opt.id
+                          ? 'border-brand-600 bg-brand-50 text-brand-900'
+                          : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      <span
+                        className="h-4 w-4 shrink-0 rounded-full border border-black/15"
+                        style={{ backgroundColor: opt.swatch }}
+                      />
+                      <span className="truncate">{isAr ? opt.ar : opt.en}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Dark Mode Quick Toggle */}
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={() => {
+              setThemeMenuOpen(false);
+              toggleTheme();
+            }}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? (isAr ? 'الوضع الفاتح' : 'Light Mode') : (isAr ? 'الوضع الليلي' : 'Dark Mode')}
+            title={isDark ? (isAr ? 'الوضع النهاري المريح' : 'Eye-Comfort Day Mode') : (isAr ? 'الوضع الليلي' : 'Dark Mode')}
             className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-brand-500"
           >
             {isDark ? (
@@ -501,6 +571,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => {
+                setThemeMenuOpen(false);
                 setDropdownOpen(false);
                 setLocationMenuOpen((o) => !o);
               }}
@@ -605,6 +676,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => {
+                  setThemeMenuOpen(false);
                   setLocationMenuOpen(false);
                   setDropdownOpen((o) => !o);
                 }}

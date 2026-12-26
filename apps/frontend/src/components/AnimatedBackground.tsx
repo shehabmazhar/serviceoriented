@@ -107,12 +107,16 @@ export function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#E7E2D8] via-[#E1DCD1] to-[#DBE1E8] dark:from-[#0C0F14] dark:via-[#11151E] dark:to-[#0E131B]"
+      style={{
+        backgroundImage:
+          'linear-gradient(135deg, var(--store-bg) 0%, var(--store-bg-2) 52%, var(--store-bg-3) 100%)',
+      }}
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-colors duration-300"
     >
-      {/* Flowing Soft Warm-Stone & Steel Mist Orbs (Zero-Glare) */}
-      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-brand-200/40 via-stone-300/25 to-transparent blur-3xl dark:from-brand-500/15 dark:via-slate-700/15" />
-      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-stone-300/45 via-brand-100/30 to-transparent blur-3xl dark:from-brand-400/10 dark:via-slate-800/20" />
-      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-brand-100/35 via-stone-300/25 to-transparent blur-3xl dark:from-brand-600/15 dark:via-slate-800/15" />
+      {/* Flowing Soft Eye-Comfort Mist Orbs (Zero-Glare) */}
+      <div className="animate-aurora-a absolute -left-24 -top-24 h-[540px] w-[540px] rounded-full bg-gradient-to-br from-brand-300/30 via-slate-400/15 to-transparent blur-3xl dark:from-brand-500/15 dark:via-slate-700/15" />
+      <div className="animate-aurora-b absolute -right-24 top-1/4 h-[580px] w-[580px] rounded-full bg-gradient-to-bl from-slate-400/25 via-brand-200/20 to-transparent blur-3xl dark:from-brand-400/10 dark:via-slate-800/20" />
+      <div className="animate-aurora-c absolute -bottom-32 left-1/3 h-[520px] w-[520px] rounded-full bg-gradient-to-tr from-brand-200/25 via-slate-400/15 to-transparent blur-3xl dark:from-brand-600/15 dark:via-slate-800/15" />
 
       {/* Interactive Constellation Particles Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
