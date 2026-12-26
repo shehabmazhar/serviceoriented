@@ -54,7 +54,7 @@ export function ProductDetailActions({
         </div>
         <Link
           href={portalHref}
-          className="inline-flex items-center gap-1 rounded-lg bg-[#181C24] px-3.5 py-2 font-bold text-white hover:bg-brand-700"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#262D27] px-3.5 py-2 font-bold text-white hover:bg-brand-700"
         >
           <span>{isAr ? 'العودة للوحة التحكم' : 'Return to Dashboard'}</span>
           <ArrowRight className="h-3.5 w-3.5" />

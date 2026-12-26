@@ -215,7 +215,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href={portalHref}
-          className="mt-5 inline-block rounded-xl bg-[#181C24] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+          className="mt-5 inline-block rounded-xl bg-[#262D27] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           {isAr ? 'العودة إلى لوحة التحكم' : `Return to ${staffUser.role.replace('_', ' ').toUpperCase()} Dashboard`}
         </Link>
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
                     type="button"
                     disabled={promoBusy}
                     onClick={() => handleApplyPromo()}
-                    className="rounded-xl bg-[#1E2430] px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50"
+                    className="rounded-xl bg-[#262D27] px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     {promoBusy ? '...' : isAr ? 'تطبيق' : 'Apply'}
                   </button>

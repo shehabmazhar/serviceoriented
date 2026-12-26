@@ -509,11 +509,11 @@ export function SupportChatWidget() {
     <div className="fixed bottom-4 end-4 z-50 flex flex-col items-end sm:bottom-5 sm:end-5">
       {open && (
         <div className="mb-3 flex h-[495px] w-[min(92vw,390px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-[#181C24] px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between bg-[#262D27] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-slate-600 text-white">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-stone-600 text-white">
                 <Headphones className="h-4 w-4" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#181C24] bg-brand-300" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#262D27] bg-brand-300" />
               </span>
               <div className="leading-tight">
                 <div className="text-xs font-black tracking-wide">
@@ -550,7 +550,7 @@ export function SupportChatWidget() {
                   onClick={() => setActiveCategory(cat)}
                   className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold transition ${
                     activeCategory === cat
-                      ? 'bg-[#1E2430] text-white'
+                      ? 'bg-[#262D27] text-white'
                       : 'text-slate-600 hover:bg-brand-50 hover:text-brand-800'
                   }`}
                 >
@@ -588,7 +588,7 @@ export function SupportChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-sm ${
                     msg.sender === 'user'
-                      ? 'rounded-br-sm bg-[#1E2430] text-white'
+                      ? 'rounded-br-sm bg-[#262D27] text-white'
                       : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
                   }`}
                 >
@@ -651,9 +651,9 @@ export function SupportChatWidget() {
           setOpen((o) => !o);
           setUnread(0);
         }}
-        className="group relative flex items-center gap-2 rounded-full bg-[#181C24] px-3 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-brand-500/35 transition hover:scale-105 hover:bg-[#232936] sm:gap-2.5 sm:px-4 sm:py-3"
+        className="group relative flex items-center gap-2 rounded-full bg-[#262D27] px-3 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-brand-500/35 transition hover:scale-105 hover:bg-[#313A32] sm:gap-2.5 sm:px-4 sm:py-3"
       >
-        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-slate-600 text-white">
+        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-stone-600 text-white">
           <MessageCircle className="h-3.5 w-3.5" />
           <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-brand-300" />
         </span>

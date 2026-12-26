@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
           alt={product.name}
           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
-        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#1E2430]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
+        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#262D27]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
           {visual.badge}
         </span>
         {discountPct > 0 && (
@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
           <Link
             href={`/catalog/${encodeURIComponent(product.sku)}`}
-            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#1E2430] transition group-hover:text-brand-700"
+            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#1E241F] transition group-hover:text-brand-700"
           >
             {product.name}
           </Link>
@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <div className="flex items-end justify-between">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black tracking-tight text-[#1E2430]">
+                <span className="text-2xl font-black tracking-tight text-[#1E241F]">
                   <PriceDisplay amountUsd={product.price} />
                 </span>
                 {discountPct > 0 && (

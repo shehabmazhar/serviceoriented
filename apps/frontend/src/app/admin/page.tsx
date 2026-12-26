@@ -390,7 +390,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Admin Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-700/30 bg-[#181C24] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-700/30 bg-[#262D27] p-6 text-white shadow-xl">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/20 px-3 py-1 text-[11px] font-bold text-brand-200">
             <Shield className="h-3.5 w-3.5" />

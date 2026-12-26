@@ -25,9 +25,9 @@ export function AnimatedBackground() {
     let height = (canvas.height = window.innerHeight);
 
     const palette = [
-      'rgba(58, 87, 135, 0.28)',  // Calm Nordic Steel Blue
-      'rgba(100, 116, 139, 0.26)', // Soft Cool Slate
-      'rgba(161, 148, 130, 0.28)', // Warm Stone Sand
+      'rgba(62, 91, 69, 0.28)',   // Calm Forest Sage
+      'rgba(107, 114, 104, 0.25)', // Soft Moss Slate
+      'rgba(161, 142, 115, 0.28)', // Warm Stone Sand
     ];
 
     const count = Math.min(58, Math.max(28, Math.floor((width * height) / 25000)));
@@ -85,7 +85,7 @@ export function AnimatedBackground() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(79, 112, 163, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(80, 114, 88, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }

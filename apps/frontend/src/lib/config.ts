@@ -44,7 +44,7 @@ export const PRODUCT_IMAGE_OPTIONS = [
   { label: 'PSP Collector Handheld', path: '/images/products/psp.svg' },
   { label: 'PS5 / Xbox Physical Game', path: '/images/products/game-ps5.svg' },
   { label: 'Switch Racing Cartridge', path: '/images/products/game-switch.svg' },
-  { label: 'Pro RGB Gamepad & Dock', path: '/images/products/games-bundle.svg' },
+  { label: 'Pro Gamepad & Handheld Showcase', path: '/images/products/games-showcase.jpg' },
 ];
 
 export const PRODUCT_VISUALS: Record<string, ProductVisual> = {
@@ -218,7 +218,7 @@ export const PRODUCT_VISUALS: Record<string, ProductVisual> = {
     ],
   },
   'SH-GAME-14': {
-    image: '/images/products/games-bundle.svg',
+    image: '/images/products/games-showcase.jpg',
     brand: 'SHEHAB Pro Gear',
     listPrice: 109,
     reviews: 1125,

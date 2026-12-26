@@ -21,7 +21,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('shehab_store_theme');var valid=(t==='sand'||t==='dusk'||t==='dark'||t==='sage')?t:'sage';document.documentElement.setAttribute('data-theme',valid);if(valid==='dark'){document.documentElement.classList.add('dark');}var l=localStorage.getItem('shehab_store_lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('shehab_store_theme');var valid=(t==='sand'||t==='mocha'||t==='dark'||t==='sage')?t:'sage';document.documentElement.setAttribute('data-theme',valid);if(valid==='dark'){document.documentElement.classList.add('dark');}var l=localStorage.getItem('shehab_store_lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
           }}
         />
       </head>

@@ -29,20 +29,20 @@ export function BrandLogo({
         >
           <defs>
             <linearGradient id="shehabLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#181C24" />
-              <stop offset="52%" stopColor="#2D456E" />
-              <stop offset="100%" stopColor="#4F70A3" />
+              <stop offset="0%" stopColor="#232924" />
+              <stop offset="52%" stopColor="#304836" />
+              <stop offset="100%" stopColor="#507258" />
             </linearGradient>
             <linearGradient id="shehabAccentGrad" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#E3EAF4" />
+              <stop offset="100%" stopColor="#DCE6DE" />
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="40" height="40" rx="10" fill="url(#shehabLogoGrad)" />
           <path
             d="M27.5 13.5C27.5 11.567 25.933 10 24 10H15.5C13.015 10 11 12.015 11 14.5C11 16.985 13.015 19 15.5 19H24.5C26.985 19 29 21.015 29 23.5C29 25.985 26.985 28 24.5 28H15C13.067 28 11.5 26.433 11.5 24.5"
             transform="translate(-1.2, 0)"
-            stroke="#9BB3D4"
+            stroke="#96B29B"
             strokeOpacity="0.45"
             strokeWidth="2.6"
             strokeLinecap="round"
@@ -61,7 +61,7 @@ export function BrandLogo({
             strokeWidth="3.2"
             strokeLinecap="round"
           />
-          <circle cx="29" cy="11.5" r="2.1" fill="#9BB3D4" />
+          <circle cx="29" cy="11.5" r="2.1" fill="#A8C4AD" />
         </svg>
         <span aria-hidden="true" className="bf3-scanlines pointer-events-none absolute inset-0 opacity-20" />
       </span>
@@ -71,7 +71,7 @@ export function BrandLogo({
           <span className="relative z-10 flex items-baseline gap-1.5 whitespace-nowrap uppercase">
             <span
               className={`text-base font-black tracking-[0.06em] sm:text-lg ${
-                useLightTextOnBrand ? 'text-white' : 'text-[#1E2430]'
+                useLightTextOnBrand ? 'text-white' : 'text-[#1E241F]'
               }`}
             >
               SHEHAB

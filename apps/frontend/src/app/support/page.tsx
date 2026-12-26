@@ -275,7 +275,7 @@ export default function CustomerServicePortalPage() {
         </p>
         <Link
           href="/login"
-          className="mt-5 inline-block rounded-xl bg-[#181C24] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+          className="mt-5 inline-block rounded-xl bg-[#262D27] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           Sign In as Agent
         </Link>
@@ -286,7 +286,7 @@ export default function CustomerServicePortalPage() {
   return (
     <div className="space-y-6">
       {/* Dedicated Customer Service Command Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#181C24] via-[#202736] to-[#2D456E] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#262D27] via-[#2F3830] to-[#3B4F40] p-6 text-white shadow-xl">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-300/30 bg-brand-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-200">
             <Headphones className="h-3.5 w-3.5" />
@@ -378,7 +378,7 @@ export default function CustomerServicePortalPage() {
               onClick={() => setSectionView(v.id as typeof sectionView)}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                 sectionView === v.id
-                  ? 'bg-[#181C24] text-white shadow-sm'
+                  ? 'bg-[#262D27] text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -405,7 +405,7 @@ export default function CustomerServicePortalPage() {
         <section className="rounded-3xl border border-brand-200/80 bg-white/95 p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#181C24] text-brand-200">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#262D27] text-brand-200">
                 <MessageSquare className="h-4 w-4" />
               </span>
               <div>
@@ -447,7 +447,7 @@ export default function CustomerServicePortalPage() {
                         <span className="truncate font-black text-slate-900">
                           {customerMsg?.senderName || 'Shopper'}
                         </span>
-                        <span className="rounded-full bg-[#181C24] px-2 py-0.5 text-[10px] font-bold text-brand-200">
+                        <span className="rounded-full bg-[#262D27] px-2 py-0.5 text-[10px] font-bold text-brand-200">
                           {threadMsgs.length}
                         </span>
                       </div>
@@ -479,7 +479,7 @@ export default function CustomerServicePortalPage() {
                           <div
                             className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                               isAgent
-                                ? 'rounded-br-sm bg-[#181C24] text-white'
+                                ? 'rounded-br-sm bg-[#262D27] text-white'
                                 : 'rounded-bl-sm border border-brand-100 bg-white text-slate-800'
                             }`}
                           >
@@ -523,7 +523,7 @@ export default function CustomerServicePortalPage() {
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#181C24] px-4 py-2 text-xs font-bold text-white hover:bg-brand-700"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#262D27] px-4 py-2 text-xs font-bold text-white hover:bg-brand-700"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Send Reply</span>
@@ -559,7 +559,7 @@ export default function CustomerServicePortalPage() {
                     onClick={() => setStatusFilter(st)}
                     className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                       statusFilter === st
-                        ? 'bg-[#181C24] text-white'
+                        ? 'bg-[#262D27] text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -647,7 +647,7 @@ export default function CustomerServicePortalPage() {
                           type="button"
                           disabled={busyId === order._id}
                           onClick={() => handleAction(order._id, 'PACKING')}
-                          className="rounded-xl bg-[#181C24] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                          className="rounded-xl bg-[#262D27] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
                         >
                           Send to Warehouse
                         </button>

@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react';
 
-export type StoreTheme = 'sage' | 'sand' | 'dusk' | 'dark';
+export type StoreTheme = 'sage' | 'sand' | 'mocha' | 'dark';
 export type StoreLang = 'en' | 'ar';
 
 const THEME_KEY = 'shehab_store_theme';
 const LANG_KEY = 'shehab_store_lang';
 
 export function normalizeTheme(raw: string | null): StoreTheme {
-  if (raw === 'sand' || raw === 'dusk' || raw === 'dark' || raw === 'sage') {
+  if (raw === 'sand' || raw === 'mocha' || raw === 'dark' || raw === 'sage') {
     return raw;
   }
   return 'sage';

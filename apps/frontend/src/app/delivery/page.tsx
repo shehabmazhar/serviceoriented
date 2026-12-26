@@ -114,7 +114,7 @@ export default function DeliveryPortalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#181C24] via-[#202736] to-[#2D456E] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#262D27] via-[#2F3830] to-[#3B4F40] p-6 text-white shadow-xl">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-300/30 bg-brand-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-200">
             <Truck className="h-3.5 w-3.5" />

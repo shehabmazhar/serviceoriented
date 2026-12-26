@@ -29,7 +29,7 @@ export function Footer() {
 
   if (staffRole) {
     return (
-      <footer className="mt-16 border-t border-slate-800/30 bg-[#141923] text-slate-400">
+      <footer className="mt-16 border-t border-slate-800/30 bg-[#222923] text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs">
           <div className="flex items-center gap-3">
             <BrandLogo
@@ -65,7 +65,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-slate-800/30 bg-[#181C24] text-slate-300">
+    <footer className="mt-16 border-t border-slate-800/30 bg-[#262D27] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <BrandLogo darkText={false} showTagline href="/" />
@@ -185,7 +185,7 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="w-full rounded-xl border border-slate-600/60 bg-[#232936] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-brand-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-600/60 bg-[#313A32] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-brand-400 focus:outline-none"
               />
               <button
                 type="submit"
