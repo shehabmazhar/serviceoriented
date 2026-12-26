@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
     <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-brand-400/70 hover:shadow-xl">
       <Link
         href={`/catalog/${encodeURIComponent(product.sku)}`}
-        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F2F1EC] to-[#F8F7F4] p-6"
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#EBE6DC] to-[#F3EFE6] p-6"
       >
         <img
           src={visual.image}

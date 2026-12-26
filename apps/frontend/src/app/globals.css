@@ -3,9 +3,42 @@
 @tailwind utilities;
 
 body {
-  background-color: #f7f6f2;
+  background-color: #e7e2d8;
   color: #1e2430;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Soft Warm Cream surfaces in Light Mode (eliminates harsh #FFFFFF glare) */
+html:not(.dark) .store-surface,
+html:not(.dark) .bg-white,
+html:not(.dark) [class~='bg-white/95'],
+html:not(.dark) [class~='bg-white/90'],
+html:not(.dark) [class~='bg-white/85'],
+html:not(.dark) [class~='bg-white/80'] {
+  background-color: #f5f2eb !important;
+}
+
+html:not(.dark) [class~='bg-slate-50'],
+html:not(.dark) [class~='bg-slate-50/90'],
+html:not(.dark) [class~='bg-slate-50/80'],
+html:not(.dark) [class~='bg-slate-50/70'],
+html:not(.dark) [class~='bg-slate-50/40'] {
+  background-color: #ece8df !important;
+}
+
+html:not(.dark) [class~='bg-slate-100'],
+html:not(.dark) [class~='bg-slate-100/90'] {
+  background-color: #e2ddd2 !important;
+}
+
+html:not(.dark) [class*='border-slate-200'],
+html:not(.dark) [class*='divide-slate-200'] {
+  border-color: #d6cfc2 !important;
+}
+
+html:not(.dark) [class*='border-slate-100'],
+html:not(.dark) [class*='divide-slate-100'] {
+  border-color: #e4ddd0 !important;
 }
 
 html.dark body {
@@ -22,6 +55,7 @@ html.dark [class~='bg-white/80'] {
   background-color: #171b24 !important;
 }
 
+html.dark [class~='bg-[#EFECE4]/92'],
 html.dark [class~='bg-[#FAF9F5]/92'],
 html.dark [class~='bg-[#FAF9F5]/90'],
 html.dark [class~='bg-[#FAF9F5]'] {

@@ -203,7 +203,7 @@ export default async function HomePage() {
               href={`/catalog/${encodeURIComponent(spotlight.sku)}`}
               className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur transition hover:border-brand-400/80 hover:shadow-lg"
             >
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F2F1EC] p-2">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#EBE6DC] p-2">
                 <img
                   src={spotlightVisual.image}
                   alt={spotlight.name}
@@ -234,7 +234,7 @@ export default async function HomePage() {
             href={`/catalog?category=${encodeURIComponent(cat.category)}`}
             className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-md"
           >
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F2F1EC] to-[#F8F7F4] p-2">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#EBE6DC] to-[#F3EFE6] p-2">
               <img
                 src={cat.image}
                 alt={cat.titleEn}

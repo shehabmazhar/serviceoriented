@@ -408,7 +408,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAF9F5]/92 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#EFECE4]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-4">
         <div className="flex items-center gap-5">
           <BrandLogo darkText showTagline />
@@ -456,9 +456,9 @@ export function Navbar() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
-              isAr ? 'ابحث عن أجهزة ألعاب، لابتوب، سماعات...' : 'Search laptops, headphones, 4K gear...'
+              isAr ? 'ابحث عن منتج...' : 'Search consoles, laptops...'
             }
-            className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="submit"
@@ -687,7 +687,7 @@ export function Navbar() {
       </div>
 
       {/* Mobile Navigation */}
-      <div className="border-t border-slate-200/70 bg-[#FAF9F5]/92 px-4 py-1.5 lg:hidden">
+      <div className="border-t border-slate-200/70 bg-[#EFECE4]/92 px-4 py-1.5 lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto text-xs">
           {navLinks.map((link) => {
             const active = pathname?.startsWith(link.href);
