@@ -13,21 +13,21 @@ export function ProductCard({ product }: { product: ProductItem }) {
       : 0;
 
   return (
-    <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-teal-400/70 hover:shadow-xl">
+    <div className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-brand-400/70 hover:shadow-xl">
       <Link
         href={`/catalog/${encodeURIComponent(product.sku)}`}
-        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F1F5F4] to-[#F8FAFA] p-6"
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F2F1EC] to-[#F8F7F4] p-6"
       >
         <img
           src={visual.image}
           alt={product.name}
           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
-        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#1E293B]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
+        <span className="absolute left-3.5 top-3.5 rounded-xl bg-[#1E2430]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
           {visual.badge}
         </span>
         {discountPct > 0 && (
-          <span className="absolute right-3.5 top-3.5 rounded-xl bg-teal-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+          <span className="absolute right-3.5 top-3.5 rounded-xl bg-brand-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
             -{discountPct}%
           </span>
         )}
@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <div className="flex items-center justify-between text-[11px] font-semibold">
-            <span className="uppercase tracking-wider text-teal-700">
+            <span className="uppercase tracking-wider text-brand-700">
               {visual.brand} • {product.category}
             </span>
             <span className="inline-flex items-center gap-1 text-slate-700">
@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
           <Link
             href={`/catalog/${encodeURIComponent(product.sku)}`}
-            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#1E293B] transition group-hover:text-teal-700"
+            className="mt-2 line-clamp-1 block text-lg font-extrabold text-[#1E2430] transition group-hover:text-brand-700"
           >
             {product.name}
           </Link>
@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <div className="flex items-end justify-between">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black tracking-tight text-[#1E293B]">
+                <span className="text-2xl font-black tracking-tight text-[#1E2430]">
                   <PriceDisplay amountUsd={product.price} />
                 </span>
                 {discountPct > 0 && (
@@ -72,7 +72,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
                 )}
               </div>
               <div className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Truck className="h-3 w-3 text-teal-600" />
+                <Truck className="h-3 w-3 text-brand-600" />
                 <span><T en="Express shipping" ar="شحن سريع" /></span>
               </div>
             </div>
@@ -80,7 +80,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                 product.stock > 0
-                  ? 'bg-teal-50 text-teal-800'
+                  ? 'bg-brand-50 text-brand-800'
                   : 'bg-rose-50 text-rose-700'
               }`}
             >

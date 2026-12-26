@@ -215,9 +215,9 @@ export default function LoginPage() {
         )}
 
         {notice && (
-          <div className="mb-4 space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs font-medium text-teal-900">
+          <div className="mb-4 space-y-2 rounded-xl border border-brand-200 bg-brand-50 p-3 text-xs font-medium text-brand-900">
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
               <span>{notice}</span>
             </div>
             {emailPreviewUrl && (
@@ -225,7 +225,7 @@ export default function LoginPage() {
                 href={emailPreviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-teal-800 shadow-sm ring-1 ring-teal-200 hover:bg-teal-100"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-brand-800 shadow-sm ring-1 ring-brand-200 hover:bg-brand-100"
               >
                 <span>Open Test Email Inbox</span>
                 <ExternalLink className="h-3 w-3" />
@@ -247,7 +247,7 @@ export default function LoginPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder={isAr ? 'اكتب اسمك الكامل' : 'Enter your full name'}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                 />
               </div>
             )}
@@ -263,7 +263,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -276,7 +276,7 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => switchMode('forgot')}
-                    className="text-xs font-bold text-teal-700 hover:text-teal-800 hover:underline"
+                    className="text-xs font-bold text-brand-700 hover:text-brand-800 hover:underline"
                   >
                     {isAr ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
                   </button>
@@ -290,7 +290,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -340,7 +340,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -375,7 +375,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('reset')}
-                className="font-bold text-teal-700 hover:underline"
+                className="font-bold text-brand-700 hover:underline"
               >
                 {isAr ? 'معي كود بالفعل؟' : 'Already have a code?'}
               </button>
@@ -396,7 +396,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -414,7 +414,7 @@ export default function LoginPage() {
                 onChange={(e) => setResetCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="123456"
                 dir="ltr"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-base font-bold tracking-[0.35em] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-base font-bold tracking-[0.35em] focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -430,7 +430,7 @@ export default function LoginPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder={isAr ? '6 أحرف على الأقل' : 'At least 6 characters'}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -446,7 +446,7 @@ export default function LoginPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder={isAr ? 'أعد كتابة كلمة المرور' : 'Re-enter new password'}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -473,7 +473,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('forgot')}
-                className="font-bold text-teal-700 hover:underline"
+                className="font-bold text-brand-700 hover:underline"
               >
                 {isAr ? 'إعادة إرسال الكود' : 'Resend code'}
               </button>

@@ -265,7 +265,7 @@ export default function CustomerServicePortalPage() {
   if (!user || !['customer_service', 'admin'].includes(user.role)) {
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <Headphones className="mx-auto h-12 w-12 text-cyan-700" />
+        <Headphones className="mx-auto h-12 w-12 text-brand-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           Customer Service Workspace Required
         </h1>
@@ -275,7 +275,7 @@ export default function CustomerServicePortalPage() {
         </p>
         <Link
           href="/login"
-          className="mt-5 inline-block rounded-xl bg-[#0B162C] px-6 py-2.5 text-sm font-bold text-white hover:bg-cyan-700"
+          className="mt-5 inline-block rounded-xl bg-[#181C24] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           Sign In as Agent
         </Link>
@@ -286,16 +286,16 @@ export default function CustomerServicePortalPage() {
   return (
     <div className="space-y-6">
       {/* Dedicated Customer Service Command Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-cyan-900/30 bg-gradient-to-r from-[#0B162C] via-[#102542] to-[#0E7490] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#181C24] via-[#202736] to-[#2D456E] p-6 text-white shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-300/30 bg-brand-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-200">
             <Headphones className="h-3.5 w-3.5" />
             <span>SHEHAB CARE • Agent CRM &amp; Resolution Workspace</span>
           </div>
           <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
             Customer Service Helpdesk
           </h1>
-          <p className="mt-1 text-xs text-cyan-100/80">
+          <p className="mt-1 text-xs text-slate-300">
             Signed in as <strong>{user.fullName}</strong> ({user.email}) — Manage live
             customer chats, verify orders, and handle refunds.
           </p>
@@ -341,7 +341,7 @@ export default function CustomerServicePortalPage() {
         <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
           <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-400">
             <span>Active Fulfillments</span>
-            <Package className="h-4 w-4 text-cyan-600" />
+            <Package className="h-4 w-4 text-brand-600" />
           </div>
           <div className="mt-2 text-3xl font-black text-slate-900">{kpis.inTransit}</div>
           <div className="mt-0.5 text-xs text-slate-500">Confirmed / Packing / Shipped</div>
@@ -349,10 +349,10 @@ export default function CustomerServicePortalPage() {
         <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
           <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-400">
             <span>Live Chat Threads</span>
-            <MessageSquare className="h-4 w-4 text-teal-600" />
+            <MessageSquare className="h-4 w-4 text-brand-600" />
           </div>
           <div className="mt-2 text-3xl font-black text-slate-900">{kpis.chats}</div>
-          <div className="mt-0.5 text-xs text-teal-700">Real-time WebSocket inbox</div>
+          <div className="mt-0.5 text-xs text-brand-700">Real-time WebSocket inbox</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
           <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-400">
@@ -378,7 +378,7 @@ export default function CustomerServicePortalPage() {
               onClick={() => setSectionView(v.id as typeof sectionView)}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                 sectionView === v.id
-                  ? 'bg-[#0B162C] text-white shadow-sm'
+                  ? 'bg-[#181C24] text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -402,10 +402,10 @@ export default function CustomerServicePortalPage() {
 
       {/* SECTION A: LIVE CUSTOMER CHAT INBOX */}
       {(sectionView === 'split' || sectionView === 'chats') && (
-        <section className="rounded-3xl border border-cyan-200/80 bg-white/95 p-6 shadow-sm">
+        <section className="rounded-3xl border border-brand-200/80 bg-white/95 p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B162C] text-cyan-300">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#181C24] text-brand-200">
                 <MessageSquare className="h-4 w-4" />
               </span>
               <div>
@@ -439,7 +439,7 @@ export default function CustomerServicePortalPage() {
                       onClick={() => setSelectedThread(tid)}
                       className={`w-full rounded-2xl border p-3.5 text-left text-xs transition ${
                         selectedThread === tid
-                          ? 'border-cyan-600 bg-cyan-50/70 shadow-sm'
+                          ? 'border-brand-600 bg-brand-50/70 shadow-sm'
                           : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
                       }`}
                     >
@@ -447,7 +447,7 @@ export default function CustomerServicePortalPage() {
                         <span className="truncate font-black text-slate-900">
                           {customerMsg?.senderName || 'Shopper'}
                         </span>
-                        <span className="rounded-full bg-[#0B162C] px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                        <span className="rounded-full bg-[#181C24] px-2 py-0.5 text-[10px] font-bold text-brand-200">
                           {threadMsgs.length}
                         </span>
                       </div>
@@ -479,8 +479,8 @@ export default function CustomerServicePortalPage() {
                           <div
                             className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                               isAgent
-                                ? 'rounded-br-sm bg-[#0B162C] text-white'
-                                : 'rounded-bl-sm border border-cyan-100 bg-white text-slate-800'
+                                ? 'rounded-br-sm bg-[#181C24] text-white'
+                                : 'rounded-bl-sm border border-brand-100 bg-white text-slate-800'
                             }`}
                           >
                             <div className="mb-0.5 text-[10px] font-bold opacity-75">
@@ -500,7 +500,7 @@ export default function CustomerServicePortalPage() {
                       key={macro}
                       type="button"
                       onClick={() => sendReplyMessage(macro)}
-                      className="rounded-full border border-cyan-200 bg-white px-2.5 py-1 text-[10px] font-bold text-cyan-800 hover:bg-cyan-50"
+                      className="rounded-full border border-brand-200 bg-white px-2.5 py-1 text-[10px] font-bold text-brand-800 hover:bg-brand-50"
                     >
                       + {macro.slice(0, 42)}...
                     </button>
@@ -519,11 +519,11 @@ export default function CustomerServicePortalPage() {
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Write custom reply to customer..."
-                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-cyan-600 focus:outline-none"
+                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-brand-600 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B162C] px-4 py-2 text-xs font-bold text-white hover:bg-cyan-700"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#181C24] px-4 py-2 text-xs font-bold text-white hover:bg-brand-700"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Send Reply</span>
@@ -546,7 +546,7 @@ export default function CustomerServicePortalPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by Order #, Customer Email, or Destination..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:border-cyan-600 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:border-brand-600 focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -559,7 +559,7 @@ export default function CustomerServicePortalPage() {
                     onClick={() => setStatusFilter(st)}
                     className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                       statusFilter === st
-                        ? 'bg-[#0B162C] text-white'
+                        ? 'bg-[#181C24] text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -585,7 +585,7 @@ export default function CustomerServicePortalPage() {
                     <div>
                       <div className="flex items-center gap-2 font-mono text-base font-black text-slate-900">
                         <span>{order.orderNumber}</span>
-                        <span className="text-cyan-700">• ${order.totalAmount.toFixed(2)}</span>
+                        <span className="text-brand-700">• ${order.totalAmount.toFixed(2)}</span>
                         {order.promoCode && (
                           <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-sans text-[10px] font-bold text-emerald-700">
                             {order.promoCode}
@@ -593,7 +593,7 @@ export default function CustomerServicePortalPage() {
                         )}
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-                        <Mail className="h-3.5 w-3.5 text-cyan-600" />
+                        <Mail className="h-3.5 w-3.5 text-brand-600" />
                         <span>{order.customerEmail}</span>
                         <span className="text-slate-300">•</span>
                         <span>{order.shippingAddress}</span>
@@ -614,7 +614,7 @@ export default function CustomerServicePortalPage() {
                             ? 'bg-rose-100 text-rose-700'
                             : order.status === 'DELIVERED'
                               ? 'bg-emerald-100 text-emerald-700'
-                              : 'bg-cyan-100 text-cyan-800'
+                              : 'bg-brand-100 text-brand-800'
                         }`}
                       >
                         {order.status}
@@ -631,14 +631,14 @@ export default function CustomerServicePortalPage() {
                           setNotes((prev) => ({ ...prev, [order._id]: e.target.value }))
                         }
                         placeholder="Add internal support note for customer timeline..."
-                        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:border-cyan-600 focus:outline-none"
+                        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:border-brand-600 focus:outline-none"
                       />
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           disabled={busyId === order._id}
                           onClick={() => handleAction(order._id, 'CONFIRMED')}
-                          className="inline-flex items-center gap-1 rounded-xl bg-cyan-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-cyan-700"
+                          className="inline-flex items-center gap-1 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Confirm Order</span>
@@ -647,7 +647,7 @@ export default function CustomerServicePortalPage() {
                           type="button"
                           disabled={busyId === order._id}
                           onClick={() => handleAction(order._id, 'PACKING')}
-                          className="rounded-xl bg-[#0B162C] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                          className="rounded-xl bg-[#181C24] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
                         >
                           Send to Warehouse
                         </button>

@@ -28,7 +28,7 @@ export default function RootLayout({
       <body className="relative flex min-h-screen flex-col text-slate-900 antialiased">
         <AnimatedBackground />
         <Navbar />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-7">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-7 pb-20 sm:pb-7">{children}</main>
         <Footer />
         <SupportChatWidget />
       </body>

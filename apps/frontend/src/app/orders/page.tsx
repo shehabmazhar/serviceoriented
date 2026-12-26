@@ -196,7 +196,7 @@ export default async function OrdersPage() {
                         <div>
                           <Link
                             href={`/catalog/${encodeURIComponent(item.sku)}`}
-                            className="text-sm font-bold text-slate-900 hover:text-teal-700 hover:underline"
+                            className="text-sm font-bold text-slate-900 hover:text-brand-700 hover:underline"
                           >
                             {item.name}
                           </Link>
@@ -216,7 +216,7 @@ export default async function OrdersPage() {
                     href={`/track?orderId=${order._id}`}
                     className="store-btn-primary inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm"
                   >
-                    <Radio className="h-3.5 w-3.5 text-teal-300" />
+                    <Radio className="h-3.5 w-3.5 text-brand-300" />
                     <span><T en="Track Shipment" ar="تتبّع الشحنة" /></span>
                   </Link>
                 </div>

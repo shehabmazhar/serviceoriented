@@ -201,7 +201,7 @@ export default function CheckoutPage() {
           : '/support';
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <ShieldAlert className="mx-auto h-12 w-12 text-cyan-700" />
+        <ShieldAlert className="mx-auto h-12 w-12 text-brand-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           {isAr ? 'حسابات الموظفين لا يمكنها إنشاء طلبات' : 'Staff Accounts Cannot Place Orders'}
         </h1>
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href={portalHref}
-          className="mt-5 inline-block rounded-xl bg-[#0B162C] px-6 py-2.5 text-sm font-bold text-white hover:bg-cyan-700"
+          className="mt-5 inline-block rounded-xl bg-[#181C24] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           {isAr ? 'العودة إلى لوحة التحكم' : `Return to ${staffUser.role.replace('_', ' ').toUpperCase()} Dashboard`}
         </Link>
@@ -238,7 +238,7 @@ export default function CheckoutPage() {
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800">
-            <MapPin className="h-3.5 w-3.5 text-teal-700" />
+            <MapPin className="h-3.5 w-3.5 text-brand-700" />
             <span>
               {location.flag} {isAr ? 'التوصيل إلى' : 'Delivering to'}{' '}
               {isAr ? (location.code === 'EG' ? 'مصر' : 'أمريكا') : location.name}
@@ -290,11 +290,11 @@ export default function CheckoutPage() {
                       <div>
                         <Link
                           href={`/catalog/${encodeURIComponent(item.sku)}`}
-                          className="text-base font-bold text-slate-900 hover:text-teal-700"
+                          className="text-base font-bold text-slate-900 hover:text-brand-700"
                         >
                           {item.name}
                         </Link>
-                        <div className="mt-0.5 text-xs font-semibold text-teal-700">
+                        <div className="mt-0.5 text-xs font-semibold text-brand-700">
                           In Stock • Express Dispatch
                         </div>
                         <div className="mt-1 text-[11px] text-slate-500">
@@ -346,8 +346,8 @@ export default function CheckoutPage() {
 
           <div className="lg:col-span-4">
             <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
-              <div className="flex items-center gap-2 rounded-xl bg-teal-50 p-3 text-xs font-semibold text-teal-900">
-                <Truck className="h-4 w-4 shrink-0 text-teal-700" />
+              <div className="flex items-center gap-2 rounded-xl bg-brand-50 p-3 text-xs font-semibold text-brand-900">
+                <Truck className="h-4 w-4 shrink-0 text-brand-700" />
                 <span>
                   {isAr
                     ? `شحن سريع مجاني إلى ${location.code === 'EG' ? 'مصر' : 'أمريكا'}.`
@@ -364,7 +364,7 @@ export default function CheckoutPage() {
                     type="button"
                     disabled={gpsBusy}
                     onClick={handleUseGps}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 hover:underline"
                   >
                     <Crosshair className="h-3 w-3" />
                     <span>
@@ -380,13 +380,13 @@ export default function CheckoutPage() {
                   minLength={5}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none"
                 />
               </div>
 
               <div className="border-t border-slate-100 pt-3">
                 <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-600">
-                  <Tag className="h-3.5 w-3.5 text-teal-700" />
+                  <Tag className="h-3.5 w-3.5 text-brand-700" />
                   <span>{isAr ? 'كود الخصم' : 'Promo Code'}</span>
                 </label>
                 <div className="mt-1.5 flex gap-2">
@@ -395,13 +395,13 @@ export default function CheckoutPage() {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="SHEHAB10"
-                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-teal-600 focus:outline-none"
+                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-brand-600 focus:outline-none"
                   />
                   <button
                     type="button"
                     disabled={promoBusy}
                     onClick={() => handleApplyPromo()}
-                    className="rounded-xl bg-[#1E293B] px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-50"
+                    className="rounded-xl bg-[#1E2430] px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     {promoBusy ? '...' : isAr ? 'تطبيق' : 'Apply'}
                   </button>
@@ -412,7 +412,7 @@ export default function CheckoutPage() {
                       key={code}
                       type="button"
                       onClick={() => handleApplyPromo(code)}
-                      className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-800 hover:bg-teal-100"
+                      className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-800 hover:bg-brand-100"
                     >
                       {code}
                     </button>
@@ -442,7 +442,7 @@ export default function CheckoutPage() {
                 )}
                 <div className="flex justify-between text-slate-600">
                   <span>{isAr ? `الشحن السريع (${location.code})` : `Express Shipping (${location.code})`}</span>
-                  <span className="font-semibold text-teal-700">{isAr ? 'مجاني' : 'FREE'}</span>
+                  <span className="font-semibold text-brand-700">{isAr ? 'مجاني' : 'FREE'}</span>
                 </div>
                 <div className="flex justify-between border-t border-slate-100 pt-2.5 text-lg font-black text-slate-900">
                   <span>{isAr ? 'إجمالي الطلب' : 'Order Total'}</span>

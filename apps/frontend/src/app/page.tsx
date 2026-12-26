@@ -53,40 +53,52 @@ export default async function HomePage() {
 
   const categoryShowcases = [
     {
-      title: 'Next-Gen Consoles',
+      titleEn: 'Next-Gen Consoles',
+      titleAr: 'أجهزة الجيل الجديد',
       category: 'Consoles',
       image: '/images/products/ps5.svg',
-      subtitle: 'PS5, Xbox Series X & Switch',
+      subEn: 'PS5, Xbox Series X & Switch',
+      subAr: 'بلايستيشن 5، إكس بوكس وسويتش',
     },
     {
-      title: 'Nintendo Wii & PSP',
+      titleEn: 'Nintendo Wii & PSP',
+      titleAr: 'نينتندو Wii وPSP',
       category: 'Retro & Wii',
       image: '/images/products/psp.svg',
-      subtitle: 'Classic Handheld & Motion',
+      subEn: 'Classic Handheld & Motion',
+      subAr: 'أجهزة كلاسيكية ومحمولة',
     },
     {
-      title: 'Games & Controllers',
+      titleEn: 'Games & Controllers',
+      titleAr: 'الألعاب وأذرع التحكم',
       category: 'Games',
       image: '/images/products/game-ps5.svg',
-      subtitle: 'Discs, Cartridges & Pads',
+      subEn: 'Discs, Cartridges & Pads',
+      subAr: 'أسطوانات وكارتريدج ويد تحكم',
     },
     {
-      title: 'Workstations',
+      titleEn: 'Workstations',
+      titleAr: 'لابتوبات العمل',
       category: 'Laptops',
       image: '/images/products/laptop.jpg',
-      subtitle: 'Pro Aluminum Laptops',
+      subEn: 'Pro Aluminum Laptops',
+      subAr: 'أجهزة ألومنيوم احترافية',
     },
     {
-      title: 'Studio Audio',
+      titleEn: 'Studio Audio',
+      titleAr: 'صوتيات الاستوديو',
       category: 'Audio',
       image: '/images/products/headphones.jpg',
-      subtitle: 'ANC Wireless Gear',
+      subEn: 'ANC Wireless Gear',
+      subAr: 'سماعات لاسلكية بعزل الضوضاء',
     },
     {
-      title: '4K Monitors & Desk',
+      titleEn: '4K Monitors & Desk',
+      titleAr: 'شاشات 4K ومعدات المكتب',
       category: 'Monitors',
       image: '/images/products/monitor.jpg',
-      subtitle: 'Displays, Keyboards & Docks',
+      subEn: 'Displays, Keyboards & Docks',
+      subAr: 'شاشات وكيبوردات ووصلات',
     },
   ];
 
@@ -94,12 +106,12 @@ export default async function HomePage() {
     <div className="space-y-10">
       {/* Asymmetric Editorial Bento Hero */}
       <section className="grid gap-5 lg:grid-cols-12">
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#1B2632] p-8 text-white shadow-xl sm:p-12 lg:col-span-8">
-          <div className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 right-8 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl" />
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#181C24] p-8 text-white shadow-xl sm:p-12 lg:col-span-8">
+          <div className="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 right-8 h-72 w-72 rounded-full bg-slate-400/15 blur-3xl" />
 
           <div className="relative z-10 space-y-5">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1 text-xs font-bold text-teal-200">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-brand-300/30 bg-brand-500/15 px-3.5 py-1 text-xs font-bold text-brand-200">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
                 <T
@@ -114,7 +126,7 @@ export default async function HomePage() {
                 en="Gaming Consoles & Studio Gear."
                 ar="أجهزة الألعاب ومعدات الاستوديو."
               />{' '}
-              <span className="bg-gradient-to-r from-teal-300 via-emerald-200 to-sky-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-200 via-slate-100 to-brand-300 bg-clip-text text-transparent">
                 <T en="Delivered Express." ar="بتوصيل فائق السرعة." />
               </span>
             </h1>
@@ -139,13 +151,13 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <span><T en="All Products" ar="كل المنتجات" /></span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Link>
               <Link
                 href="/track"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
-                <Radio className="h-4 w-4 text-teal-300" />
+                <Radio className="h-4 w-4 text-brand-300" />
                 <span><T en="Track Order" ar="تتبّع طلبك" /></span>
               </Link>
             </div>
@@ -157,11 +169,11 @@ export default async function HomePage() {
               <span><T en="Express Dispatch" ar="شحن خلال 24 ساعة" /></span>
             </div>
             <div>
-              <span className="block text-lg font-black text-teal-200">🇪🇬 &amp; 🇺🇸</span>
+              <span className="block text-lg font-black text-brand-200">🇪🇬 &amp; 🇺🇸</span>
               <span><T en="GPS Auto-Currency" ar="عملة تلقائية بالـ GPS" /></span>
             </div>
             <div>
-              <span className="block text-lg font-black text-sky-200">PS5 • Xbox • Wii</span>
+              <span className="block text-lg font-black text-slate-200">PS5 • Xbox • Wii</span>
               <span><T en="Full Console Lineup" ar="تشكيلة الكونسول الكاملة" /></span>
             </div>
           </div>
@@ -169,18 +181,18 @@ export default async function HomePage() {
 
         {/* Right Hero Column: Lifestyle Showcase + Spotlight Drop Card */}
         <div className="flex flex-col gap-5 lg:col-span-4">
-          <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-3xl border border-slate-200/80 bg-[#1B2632] shadow-lg">
+          <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-3xl border border-slate-200/80 bg-[#181C24] shadow-lg">
             <img
               src="/images/hero-banner.jpg"
               alt="SHEHAB STORE Flagship Setup"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1B2632]/90 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#181C24]/90 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
               <span className="font-bold">
                 <T en="2026 Gaming & Creator Drop" ar="إصدارات 2026 للألعاب وصناع المحتوى" />
               </span>
-              <Link href="/catalog" className="font-bold text-teal-300 hover:underline">
+              <Link href="/catalog" className="font-bold text-brand-200 hover:underline">
                 <T en="Explore →" ar="استكشف ←" />
               </Link>
             </div>
@@ -189,9 +201,9 @@ export default async function HomePage() {
           {spotlight && spotlightVisual && (
             <Link
               href={`/catalog/${encodeURIComponent(spotlight.sku)}`}
-              className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur transition hover:border-teal-400/80 hover:shadow-lg"
+              className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur transition hover:border-brand-400/80 hover:shadow-lg"
             >
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F1F5F4] p-2">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F2F1EC] p-2">
                 <img
                   src={spotlightVisual.image}
                   alt={spotlight.name}
@@ -199,13 +211,13 @@ export default async function HomePage() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+                <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-800">
                   <T en="Gaming Spotlight" ar="نجم الألعاب" />
                 </span>
-                <div className="mt-1 truncate text-sm font-black text-[#1E293B]">
+                <div className="mt-1 truncate text-sm font-black text-[#1E2430]">
                   {spotlight.name}
                 </div>
-                <div className="mt-0.5 text-base font-black text-teal-700">
+                <div className="mt-0.5 text-base font-black text-brand-700">
                   <PriceDisplay amountUsd={spotlight.price} />
                 </div>
               </div>
@@ -220,21 +232,23 @@ export default async function HomePage() {
           <Link
             key={cat.category}
             href={`/catalog?category=${encodeURIComponent(cat.category)}`}
-            className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:border-teal-400/70 hover:shadow-md"
+            className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-md"
           >
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F1F5F4] to-[#F8FAFA] p-2">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#F2F1EC] to-[#F8F7F4] p-2">
               <img
                 src={cat.image}
-                alt={cat.title}
+                alt={cat.titleEn}
                 className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
               />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#1E293B] group-hover:text-teal-700">
-                {cat.title}
+              <h2 className="text-sm font-bold text-[#1E2430] group-hover:text-brand-700">
+                <T en={cat.titleEn} ar={cat.titleAr} />
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">{cat.subtitle}</p>
-              <span className="mt-2 inline-block text-xs font-bold text-teal-700">
+              <p className="mt-0.5 text-xs text-slate-500">
+                <T en={cat.subEn} ar={cat.subAr} />
+              </p>
+              <span className="mt-2 inline-block text-xs font-bold text-brand-700">
                 <T en="Shop now →" ar="تسوق الآن ←" />
               </span>
             </div>
@@ -245,11 +259,11 @@ export default async function HomePage() {
       {/* Trust Strip */}
       <section className="grid gap-4 rounded-3xl border border-slate-200/80 bg-white/95 px-6 py-5 text-xs shadow-sm backdrop-blur-md sm:grid-cols-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
             <Truck className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">
+            <div className="font-bold text-[#1E2430]">
               <T en="Express Delivery" ar="توصيل سريع" />
             </div>
             <div className="text-slate-500">
@@ -262,7 +276,7 @@ export default async function HomePage() {
             <Globe2 className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">
+            <div className="font-bold text-[#1E2430]">
               <T en="GPS Region & Currency" ar="الموقع والعملة بالـ GPS" />
             </div>
             <div className="text-slate-500">
@@ -271,11 +285,11 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-bold text-[#1E293B]">
+            <div className="font-bold text-[#1E2430]">
               <T en="2-Year Official Warranty" ar="ضمان رسمي لمدة سنتين" />
             </div>
             <div className="text-slate-500">
@@ -290,11 +304,11 @@ export default async function HomePage() {
         <section className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-0.5 text-[11px] font-bold text-teal-800">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-0.5 text-[11px] font-bold text-brand-800">
                 <Gamepad2 className="h-3.5 w-3.5" />
                 <span>PlayStation • Xbox • Nintendo • Wii • PSP</span>
               </div>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-[#1E293B]">
+              <h2 className="mt-2 text-2xl font-black tracking-tight text-[#1E2430]">
                 <T en="Gaming Consoles, Handhelds & Games" ar="أجهزة الكونسول والمحمولة والألعاب" />
               </h2>
               <p className="text-xs text-slate-500">
@@ -306,7 +320,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/catalog?category=Consoles"
-              className="text-sm font-bold text-teal-700 hover:text-teal-800 hover:underline"
+              className="text-sm font-bold text-brand-700 hover:text-brand-800 hover:underline"
             >
               <T en="Browse gaming catalog →" ar="تصفح قسم الألعاب ←" />
             </Link>
@@ -324,7 +338,7 @@ export default async function HomePage() {
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-black tracking-tight text-[#1E293B]">
+            <h2 className="text-2xl font-black tracking-tight text-[#1E2430]">
               <T en="Featured Studio Collection" ar="تشكيلة الاستوديو المختارة" />
             </h2>
             <p className="text-xs text-slate-500">
@@ -336,7 +350,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/catalog"
-            className="text-sm font-bold text-teal-700 hover:text-teal-800 hover:underline"
+            className="text-sm font-bold text-brand-700 hover:text-brand-800 hover:underline"
           >
             <T en="Explore all products →" ar="عرض جميع المنتجات ←" />
           </Link>
@@ -352,8 +366,8 @@ export default async function HomePage() {
       {/* Editorial Brand Promises */}
       <section className="grid gap-6 rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm backdrop-blur-md md:grid-cols-3">
         <div className="space-y-2">
-          <Award className="h-6 w-6 text-teal-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">
+          <Award className="h-6 w-6 text-brand-700" />
+          <h3 className="text-base font-bold text-[#1E2430]">
             <T en="Curated Quality" ar="جودة مختارة بعناية" />
           </h3>
           <p className="text-xs leading-relaxed text-slate-600">
@@ -365,7 +379,7 @@ export default async function HomePage() {
         </div>
         <div className="space-y-2">
           <Radio className="h-6 w-6 text-slate-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">
+          <h3 className="text-base font-bold text-[#1E2430]">
             <T en="Live Shipment Tracking" ar="تتبع مباشر للشحنات" />
           </h3>
           <p className="text-xs leading-relaxed text-slate-600">
@@ -376,8 +390,8 @@ export default async function HomePage() {
           </p>
         </div>
         <div className="space-y-2">
-          <ShieldCheck className="h-6 w-6 text-emerald-700" />
-          <h3 className="text-base font-bold text-[#1E293B]">
+          <ShieldCheck className="h-6 w-6 text-brand-700" />
+          <h3 className="text-base font-bold text-[#1E2430]">
             <T en="Dedicated Care Team" ar="فريق دعم متخصص" />
           </h3>
           <p className="text-xs leading-relaxed text-slate-600">

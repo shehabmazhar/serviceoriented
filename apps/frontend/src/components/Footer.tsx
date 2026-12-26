@@ -29,7 +29,7 @@ export function Footer() {
 
   if (staffRole) {
     return (
-      <footer className="mt-16 border-t border-cyan-950/30 bg-[#0B162C] text-slate-400">
+      <footer className="mt-16 border-t border-slate-800/30 bg-[#141923] text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs">
           <div className="flex items-center gap-3">
             <BrandLogo
@@ -43,7 +43,7 @@ export function Footer() {
                     : '/admin'
               }
             />
-            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-cyan-300">
+            <span className="rounded-full border border-brand-400/30 bg-brand-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-brand-200">
               {isAr ? 'لوحة عمل الفريق' : 'Internal Staff Workspace'} ({staffRole.replace('_', ' ')})
             </span>
           </div>
@@ -65,7 +65,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-slate-800/30 bg-[#1B2632] text-slate-300">
+    <footer className="mt-16 border-t border-slate-800/30 bg-[#181C24] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <BrandLogo darkText={false} showTagline href="/" />
@@ -76,15 +76,15 @@ export function Footer() {
           </p>
           <div className="space-y-1.5 pt-1 text-xs text-slate-400">
             <div className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 text-cyan-400" />
+              <Mail className="h-3.5 w-3.5 text-brand-300" />
               <span>support@shehabstore.com</span>
             </div>
             <div className="flex items-center gap-2">
-              <Phone className="h-3.5 w-3.5 text-cyan-400" />
+              <Phone className="h-3.5 w-3.5 text-brand-300" />
               <span dir="ltr">+20 2 5550 1940 • +1 (800) 555-0194</span>
             </div>
             <div className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+              <MapPin className="h-3.5 w-3.5 text-brand-300" />
               <span>
                 {isAr ? 'القاهرة، مصر ونيويورك، أمريكا' : 'Cairo, Egypt & New York, USA'}
               </span>
@@ -98,27 +98,27 @@ export function Footer() {
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
-              <Link href="/catalog" className="hover:text-cyan-300">
+              <Link href="/catalog" className="hover:text-brand-200">
                 {isAr ? 'جميع المنتجات' : 'All Products'}
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Consoles" className="hover:text-cyan-300">
+              <Link href="/catalog?category=Consoles" className="hover:text-brand-200">
                 {isAr ? 'بلايستيشن 5، إكس بوكس وسويتش' : 'PS5, Xbox & Nintendo Consoles'}
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Retro%20%26%20Wii" className="hover:text-cyan-300">
+              <Link href="/catalog?category=Retro%20%26%20Wii" className="hover:text-brand-200">
                 {isAr ? 'نينتندو Wii وأجهزة PSP' : 'Nintendo Wii & PSP Handhelds'}
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Games" className="hover:text-cyan-300">
+              <Link href="/catalog?category=Games" className="hover:text-brand-200">
                 {isAr ? 'الألعاب وأذرع التحكم' : 'Games & Controllers'}
               </Link>
             </li>
             <li>
-              <Link href="/catalog?category=Laptops" className="hover:text-cyan-300">
+              <Link href="/catalog?category=Laptops" className="hover:text-brand-200">
                 {isAr ? 'لابتوبات ومعدات الاستوديو' : 'Laptops & Studio Gear'}
               </Link>
             </li>
@@ -131,27 +131,27 @@ export function Footer() {
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-400">
             <li>
-              <Link href="/about" className="hover:text-cyan-300">
+              <Link href="/about" className="hover:text-brand-200">
                 {isAr ? 'من نحن وتواصل معنا' : 'About Us & Contact Us'}
               </Link>
             </li>
             <li>
-              <Link href="/track" className="hover:text-cyan-300">
+              <Link href="/track" className="hover:text-brand-200">
                 {isAr ? 'تتبّع طلبك مباشرة' : 'Track Your Order'}
               </Link>
             </li>
             <li>
-              <Link href="/orders" className="hover:text-cyan-300">
+              <Link href="/orders" className="hover:text-brand-200">
                 {isAr ? 'سجل الطلبات' : 'Order History'}
               </Link>
             </li>
             <li>
-              <Link href="/checkout" className="hover:text-cyan-300">
+              <Link href="/checkout" className="hover:text-brand-200">
                 {isAr ? 'حقيبة التسوق' : 'Shopping Bag'}
               </Link>
             </li>
             <li>
-              <Link href="/login" className="hover:text-cyan-300">
+              <Link href="/login" className="hover:text-brand-200">
                 {isAr ? 'تسجيل الدخول / حساب جديد' : 'Sign In / Create Account'}
               </Link>
             </li>
@@ -169,7 +169,7 @@ export function Footer() {
           </p>
 
           {subscribed ? (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-xs font-semibold text-cyan-200">
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-500/15 p-3 text-xs font-semibold text-brand-200">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>
                 {isAr
@@ -185,7 +185,7 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="w-full rounded-xl border border-slate-600/60 bg-[#243342] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-teal-400 focus:outline-none"
+                className="w-full rounded-xl border border-slate-600/60 bg-[#232936] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:border-brand-400 focus:outline-none"
               />
               <button
                 type="submit"

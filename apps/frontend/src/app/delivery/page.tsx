@@ -84,7 +84,7 @@ export default function DeliveryPortalPage() {
   if (!user || !['delivery', 'admin'].includes(user.role)) {
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-10 text-center shadow-lg">
-        <Truck className="mx-auto h-12 w-12 text-emerald-700" />
+        <Truck className="mx-auto h-12 w-12 text-brand-700" />
         <h1 className="mt-3 text-2xl font-black text-slate-900">
           Delivery Team Access Only
         </h1>
@@ -114,16 +114,16 @@ export default function DeliveryPortalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-emerald-900/30 bg-gradient-to-r from-[#0A1F24] via-[#0F2F36] to-[#047857] p-6 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-700/30 bg-gradient-to-r from-[#181C24] via-[#202736] to-[#2D456E] p-6 text-white shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-300/30 bg-brand-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-200">
             <Truck className="h-3.5 w-3.5" />
             <span>SHEHAB LOGISTICS • Courier Operations Console</span>
           </div>
           <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
             Active Dispatch &amp; Drop-Off Queue
           </h1>
-          <p className="mt-1 text-xs text-emerald-100/80">
+          <p className="mt-1 text-xs text-slate-300">
             Courier Agent: <strong>{user.fullName}</strong> ({user.email}) — Customer ordering disabled in Logistics view.
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function DeliveryPortalPage() {
           <div className="mt-1 text-3xl font-black text-slate-900">
             {orders.filter((o) => ['PENDING', 'CONFIRMED', 'PACKING', 'SHIPPED'].includes(o.status)).length}
           </div>
-          <div className="mt-0.5 text-xs text-emerald-700">Ready for packing or transit</div>
+          <div className="mt-0.5 text-xs text-brand-700">Ready for packing or transit</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
           <div className="text-xs font-bold uppercase text-slate-400">In Transit Now</div>

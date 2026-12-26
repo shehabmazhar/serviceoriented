@@ -101,13 +101,13 @@ export function ProductReviews({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl bg-teal-50/70 px-4 py-2.5">
+        <div className="flex items-center gap-3 rounded-2xl bg-brand-50/70 px-4 py-2.5">
           <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
           <div>
             <div className="text-lg font-black text-slate-900">
               {avgRating.toFixed(1)} / 5.0
             </div>
-            <div className="text-[11px] font-semibold text-teal-800">
+            <div className="text-[11px] font-semibold text-brand-800">
               {reviews.length}{' '}
               {isAr ? 'تقييم' : `customer ${reviews.length === 1 ? 'review' : 'reviews'}`}
             </div>
@@ -123,7 +123,7 @@ export function ProductReviews({
               className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5"
             >
               <div className="flex items-center gap-2 text-sm font-black text-slate-900">
-                <MessageSquarePlus className="h-4 w-4 text-teal-700" />
+                <MessageSquarePlus className="h-4 w-4 text-brand-700" />
                 <span>{isAr ? 'اكتب تقييمك' : 'Write a Review'}</span>
               </div>
 
@@ -170,12 +170,12 @@ export function ProductReviews({
                       ? 'شاركنا رأيك في جودة التصنيع والأداء وسرعة التوصيل...'
                       : 'Share build quality, performance, or delivery speed...'
                   }
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none"
                 />
               </div>
 
               {notice && (
-                <div className="rounded-xl bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800">
+                <div className="rounded-xl bg-brand-50 px-3 py-2 text-xs font-bold text-brand-800">
                   {notice}
                 </div>
               )}
@@ -231,7 +231,7 @@ export function ProductReviews({
                       {rev.authorName}
                     </span>
                     {rev.verifiedPurchase && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-800">
                         <CheckCircle2 className="h-3 w-3" />
                         {isAr ? 'مشتري موثق' : 'Verified Buyer'}
                       </span>

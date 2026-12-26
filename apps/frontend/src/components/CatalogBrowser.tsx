@@ -73,7 +73,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-5 py-3.5 shadow-sm backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-teal-700" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-brand-700" />
             {isAr ? 'القسم:' : 'Category:'}
           </span>
           {categories.map((cat) => {
@@ -85,8 +85,8 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
                 onClick={() => selectCategory(cat)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                   active
-                    ? 'bg-[#1E293B] text-white shadow-sm'
-                    : 'bg-slate-100/90 text-slate-700 hover:bg-teal-50 hover:text-teal-800'
+                    ? 'bg-[#1E2430] text-white shadow-sm'
+                    : 'bg-slate-100/90 text-slate-700 hover:bg-brand-50 hover:text-brand-800'
                 }`}
               >
                 {isAr ? AR_CATEGORIES[cat] || cat : cat}
@@ -98,7 +98,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100"
+              className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100"
             >
               <span>&ldquo;{urlQuery}&rdquo;</span>
               <X className="h-3 w-3" />
@@ -108,14 +108,14 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="font-medium text-slate-500">
-            <strong className="text-[#1E293B]">{filtered.length}</strong>{' '}
+            <strong className="text-[#1E2430]">{filtered.length}</strong>{' '}
             {isAr ? 'منتج' : 'items'}
           </span>
           <select
             aria-label="Sort products"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
           >
             <option value="featured">{isAr ? 'المميزة' : 'Featured'}</option>
             <option value="price-asc">{isAr ? 'السعر: الأقل للأعلى' : 'Price: Low to High'}</option>

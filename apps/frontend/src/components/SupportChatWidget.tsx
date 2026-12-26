@@ -506,20 +506,20 @@ export function SupportChatWidget() {
       : QUICK_TOPICS.filter((t) => t.category === activeCategory);
 
   return (
-    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 end-4 z-50 flex flex-col items-end sm:bottom-5 sm:end-5">
       {open && (
         <div className="mb-3 flex h-[495px] w-[min(92vw,390px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-[#1B2632] px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between bg-[#181C24] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-slate-600 text-white">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-slate-600 text-white">
                 <Headphones className="h-4 w-4" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#1B2632] bg-teal-300" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#181C24] bg-brand-300" />
               </span>
               <div className="leading-tight">
                 <div className="text-xs font-black tracking-wide">
                   {isAr ? 'خدمة العملاء المباشرة' : 'Customer Service'}
                 </div>
-                <div className="flex items-center gap-1 text-[10px] text-cyan-300">
+                <div className="flex items-center gap-1 text-[10px] text-brand-200">
                   <Sparkles className="h-2.5 w-2.5" />
                   <span>
                     {wsLive
@@ -550,8 +550,8 @@ export function SupportChatWidget() {
                   onClick={() => setActiveCategory(cat)}
                   className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold transition ${
                     activeCategory === cat
-                      ? 'bg-[#1E293B] text-white'
-                      : 'text-slate-600 hover:bg-teal-50 hover:text-teal-800'
+                      ? 'bg-[#1E2430] text-white'
+                      : 'text-slate-600 hover:bg-brand-50 hover:text-brand-800'
                   }`}
                 >
                   {cat}
@@ -561,13 +561,13 @@ export function SupportChatWidget() {
           </div>
 
           {/* Varied Quick Questions */}
-          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-b border-slate-200 bg-teal-50/35 px-3 py-2">
+          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-b border-slate-200 bg-brand-50/35 px-3 py-2">
             {visibleTopics.map((topic) => (
               <button
                 key={topic.key}
                 type="button"
                 onClick={() => handleQuickAction(topic)}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-teal-500 hover:text-teal-800"
+                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 transition hover:border-brand-500 hover:text-brand-800"
               >
                 {topic.label}
               </button>
@@ -588,12 +588,12 @@ export function SupportChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-sm ${
                     msg.sender === 'user'
-                      ? 'rounded-br-sm bg-[#1E293B] text-white'
+                      ? 'rounded-br-sm bg-[#1E2430] text-white'
                       : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
                   }`}
                 >
                   {msg.tag && (
-                    <div className="mb-1 inline-block rounded-full bg-cyan-50 px-2 py-0.5 text-[9px] font-bold text-cyan-700">
+                    <div className="mb-1 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[9px] font-bold text-brand-700">
                       ✓ {msg.tag}
                     </div>
                   )}
@@ -632,7 +632,7 @@ export function SupportChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={isAr ? 'اسأل بالعربي أو الإنجليزي...' : 'Ask in English or Arabic...'}
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
@@ -651,11 +651,11 @@ export function SupportChatWidget() {
           setOpen((o) => !o);
           setUnread(0);
         }}
-        className="group relative flex items-center gap-2.5 rounded-full bg-[#1B2632] px-4 py-3 text-xs font-bold text-white shadow-xl ring-2 ring-teal-500/35 transition hover:scale-105 hover:bg-[#243342]"
+        className="group relative flex items-center gap-2 rounded-full bg-[#181C24] px-3 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-brand-500/35 transition hover:scale-105 hover:bg-[#232936] sm:gap-2.5 sm:px-4 sm:py-3"
       >
-        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-teal-600 to-slate-600 text-white">
+        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-slate-600 text-white">
           <MessageCircle className="h-3.5 w-3.5" />
-          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-teal-300" />
+          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-ping rounded-full bg-brand-300" />
         </span>
         <span>{isAr ? 'خدمة العملاء' : 'Customer Service'}</span>
         {unread > 0 && !open && (

@@ -236,16 +236,16 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-50 text-white shadow-lg ${
           isAdmin
-            ? 'border-b border-slate-700/60 bg-[#1B2632]'
+            ? 'border-b border-slate-700/60 bg-[#181C24]'
             : isDelivery
-              ? 'border-b border-emerald-900/40 bg-[#0A1F24]'
-              : 'border-b border-cyan-900/40 bg-[#0B162C]'
+              ? 'border-b border-brand-900/40 bg-[#141A24]'
+              : 'border-b border-brand-900/40 bg-[#141923]'
         }`}
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-4">
             <BrandLogo darkText={false} showTagline={false} href={primaryHref} />
-            <span className="hidden rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300 sm:inline-flex">
+            <span className="hidden rounded-full border border-brand-300/40 bg-brand-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-200 sm:inline-flex">
               {workspaceBadge}
             </span>
 
@@ -254,7 +254,7 @@ export function Navbar() {
                 href={primaryHref}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   pathname?.startsWith(primaryHref)
-                    ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                    ? 'bg-brand-500 text-white shadow-sm'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -329,7 +329,7 @@ export function Navbar() {
               aria-label="Toggle language"
               className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 text-xs font-bold text-slate-200 hover:bg-white/20"
             >
-              <Languages className="h-3.5 w-3.5 text-cyan-300" />
+              <Languages className="h-3.5 w-3.5 text-brand-300" />
               <span>{isAr ? 'EN' : 'عربي'}</span>
             </button>
 
@@ -342,22 +342,22 @@ export function Navbar() {
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-black text-slate-950">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-400 px-1 text-[10px] font-black text-white">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {dropdownOpen && (
-                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-700 bg-[#0F1E3A] p-3.5 text-white shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
+                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-700 bg-[#181C24] p-3.5 text-white shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
                   <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-2">
-                    <span className="text-xs font-bold uppercase tracking-wide text-cyan-300">
+                    <span className="text-xs font-bold uppercase tracking-wide text-brand-200">
                       {isAr ? 'تنبيهات العمليات' : 'Operations Alerts'}
                     </span>
                     <button
                       type="button"
                       onClick={markAllRead}
-                      className="text-xs font-semibold text-cyan-300 hover:underline"
+                      className="text-xs font-semibold text-brand-200 hover:underline"
                     >
                       {isAr ? 'تحديد كمقروء' : 'Mark all read'}
                     </button>
@@ -373,7 +373,7 @@ export function Navbar() {
                           key={n.id || n._id || idx}
                           href={`/track?orderId=${n.orderId}`}
                           onClick={() => setDropdownOpen(false)}
-                          className="block rounded-xl border border-slate-700 bg-slate-900/70 p-2.5 text-xs hover:border-cyan-400"
+                          className="block rounded-xl border border-slate-700 bg-slate-900/70 p-2.5 text-xs hover:border-brand-400"
                         >
                           <div className="font-bold text-white">{n.title}</div>
                           <div className="mt-0.5 text-slate-300">{n.message}</div>
@@ -408,7 +408,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAFBFB]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAF9F5]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-4">
         <div className="flex items-center gap-5">
           <BrandLogo darkText showTagline />
@@ -422,8 +422,8 @@ export function Navbar() {
                   href={link.href}
                   className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                     active
-                      ? 'bg-[#1E293B] text-white shadow-sm'
-                      : 'text-slate-600 hover:bg-teal-50/80 hover:text-teal-800'
+                      ? 'bg-[#1E2430] text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-brand-50 hover:text-brand-800'
                   }`}
                 >
                   {link.label}
@@ -435,8 +435,8 @@ export function Navbar() {
                 href={rolePortal.href}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-bold transition ${
                   pathname?.startsWith(rolePortal.href)
-                    ? 'bg-teal-700 text-white shadow-sm'
-                    : 'bg-teal-50 text-teal-800 hover:bg-teal-100'
+                    ? 'bg-brand-700 text-white shadow-sm'
+                    : 'bg-brand-50 text-brand-800 hover:bg-brand-100'
                 }`}
               >
                 <rolePortal.icon className="h-3.5 w-3.5" />
@@ -448,7 +448,7 @@ export function Navbar() {
 
         <form
           onSubmit={handleSearch}
-          className="order-last flex w-full flex-1 items-center rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-1.5 shadow-sm focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-500/15 md:order-none md:max-w-xs lg:max-w-sm"
+          className="order-last flex w-full flex-1 items-center rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-1.5 shadow-sm focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/15 md:order-none md:max-w-xs lg:max-w-sm"
         >
           <Search className="me-2 h-4 w-4 shrink-0 text-slate-400" />
           <input
@@ -475,7 +475,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? (isAr ? 'الوضع الفاتح' : 'Light Mode') : (isAr ? 'الوضع الليلي' : 'Dark Mode')}
-            className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-teal-500"
+            className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-brand-500"
           >
             {isDark ? (
               <Sun className="h-4 w-4 text-amber-400" />
@@ -490,9 +490,9 @@ export function Navbar() {
             onClick={toggleLang}
             aria-label={isAr ? 'Switch to English' : 'التبديل للعربية'}
             title={isAr ? 'English' : 'العربية'}
-            className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-500"
+            className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-brand-500"
           >
-            <Languages className="h-3.5 w-3.5 text-teal-700" />
+            <Languages className="h-3.5 w-3.5 text-brand-700" />
             <span>{isAr ? 'EN' : 'عربي'}</span>
           </button>
 
@@ -504,13 +504,13 @@ export function Navbar() {
                 setDropdownOpen(false);
                 setLocationMenuOpen((o) => !o);
               }}
-              className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-teal-500 sm:gap-1.5 sm:px-3"
+              className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-brand-500 sm:gap-1.5 sm:px-3"
               title={isAr ? 'دولة التوصيل والعملة' : 'Delivery country via GPS'}
             >
-              <MapPin className="hidden h-3.5 w-3.5 text-teal-700 sm:block" />
+              <MapPin className="hidden h-3.5 w-3.5 text-brand-700 sm:block" />
               <span className="text-sm leading-none">{location.flag}</span>
               <span className="hidden sm:inline">{locDisplayName}</span>
-              <span className="rounded-md bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+              <span className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-800">
                 {location.currency}
               </span>
               <ChevronDown className="h-3 w-3 text-slate-400" />
@@ -567,7 +567,7 @@ export function Navbar() {
                     onClick={() => selectCountryManually('EG')}
                     className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       location.code === 'EG'
-                        ? 'border-teal-600 bg-teal-50 text-teal-900'
+                        ? 'border-brand-600 bg-brand-50 text-brand-900'
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -578,7 +578,7 @@ export function Navbar() {
                     onClick={() => selectCountryManually('US')}
                     className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       location.code === 'US'
-                        ? 'border-teal-600 bg-teal-50 text-teal-900'
+                        ? 'border-brand-600 bg-brand-50 text-brand-900'
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -591,11 +591,11 @@ export function Navbar() {
 
           <Link
             href="/checkout"
-            className="relative flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-teal-500 sm:gap-1.5 sm:px-3"
+            className="relative flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-brand-500 sm:gap-1.5 sm:px-3"
           >
-            <ShoppingBag className="h-4 w-4 text-teal-700" />
+            <ShoppingBag className="h-4 w-4 text-brand-700" />
             <span className="hidden sm:inline">{isAr ? 'السلة' : 'Bag'}</span>
-            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-teal-700 px-1.5 text-[11px] font-bold text-white">
+            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">
               {cartCount}
             </span>
           </Link>
@@ -608,7 +608,7 @@ export function Navbar() {
                   setLocationMenuOpen(false);
                   setDropdownOpen((o) => !o);
                 }}
-                className="relative flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm hover:bg-teal-50"
+                className="relative flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm hover:bg-brand-50"
                 aria-label="Order Updates"
               >
                 <Bell className="h-4 w-4" />
@@ -628,7 +628,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={markAllRead}
-                      className="text-xs font-semibold text-teal-700 hover:underline"
+                      className="text-xs font-semibold text-brand-700 hover:underline"
                     >
                       {isAr ? 'تحديد كمقروء' : 'Mark all read'}
                     </button>
@@ -644,7 +644,7 @@ export function Navbar() {
                           key={n.id || n._id || idx}
                           href={`/track?orderId=${n.orderId}`}
                           onClick={() => setDropdownOpen(false)}
-                          className="block rounded-xl border border-slate-100 bg-slate-50 p-2.5 text-xs transition hover:border-teal-300 hover:bg-teal-50/40"
+                          className="block rounded-xl border border-slate-100 bg-slate-50 p-2.5 text-xs transition hover:border-brand-300 hover:bg-brand-50/40"
                         >
                           <div className="font-bold text-slate-900">{n.title}</div>
                           <div className="mt-0.5 text-slate-600">{n.message}</div>
@@ -687,7 +687,7 @@ export function Navbar() {
       </div>
 
       {/* Mobile Navigation */}
-      <div className="border-t border-slate-200/70 bg-[#FAFBFB]/90 px-4 py-1.5 lg:hidden">
+      <div className="border-t border-slate-200/70 bg-[#FAF9F5]/92 px-4 py-1.5 lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto text-xs">
           {navLinks.map((link) => {
             const active = pathname?.startsWith(link.href);
@@ -696,7 +696,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`shrink-0 rounded-full px-3 py-1 font-semibold ${
-                  active ? 'bg-[#1E293B] text-white' : 'text-slate-600 hover:bg-teal-50'
+                  active ? 'bg-[#1E2430] text-white' : 'text-slate-600 hover:bg-brand-50'
                 }`}
               >
                 {link.label}
@@ -706,7 +706,7 @@ export function Navbar() {
           {rolePortal && (
             <Link
               href={rolePortal.href}
-              className="shrink-0 rounded-full bg-teal-50 px-3 py-1 font-bold text-teal-800"
+              className="shrink-0 rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-800"
             >
               {rolePortal.label}
             </Link>
@@ -715,10 +715,10 @@ export function Navbar() {
       </div>
 
       {liveToast && (
-        <div className="fixed bottom-5 start-5 z-50 max-w-xs rounded-2xl border border-teal-400/40 bg-[#1B2632] p-4 text-white shadow-2xl">
+        <div className="fixed bottom-5 start-5 z-50 max-w-xs rounded-2xl border border-brand-400/40 bg-[#181C24] p-4 text-white shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="inline-block rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+              <span className="inline-block rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-200">
                 {isAr ? 'تحديث مباشر' : 'Live Update'} • {liveToast.status}
               </span>
               <div className="mt-1 text-xs font-black">{liveToast.title}</div>
@@ -726,7 +726,7 @@ export function Navbar() {
               <Link
                 href={`/track?orderId=${liveToast.orderId}`}
                 onClick={() => setLiveToast(null)}
-                className="mt-2 inline-block text-[11px] font-bold text-cyan-300 hover:underline"
+                className="mt-2 inline-block text-[11px] font-bold text-brand-200 hover:underline"
               >
                 {isAr ? 'فتح التتبع المباشر ←' : 'Open Live Tracker →'}
               </Link>

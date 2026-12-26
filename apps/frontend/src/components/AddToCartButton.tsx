@@ -62,7 +62,7 @@ export function AddToCartButton({
         disabled
           ? 'cursor-not-allowed bg-slate-100 text-slate-400'
           : added
-            ? 'bg-cyan-600 text-white'
+            ? 'bg-brand-600 text-white'
             : 'store-btn-accent'
       }`}
     >

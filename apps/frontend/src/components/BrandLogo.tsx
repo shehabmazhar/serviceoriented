@@ -29,20 +29,20 @@ export function BrandLogo({
         >
           <defs>
             <linearGradient id="shehabLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#1E293B" />
-              <stop offset="52%" stopColor="#2A6F68" />
-              <stop offset="100%" stopColor="#3D7A99" />
+              <stop offset="0%" stopColor="#181C24" />
+              <stop offset="52%" stopColor="#2D456E" />
+              <stop offset="100%" stopColor="#4F70A3" />
             </linearGradient>
             <linearGradient id="shehabAccentGrad" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#CCFBF1" />
+              <stop offset="100%" stopColor="#E3EAF4" />
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="40" height="40" rx="10" fill="url(#shehabLogoGrad)" />
           <path
             d="M27.5 13.5C27.5 11.567 25.933 10 24 10H15.5C13.015 10 11 12.015 11 14.5C11 16.985 13.015 19 15.5 19H24.5C26.985 19 29 21.015 29 23.5C29 25.985 26.985 28 24.5 28H15C13.067 28 11.5 26.433 11.5 24.5"
             transform="translate(-1.2, 0)"
-            stroke="#5EEAD4"
+            stroke="#9BB3D4"
             strokeOpacity="0.45"
             strokeWidth="2.6"
             strokeLinecap="round"
@@ -61,7 +61,7 @@ export function BrandLogo({
             strokeWidth="3.2"
             strokeLinecap="round"
           />
-          <circle cx="29" cy="11.5" r="2.1" fill="#5EEAD4" />
+          <circle cx="29" cy="11.5" r="2.1" fill="#9BB3D4" />
         </svg>
         <span aria-hidden="true" className="bf3-scanlines pointer-events-none absolute inset-0 opacity-20" />
       </span>
@@ -71,7 +71,7 @@ export function BrandLogo({
           <span className="relative z-10 flex items-baseline gap-1.5 whitespace-nowrap uppercase">
             <span
               className={`text-base font-black tracking-[0.06em] sm:text-lg ${
-                useLightTextOnBrand ? 'text-white' : 'text-[#1E293B]'
+                useLightTextOnBrand ? 'text-white' : 'text-[#1E2430]'
               }`}
             >
               SHEHAB
@@ -79,8 +79,8 @@ export function BrandLogo({
             <span
               className={`bg-clip-text text-base font-black tracking-[0.06em] text-transparent sm:text-lg ${
                 useLightTextOnBrand
-                  ? 'bg-gradient-to-r from-teal-300 via-teal-400 to-sky-300'
-                  : 'bg-gradient-to-r from-teal-700 via-teal-600 to-slate-600'
+                  ? 'bg-gradient-to-r from-brand-200 via-brand-300 to-slate-200'
+                  : 'bg-gradient-to-r from-brand-700 via-brand-600 to-slate-600'
               }`}
             >
               MAZHAR
@@ -105,7 +105,7 @@ export function BrandLogo({
 
           <span
             aria-hidden="true"
-            className="bf3-flare-line pointer-events-none absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-teal-600/60 via-teal-300/70 to-slate-400/50"
+            className="bf3-flare-line pointer-events-none absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-brand-600/60 via-brand-300/70 to-slate-400/50"
           />
         </span>
 
