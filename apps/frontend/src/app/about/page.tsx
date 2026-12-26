@@ -19,8 +19,8 @@ export default function AboutPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
           <T
-            en="Founded with a focus on studio-grade hardware and effortless fulfillment, SHEHAB STORE curates high-performance laptops, wireless audio, 4K IPS displays, gaming consoles, and precision peripherals with regional hubs in Cairo and New York."
-            ar="نقدم في متجر شهاب مظهر أحدث أجهزة الألعاب واللابتوبات الاحترافية والشاشات والصوتيات مع شحن سريع وتتبع مباشر من مراكزنا في القاهرة ونيويورك."
+            en="Dedicated to gaming consoles, classic handhelds, physical titles, and pro setups, SHEHAB STORE curates PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, and displays with real-time order tracking."
+            ar="متخصصون في أجهزة الكونسول وألعاب الفيديو والملحقات، نقدم في متجر شهاب أحدث أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP مع تتبع مباشر للطلبات."
           />
         </p>
       </div>
@@ -36,26 +36,38 @@ export default function AboutPage() {
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
           <Truck className="h-6 w-6 text-brand-700" />
-          <h2 className="mt-3 text-base font-bold text-slate-900">Express Courier Fleet</h2>
+          <h2 className="mt-3 text-base font-bold text-slate-900">
+            <T en="Live Order Tracking" ar="تتبع مباشر للشحنات" />
+          </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Dedicated delivery specialists update every milestone from warehouse dispatch to
-            doorstep handoff.
+            <T
+              en="Track every milestone from warehouse packing to delivery handoff in real time via WebSockets."
+              ar="تابع طلبك لحظة بلحظة من التجهيز في المخزن حتى التسليم عبر WebSockets."
+            />
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
           <Headphones className="h-6 w-6 text-brand-700" />
-          <h2 className="mt-3 text-base font-bold text-slate-900">Customer Service Desk</h2>
+          <h2 className="mt-3 text-base font-bold text-slate-900">
+            <T en="Customer Service Desk" ar="فريق خدمة العملاء" />
+          </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Direct support specialists available 7 days a week for order adjustments,
-            warranty claims, and returns.
+            <T
+              en="Direct live chat support specialists available for order updates, compatibility questions, and help."
+              ar="تواصل مباشر مع فريق الدعم لمتابعة الطلبات والاستفسار عن الأجهزة."
+            />
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-sm">
           <Award className="h-6 w-6 text-brand-700" />
-          <h2 className="mt-3 text-base font-bold text-slate-900">Verified Warranty</h2>
+          <h2 className="mt-3 text-base font-bold text-slate-900">
+            <T en="Authentic Hardware" ar="أجهزة وألعاب أصلية" />
+          </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Every product includes an official 2-year hardware warranty and a 30-day
-            no-questions-asked return policy.
+            <T
+              en="Every console, game edition, and peripheral is verified and quality-checked before dispatch."
+              ar="كل جهاز ولعبة وإكسسوار يتم فحصه والتأكد من جودته وأصالته قبل التجهيز."
+            />
           </p>
         </div>
       </div>

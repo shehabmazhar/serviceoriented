@@ -350,8 +350,8 @@ export default function CheckoutPage() {
                 <Truck className="h-4 w-4 shrink-0 text-brand-700" />
                 <span>
                   {isAr
-                    ? `شحن سريع مجاني إلى ${location.code === 'EG' ? 'مصر' : 'أمريكا'}.`
-                    : `Complimentary express shipping to ${location.name}.`}
+                    ? `تتبع مباشر للطلب إلى ${location.code === 'EG' ? 'مصر' : 'أمريكا'}.`
+                    : `Live tracked fulfillment to ${location.name}.`}
                 </span>
               </div>
 
@@ -441,8 +441,8 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex justify-between text-slate-600">
-                  <span>{isAr ? `الشحن السريع (${location.code})` : `Express Shipping (${location.code})`}</span>
-                  <span className="font-semibold text-brand-700">{isAr ? 'مجاني' : 'FREE'}</span>
+                  <span>{isAr ? `التجهيز والتوصيل (${location.code})` : `Fulfillment (${location.code})`}</span>
+                  <span className="font-semibold text-brand-700">{isAr ? 'مجاني' : 'Included'}</span>
                 </div>
                 <div className="flex justify-between border-t border-slate-100 pt-2.5 text-lg font-black text-slate-900">
                   <span>{isAr ? 'إجمالي الطلب' : 'Order Total'}</span>

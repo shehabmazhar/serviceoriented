@@ -123,12 +123,12 @@ export function InvoiceButton({ order }: { order: InvoiceOrder }) {
           ? `<div class="trow" style="color:#059669;font-weight:700;"><span>Promo (${escapeHtml(order.promoCode || 'DISCOUNT')})</span><span>-${escapeHtml(formatStorePrice(discount, location.code, true))}</span></div>`
           : ''
       }
-      <div class="trow"><span>Express Shipping</span><span style="color:#2D456E;font-weight:700;">FREE</span></div>
+      <div class="trow"><span>Fulfillment</span><span style="color:#2D456E;font-weight:700;">Included</span></div>
       <div class="trow tgrand"><span>Total Paid</span><span>${escapeHtml(formatStorePrice(order.totalAmount, location.code, true))}</span></div>
     </div>
 
     <div style="margin-top:28px;border-top:1px solid #E2E8F0;padding-top:14px;font-size:11px;color:#64748B;">
-      Thank you for shopping at SHEHAB STORE • 2-Year Hardware Warranty • support@shehabstore.com
+      Thank you for shopping at SHEHAB STORE • Authentic Consoles &amp; Tech • support@shehabstore.com
     </div>
 
     <div class="actions">

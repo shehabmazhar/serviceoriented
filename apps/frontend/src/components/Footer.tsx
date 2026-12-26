@@ -71,8 +71,8 @@ export function Footer() {
           <BrandLogo darkText={false} showTagline href="/" />
           <p className="text-xs leading-relaxed text-slate-400">
             {isAr
-              ? 'أجهزة ألعاب، إلكترونيات استوديو، وشاشات احترافية بتوصيل سريع في مصر والولايات المتحدة.'
-              : 'Flagship studio electronics, monitors, and custom peripherals delivered across Egypt and the United States.'}
+              ? 'أجهزة ألعاب، كونسول PS5 وإكس بوكس وسويتش، وشاشات وإلكترونيات مختارة مع تتبع مباشر للطلبات.'
+              : 'Gaming consoles, PS5, Xbox Series X, Nintendo Switch, video games, and curated tech with live order tracking.'}
           </p>
           <div className="space-y-1.5 pt-1 text-xs text-slate-400">
             <div className="flex items-center gap-2">
@@ -202,8 +202,8 @@ export function Footer() {
 
       <div className="border-t border-slate-700/60 px-4 py-5 text-center text-[11px] text-slate-400">
         {isAr
-          ? '© 2026 متجر شهاب مظهر. جميع الحقوق محفوظة • توصيل سريع في مصر والولايات المتحدة'
-          : '© 2026 SHEHAB STORE. All rights reserved. • Express Delivery in Egypt & United States'}
+          ? '© 2026 متجر شهاب مظهر. جميع الحقوق محفوظة • أجهزة ألعاب وإلكترونيات مع تتبع مباشر'
+          : '© 2026 SHEHAB STORE. All rights reserved. • Gaming Consoles, Titles & Live Order Tracking'}
       </div>
     </footer>
   );

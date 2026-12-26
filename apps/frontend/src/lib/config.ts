@@ -249,9 +249,9 @@ export function getProductVisual(
     reviews: 128,
     badge: 'New Arrival',
     highlights: [
-      '2-year international warranty in Egypt & United States',
-      'Express tracked delivery to your doorstep',
-      '30-day hassle-free returns & customer care support',
+      'Original factory-sealed hardware & tested accessories',
+      'Live WebSocket order tracking from packing to arrival',
+      'Downloadable PDF invoice & direct customer care',
     ],
   };
 }

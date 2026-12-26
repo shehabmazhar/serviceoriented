@@ -166,8 +166,8 @@ export default async function ProductDetailPage({
                 <Truck className="h-4 w-4 text-brand-700" />
                 <span>
                   <T
-                    en="Express delivery in Egypt & United States"
-                    ar="توصيل سريع في مصر والولايات المتحدة"
+                    en="Live shipment tracking included"
+                    ar="تتبع مباشر لحالة الطلب خطوة بخطوة"
                   />
                 </span>
               </span>
@@ -200,11 +200,11 @@ export default async function ProductDetailPage({
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="h-3.5 w-3.5" />{' '}
-                <T en="2-Year Warranty" ar="ضمان سنتين" />
+                <T en="100% Authentic Hardware" ar="أجهزة أصلية ومفحوصة" />
               </span>
               <span className="inline-flex items-center gap-1">
                 <RotateCcw className="h-3.5 w-3.5" />{' '}
-                <T en="30-Day Returns" ar="استرجاع 30 يوم" />
+                <T en="Instant PDF Invoice" ar="فاتورة PDF فورية" />
               </span>
             </div>
           </div>

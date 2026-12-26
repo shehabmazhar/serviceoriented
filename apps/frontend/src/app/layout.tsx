@@ -6,9 +6,9 @@ import { SupportChatWidget } from '@/components/SupportChatWidget';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SHEHAB STORE | Modern Electronics & Express Delivery',
+  title: 'SHEHAB STORE | Gaming Consoles, Games & Tech Gear',
   description:
-    'Shop curated laptops, studio audio, 4K displays, and desk gear at SHEHAB STORE with express delivery and live package tracking in Egypt and the United States.',
+    'Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, physical games, and gaming setups at SHEHAB STORE with live order tracking.',
 };
 
 export default function RootLayout({

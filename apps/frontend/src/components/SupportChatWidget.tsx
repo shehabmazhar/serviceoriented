@@ -39,8 +39,8 @@ const QUICK_TOPICS: QuickTopic[] = [
   { label: 'Promo codes (SHEHAB10 / GAMER20)', category: 'Promos & PDF', key: 'promos' },
   { label: 'Download PDF invoice', category: 'Promos & PDF', key: 'invoice' },
   { label: 'PS5, Xbox, Switch, Wii & PSP', category: 'Gaming', key: 'consoles' },
-  { label: 'Reviews & 2-year warranty', category: 'Gaming', key: 'warranty' },
-  { label: 'Egypt (ج.م) & US ($) shipping', category: 'Shipping', key: 'shipping' },
+  { label: 'Authentic gear & reviews', category: 'Gaming', key: 'warranty' },
+  { label: 'Egypt (ج.م) & US ($) currency', category: 'Shipping', key: 'shipping' },
   { label: 'Talk to live agent', category: 'Orders', key: 'live_agent' },
 ];
 
@@ -344,7 +344,7 @@ export function SupportChatWidget() {
 
     if (topic.key === 'warranty') {
       pushAgentReply(
-        'All hardware includes a 2-year official warranty and 30-day returns. Signed-in shoppers can also leave star ratings & reviews on any product page.',
+        'All consoles, physical games, and peripherals are sealed & verified. Signed-in shoppers can also leave star ratings & reviews on any product page.',
         '/catalog/SH-PS5-07',
         'View PS5 & Reviews',
       );
@@ -353,7 +353,7 @@ export function SupportChatWidget() {
 
     if (topic.key === 'shipping') {
       pushAgentReply(
-        `Currently browsing in ${location.flag} ${location.name} (${location.currency}). Prices convert automatically between EGP (ج.م) and USD ($) using GPS, with 24h express delivery in Cairo, Giza, Alex, and the US.`,
+        `Currently browsing in ${location.flag} ${location.name} (${location.currency}). Prices convert automatically between EGP (ج.م) and USD ($), with live step-by-step order tracking.`,
       );
       return;
     }
@@ -410,7 +410,7 @@ export function SupportChatWidget() {
       lower.includes('العاب')
     ) {
       pushAgentReply(
-        'All gaming consoles (PS5, Xbox Series X, Switch OLED, Wii, PSP) and physical game bundles are in stock with 2-year warranty!',
+        'All gaming consoles (PS5, Xbox Series X, Switch OLED, Wii, PSP) and physical game bundles are in stock and ready to order!',
         '/catalog?category=Consoles',
         'Shop Gaming',
         deliveryMode !== 'guest' ? 'Synced to Support Desk' : undefined,

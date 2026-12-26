@@ -36,8 +36,8 @@ export default async function CatalogPage() {
         </h1>
         <p className="mt-1 text-xs text-slate-600">
           <T
-            en="Explore our PlayStation, Xbox, Nintendo Switch, Wii, PSP consoles, physical games, laptops, and studio essentials with express delivery in Egypt & the United States."
-            ar="تصفح أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP والألعاب واللابتوبات ومعدات الاستوديو مع توصيل سريع في مصر وأمريكا."
+            en="Explore PlayStation 5, Xbox Series X, Nintendo Switch, Wii, PSP consoles, physical games, monitors, and pro gear."
+            ar="تصفح أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP والألعاب والشاشات واللابتوبات."
           />
         </p>
       </div>

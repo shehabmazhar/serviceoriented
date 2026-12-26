@@ -72,8 +72,8 @@ export function ProductCard({ product }: { product: ProductItem }) {
                 )}
               </div>
               <div className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Truck className="h-3 w-3 text-brand-600" />
-                <span><T en="Express shipping" ar="شحن سريع" /></span>
+                <ShieldCheck className="h-3 w-3 text-brand-600" />
+                <span><T en="Sealed & Verified" ar="أصلي ومفحوص" /></span>
               </div>
             </div>
 
