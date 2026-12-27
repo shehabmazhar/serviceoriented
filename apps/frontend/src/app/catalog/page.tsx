@@ -32,7 +32,7 @@ export default async function CatalogPage() {
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200/80 bg-white/95 px-6 py-5 shadow-sm backdrop-blur">
         <h1 className="text-2xl font-black tracking-tight text-slate-900">
-          <T en="SHEHAB STORE Catalog" ar="كتالوج متجر شهاب" />
+          <T en="SHEHAB STUDIO Catalog" ar="كتالوج استوديو شهاب" />
         </h1>
         <p className="mt-1 text-xs text-slate-600">
           <T

@@ -9,7 +9,7 @@ export default function AboutPage() {
     <div className="space-y-8">
       <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-8 shadow-sm backdrop-blur md:p-10">
         <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-800">
-          <T en="About SHEHAB STORE" ar="عن متجر شهاب" />
+          <T en="About SHEHAB STUDIO" ar="عن استوديو شهاب" />
         </span>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900">
           <T
@@ -19,8 +19,8 @@ export default function AboutPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
           <T
-            en="Dedicated to gaming consoles, classic handhelds, physical titles, and pro setups, SHEHAB STORE curates PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, and displays with real-time order tracking."
-            ar="متخصصون في أجهزة الكونسول وألعاب الفيديو والملحقات، نقدم في متجر شهاب أحدث أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP مع تتبع مباشر للطلبات."
+            en="Dedicated to gaming consoles, classic handhelds, physical titles, and pro setups, SHEHAB STUDIO curates PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, and displays with real-time order tracking."
+            ar="متخصصون في أجهزة الكونسول وألعاب الفيديو والملحقات، نقدم في استوديو شهاب أحدث أجهزة بلايستيشن وإكس بوكس وسويتش وWii وPSP مع تتبع مباشر للطلبات."
           />
         </p>
       </div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
           <div className="space-y-2.5 pt-2 text-sm text-slate-700">
             <div className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-brand-700" />
-              <span>support@shehabstore.com</span>
+              <span>support@shehabstudio.com</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 text-brand-700" />

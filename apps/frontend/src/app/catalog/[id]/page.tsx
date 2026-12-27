@@ -52,7 +52,7 @@ export default async function ProductDetailPage({
           href="/catalog"
           className="mt-4 inline-block text-sm font-semibold text-brand-700 hover:underline"
         >
-          Back to SHEHAB STORE Catalog
+          Back to SHEHAB STUDIO Catalog
         </Link>
       </div>
     );

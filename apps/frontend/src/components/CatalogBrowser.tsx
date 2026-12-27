@@ -85,7 +85,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
                 onClick={() => selectCategory(cat)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                   active
-                    ? 'bg-[#262D27] text-white shadow-sm'
+                    ? 'bg-[#282220] text-white shadow-sm'
                     : 'bg-slate-100/90 text-slate-700 hover:bg-brand-50 hover:text-brand-800'
                 }`}
               >
@@ -108,7 +108,7 @@ export function CatalogBrowser({ products }: { products: ProductItem[] }) {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="font-medium text-slate-500">
-            <strong className="text-[#1E241F]">{filtered.length}</strong>{' '}
+            <strong className="text-[#26201D]">{filtered.length}</strong>{' '}
             {isAr ? 'منتج' : 'items'}
           </span>
           <select

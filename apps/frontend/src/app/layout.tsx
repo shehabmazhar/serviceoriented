@@ -6,9 +6,9 @@ import { SupportChatWidget } from '@/components/SupportChatWidget';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SHEHAB STORE | Gaming Consoles, Games & Tech Gear',
+  title: 'SHEHAB STUDIO | Gaming Consoles, Games & Tech Gear',
   description:
-    'Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, physical games, and gaming setups at SHEHAB STORE with live order tracking.',
+    'Shop PlayStation 5, Xbox Series X, Nintendo Switch OLED, Wii, PSP, physical games, and gaming setups at SHEHAB STUDIO with live order tracking.',
 };
 
 export default function RootLayout({
@@ -17,11 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" dir="ltr" data-theme="sage" suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-theme="oat" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('shehab_store_theme');var valid=(t==='sand'||t==='mocha'||t==='dark'||t==='sage')?t:'sage';document.documentElement.setAttribute('data-theme',valid);if(valid==='dark'){document.documentElement.classList.add('dark');}var l=localStorage.getItem('shehab_store_lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('shehab_store_theme');var valid=(t==='rose'||t==='pebble'||t==='dark'||t==='oat')?t:'oat';document.documentElement.setAttribute('data-theme',valid);if(valid==='dark'){document.documentElement.classList.add('dark');}var l=localStorage.getItem('shehab_store_lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
           }}
         />
       </head>

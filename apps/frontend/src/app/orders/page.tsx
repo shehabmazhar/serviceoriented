@@ -64,8 +64,8 @@ export default async function OrdersPage() {
           <PackageCheck className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
             <T
-              en="Sign in to view your SHEHAB STORE orders"
-              ar="سجّل الدخول لعرض طلباتك في متجر شهاب"
+              en="Sign in to view your SHEHAB STUDIO orders"
+              ar="سجّل الدخول لعرض طلباتك في استوديو شهاب"
             />
           </h2>
           <p className="mt-1 text-sm text-slate-500">

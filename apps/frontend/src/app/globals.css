@@ -3,60 +3,60 @@
 @tailwind utilities;
 
 :root {
-  --store-bg: #c9d4cb;
-  --store-bg-2: #c2cdc4;
-  --store-bg-3: #cbd2c6;
-  --store-card: #dde5de;
-  --store-subtle: #d2dcd4;
-  --store-muted: #c4d0c7;
-  --store-nav: rgba(210, 220, 212, 0.94);
-  --store-border: #b1bfb4;
-  --store-border-soft: #c1cec4;
-  --store-well: #cfd9d1;
+  --store-bg: #d8cfc7;
+  --store-bg-2: #cfc5bc;
+  --store-bg-3: #d6ccc4;
+  --store-card: #e6dfd8;
+  --store-subtle: #ddd5cc;
+  --store-muted: #cfc6bc;
+  --store-nav: rgba(218, 209, 200, 0.94);
+  --store-border: #bfb3a8;
+  --store-border-soft: #cec4ba;
+  --store-well: #dad1c8;
 }
 
-html[data-theme='sand'] {
-  --store-bg: #d6ccbe;
-  --store-bg-2: #cec3b4;
-  --store-bg-3: #d4cbc0;
-  --store-card: #e5ded3;
-  --store-subtle: #dad1c5;
-  --store-muted: #cdc2b4;
-  --store-nav: rgba(221, 213, 202, 0.94);
-  --store-border: #bfb4a4;
-  --store-border-soft: #ccc2b4;
-  --store-well: #d7cec2;
+html[data-theme='rose'] {
+  --store-bg: #d8c7c4;
+  --store-bg-2: #cfc0bd;
+  --store-bg-3: #d5c8c6;
+  --store-card: #e7dcda;
+  --store-subtle: #ddd0cd;
+  --store-muted: #d0c2bf;
+  --store-nav: rgba(220, 206, 204, 0.94);
+  --store-border: #c0b0ad;
+  --store-border-soft: #cfc0bd;
+  --store-well: #dbcdca;
 }
 
-html[data-theme='mocha'] {
-  --store-bg: #cbc4bc;
-  --store-bg-2: #c3bbb2;
-  --store-bg-3: #cac2b9;
-  --store-card: #ddd7cf;
-  --store-subtle: #d1cac1;
-  --store-muted: #c4bcb2;
-  --store-nav: rgba(212, 205, 197, 0.94);
-  --store-border: #b3aa9f;
-  --store-border-soft: #c2bab0;
-  --store-well: #cec6bd;
+html[data-theme='pebble'] {
+  --store-bg: #ccc8c6;
+  --store-bg-2: #c4c0be;
+  --store-bg-3: #cbc7c5;
+  --store-card: #dfdcda;
+  --store-subtle: #d4d0ce;
+  --store-muted: #c7c3c0;
+  --store-nav: rgba(212, 208, 206, 0.94);
+  --store-border: #b5b0ad;
+  --store-border-soft: #c5c0bd;
+  --store-well: #d1cdca;
 }
 
 html.dark {
-  --store-bg: #131613;
-  --store-bg-2: #171b17;
-  --store-bg-3: #141915;
-  --store-card: #1b201c;
-  --store-subtle: #212722;
-  --store-muted: #29302a;
-  --store-nav: rgba(21, 25, 22, 0.93);
-  --store-border: #323b33;
-  --store-border-soft: #283029;
-  --store-well: #222823;
+  --store-bg: #161312;
+  --store-bg-2: #1b1715;
+  --store-bg-3: #181413;
+  --store-card: #201b19;
+  --store-subtle: #28221f;
+  --store-muted: #312a27;
+  --store-nav: rgba(24, 20, 19, 0.93);
+  --store-border: #3d3430;
+  --store-border-soft: #312a27;
+  --store-well: #292320;
 }
 
 body {
   background-color: var(--store-bg);
-  color: #1c221d;
+  color: #26201d;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -111,8 +111,8 @@ body {
 }
 
 html.dark body {
-  background-color: #131613;
-  color: #e4e8e4;
+  background-color: #161312;
+  color: #ece6e1;
 }
 
 html.dark [class~='bg-brand-50'],
@@ -120,7 +120,7 @@ html.dark [class~='bg-brand-50/70'],
 html.dark [class~='bg-brand-50/40'],
 html.dark [class~='bg-brand-50/35'],
 html.dark [class~='bg-brand-100'] {
-  background-color: rgba(80, 114, 88, 0.18) !important;
+  background-color: rgba(164, 93, 68, 0.2) !important;
 }
 
 html.dark [class~='bg-emerald-50'],
@@ -135,7 +135,7 @@ html.dark [class~='bg-sky-100'] {
 
 html.dark [class~='bg-cyan-50'],
 html.dark [class~='bg-cyan-100'] {
-  background-color: rgba(80, 114, 88, 0.16) !important;
+  background-color: rgba(164, 93, 68, 0.16) !important;
 }
 
 html.dark [class~='bg-rose-50'],
@@ -145,25 +145,25 @@ html.dark [class~='bg-rose-100'] {
 
 html.dark [class*='text-slate-900'],
 html.dark [class*='text-[#1E2430]'],
-html.dark [class*='text-[#1E241F]'],
+html.dark [class*='text-[#26201D]'],
 html.dark [class*='text-[#1E293B]'] {
-  color: #eef2ee !important;
+  color: #f5f0ec !important;
 }
 
 html.dark [class*='text-slate-800'],
 html.dark [class*='text-slate-700'] {
-  color: #ced6cf !important;
+  color: #d6cdc7 !important;
 }
 
 html.dark [class*='text-slate-600'],
 html.dark [class*='text-slate-500'] {
-  color: #9ba69d !important;
+  color: #a89e97 !important;
 }
 
 html.dark [class*='text-brand-700'],
 html.dark [class*='text-brand-800'],
 html.dark [class*='text-brand-900'] {
-  color: #a8c4ad !important;
+  color: #dfb09d !important;
 }
 
 html.dark [class*='text-emerald-700'],
@@ -192,52 +192,52 @@ html.dark [class*='border-slate-300'],
 html.dark [class*='border-brand-200'],
 html.dark [class*='divide-slate-200'],
 html.dark [class*='divide-slate-100'] {
-  border-color: #323b33 !important;
+  border-color: #3d3430 !important;
 }
 
 html:not(.dark) input:not([class*='bg-']),
 html:not(.dark) textarea:not([class*='bg-']),
 html:not(.dark) select:not([class*='bg-']) {
   background-color: var(--store-subtle);
-  color: #1c221d;
+  color: #26201d;
 }
 
 html.dark input,
 html.dark select,
 html.dark textarea {
-  color: #eef2ee;
-  border-color: #39443b;
+  color: #f5f0ec;
+  border-color: #463b36;
 }
 
 html.dark select {
-  background-color: #1b201c;
+  background-color: #201b19;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #707d73;
+  color: #82766f;
 }
 
 .store-btn-primary {
-  background-color: #262d27;
+  background-color: #282220;
   color: #ffffff;
 }
 
 .store-btn-primary:hover:not(:disabled) {
-  background-color: #343e36;
+  background-color: #382f2c;
 }
 
 html.dark .store-btn-primary {
-  background-color: #2e3830 !important;
-  color: #f4f7f4 !important;
+  background-color: #352d29 !important;
+  color: #f8f4f0 !important;
 }
 
 html.dark .store-btn-primary:hover:not(:disabled) {
-  background-color: #3b483d !important;
+  background-color: #443a35 !important;
 }
 
 .store-btn-accent {
-  background: linear-gradient(135deg, #304836 0%, #3e5b45 55%, #507258 100%);
+  background: linear-gradient(135deg, #6f3928 0%, #8a4933 55%, #a45d44 100%);
   color: #ffffff !important;
 }
 
@@ -393,8 +393,8 @@ html.dark .store-btn-primary:hover:not(:disabled) {
 .bf3-glitch-layer-cyan {
   position: absolute;
   inset: 0;
-  color: #96b29b;
-  text-shadow: -1px 0 #304836;
+  color: #d6a08b;
+  text-shadow: -1px 0 #6f3928;
   pointer-events: none;
   user-select: none;
   animation: bf3GlitchCyan 4.5s steps(1, end) infinite;
@@ -403,8 +403,8 @@ html.dark .store-btn-primary:hover:not(:disabled) {
 .bf3-glitch-layer-orange {
   position: absolute;
   inset: 0;
-  color: #d6c3a5;
-  text-shadow: 1px 0 #507258;
+  color: #e8c6b8;
+  text-shadow: 1px 0 #a45d44;
   pointer-events: none;
   user-select: none;
   animation: bf3GlitchOrange 4.5s steps(1, end) infinite;

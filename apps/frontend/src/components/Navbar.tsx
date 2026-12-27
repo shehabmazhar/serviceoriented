@@ -238,10 +238,10 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-50 text-white shadow-lg ${
           isAdmin
-            ? 'border-b border-slate-700/60 bg-[#262D27]'
+            ? 'border-b border-stone-700/60 bg-[#282220]'
             : isDelivery
-              ? 'border-b border-brand-900/40 bg-[#222923]'
-              : 'border-b border-brand-900/40 bg-[#232A24]'
+              ? 'border-b border-brand-900/40 bg-[#231E1C]'
+              : 'border-b border-brand-900/40 bg-[#25201D]'
         }`}
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -351,7 +351,7 @@ export function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-slate-700 bg-[#262D27] p-3.5 text-white shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
+                <div className="fixed inset-x-3 top-16 z-50 rounded-2xl border border-stone-700 bg-[#282220] p-3.5 text-white shadow-2xl sm:inset-x-auto sm:top-auto sm:absolute sm:end-0 sm:mt-2 sm:w-80">
                   <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-2">
                     <span className="text-xs font-bold uppercase tracking-wide text-brand-200">
                       {isAr ? 'تنبيهات العمليات' : 'Operations Alerts'}
@@ -424,7 +424,7 @@ export function Navbar() {
                   href={link.href}
                   className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                     active
-                      ? 'bg-[#262D27] text-white shadow-sm'
+                      ? 'bg-[#282220] text-white shadow-sm'
                       : 'text-slate-600 hover:bg-brand-50 hover:text-brand-800'
                   }`}
                 >
@@ -505,10 +505,10 @@ export function Navbar() {
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: 'sage', swatch: '#C9D4CB', en: 'Sage Mist', ar: 'أخضر هادي' },
-                      { id: 'sand', swatch: '#D6CCBE', en: 'Warm Sand', ar: 'رملي دافئ' },
-                      { id: 'mocha', swatch: '#CBC4BC', en: 'Warm Stone', ar: 'حجري دافئ' },
-                      { id: 'dark', swatch: '#1B201C', en: 'Night Dark', ar: 'وضع ليلي' },
+                      { id: 'oat', swatch: '#D8CFC7', en: 'Warm Oat', ar: 'شوفان دافئ' },
+                      { id: 'rose', swatch: '#D8C7C4', en: 'Soft Clay', ar: 'طيني هادي' },
+                      { id: 'pebble', swatch: '#CCC8C6', en: 'Warm Pebble', ar: 'رمادي حريري' },
+                      { id: 'dark', swatch: '#201B19', en: 'Espresso Dark', ar: 'وضع ليلي' },
                     ] as Array<{ id: StoreTheme; swatch: string; en: string; ar: string }>
                   ).map((opt) => (
                     <button
@@ -768,7 +768,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`shrink-0 rounded-full px-3 py-1 font-semibold ${
-                  active ? 'bg-[#262D27] text-white' : 'text-slate-600 hover:bg-brand-50'
+                  active ? 'bg-[#282220] text-white' : 'text-slate-600 hover:bg-brand-50'
                 }`}
               >
                 {link.label}
@@ -787,7 +787,7 @@ export function Navbar() {
       </div>
 
       {liveToast && (
-        <div className="fixed bottom-5 start-5 z-50 max-w-xs rounded-2xl border border-brand-400/40 bg-[#262D27] p-4 text-white shadow-2xl">
+        <div className="fixed bottom-5 start-5 z-50 max-w-xs rounded-2xl border border-brand-400/40 bg-[#282220] p-4 text-white shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className="inline-block rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-200">

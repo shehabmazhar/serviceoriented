@@ -2,25 +2,25 @@
 
 import { useEffect, useState } from 'react';
 
-export type StoreTheme = 'sage' | 'sand' | 'mocha' | 'dark';
+export type StoreTheme = 'oat' | 'rose' | 'pebble' | 'dark';
 export type StoreLang = 'en' | 'ar';
 
 const THEME_KEY = 'shehab_store_theme';
 const LANG_KEY = 'shehab_store_lang';
 
 export function normalizeTheme(raw: string | null): StoreTheme {
-  if (raw === 'sand' || raw === 'mocha' || raw === 'dark' || raw === 'sage') {
+  if (raw === 'rose' || raw === 'pebble' || raw === 'dark' || raw === 'oat') {
     return raw;
   }
-  return 'sage';
+  return 'oat';
 }
 
 export function readStoredTheme(): StoreTheme {
-  if (typeof window === 'undefined') return 'sage';
+  if (typeof window === 'undefined') return 'oat';
   try {
     return normalizeTheme(localStorage.getItem(THEME_KEY));
   } catch {
-    return 'sage';
+    return 'oat';
   }
 }
 
@@ -71,7 +71,7 @@ export function useStorePreferences(): {
   toggleTheme: () => void;
   toggleLang: () => void;
 } {
-  const [theme, setThemeState] = useState<StoreTheme>('sage');
+  const [theme, setThemeState] = useState<StoreTheme>('oat');
   const [lang, setLang] = useState<StoreLang>('en');
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export function useStorePreferences(): {
     isAr: lang === 'ar',
     isDark: theme === 'dark',
     setTheme: (next: StoreTheme) => setStoreTheme(next),
-    toggleTheme: () => setStoreTheme(theme === 'dark' ? 'sage' : 'dark'),
+    toggleTheme: () => setStoreTheme(theme === 'dark' ? 'oat' : 'dark'),
     toggleLang: () => setStoreLang(lang === 'ar' ? 'en' : 'ar'),
   };
 }

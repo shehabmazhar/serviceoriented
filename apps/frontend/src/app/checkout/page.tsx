@@ -215,7 +215,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href={portalHref}
-          className="mt-5 inline-block rounded-xl bg-[#262D27] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+          className="mt-5 inline-block rounded-xl bg-[#282220] px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           {isAr ? 'العودة إلى لوحة التحكم' : `Return to ${staffUser.role.replace('_', ' ').toUpperCase()} Dashboard`}
         </Link>
@@ -251,7 +251,7 @@ export default function CheckoutPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-12 text-center shadow-sm">
           <ShoppingBag className="mx-auto h-12 w-12 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-900">
-            {isAr ? 'حقيبة التسوق فارغة' : 'Your SHEHAB STORE bag is empty'}
+            {isAr ? 'حقيبة التسوق فارغة' : 'Your SHEHAB STUDIO bag is empty'}
           </h2>
           <p className="mt-1 text-sm text-slate-500">
             {isAr
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
                     type="button"
                     disabled={promoBusy}
                     onClick={() => handleApplyPromo()}
-                    className="rounded-xl bg-[#262D27] px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50"
+                    className="rounded-xl bg-[#282220] px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     {promoBusy ? '...' : isAr ? 'تطبيق' : 'Apply'}
                   </button>
